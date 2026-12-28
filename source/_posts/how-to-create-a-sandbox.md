@@ -2,8 +2,8 @@
 title: 如何创建一个随意折腾的 Linux 沙盒环境？
 date: 2024-07-02 21:09:21
 updated: 2025-04-19 16:22:12
-cover: https://i.imgur.com/WVccm9R.png
-thumbnail: https://i.imgur.com/WVccm9R.png
+cover: /img/posts/WVccm9R.png
+thumbnail: /img/posts/WVccm9R.png
 categories: ['编程', '扫盲']
 tags:
     - intro
@@ -51,13 +51,13 @@ excerpt: 项目式学习（Project Based Learning）能够快速检验和提高�
    vagrant --version
    ```
 
-   ![验证安装成功与否](https://i.imgur.com/wm37wRH.png)
+   ![验证安装成功与否](/img/posts/wm37wRH.png)
 
 #### 环境准备
 
 1. 添加基础环境，可到 [HashiCorp's Vagrant Cloud box catalog](https://app.vagrantup.com/boxes/search) 查看。
 
-   ![添加基础环境](https://i.imgur.com/kYntQXC.png)
+   ![添加基础环境](/img/posts/kYntQXC.png)
 
 2. 初始化虚拟环境（如 `vb_cpp_memdiy`），会生成一个 `Vagrantfile`：
 
@@ -65,11 +65,11 @@ excerpt: 项目式学习（Project Based Learning）能够快速检验和提高�
    vagrant init vb_cpp_memdiy
    ```
 
-   ![初始化虚拟环境](https://i.imgur.com/KTk4b5U.png)
+   ![初始化虚拟环境](/img/posts/KTk4b5U.png)
 
 3. 在 `Vagrantfile` 中配置网络和 SSH。
 
-   ![配置网络和 SSH](https://i.imgur.com/uJ3jwkg.png)
+   ![配置网络和 SSH](/img/posts/uJ3jwkg.png)
 
 #### 启动环境并连接
 
@@ -79,7 +79,7 @@ excerpt: 项目式学习（Project Based Learning）能够快速检验和提高�
    vagrant up
    ```
 
-   ![启动虚拟环境](https://i.imgur.com/mMCcKsx.png)
+   ![启动虚拟环境](/img/posts/mMCcKsx.png)
 
 2. 通过 SSH 连接访问：
 
@@ -87,7 +87,7 @@ excerpt: 项目式学习（Project Based Learning）能够快速检验和提高�
    vagrant ssh
    ```
 
-   ![SSH 连接访问](https://i.imgur.com/PLCmcrs.png)
+   ![SSH 连接访问](/img/posts/PLCmcrs.png)
 
 3. 退出环境：
 
@@ -113,15 +113,15 @@ excerpt: 项目式学习（Project Based Learning）能够快速检验和提高�
    sudo apt-get install cmake gdb g++
    ```
 
-   ![Clion 配置 remote host](https://i.imgur.com/aN5j2rW.png)
+   ![Clion 配置 remote host](/img/posts/aN5j2rW.png)
 
-   ![Clion 配置 SFTP](https://i.imgur.com/aN5j2rW.png)
+   ![Clion 配置 SFTP](/img/posts/aN5j2rW.png)
 
-   ![Clion 配置 文件映射](https://i.imgur.com/X3x6w5C.png)
+   ![Clion 配置 文件映射](/img/posts/X3x6w5C.png)
 
-   ![Clion 配置 映射验证](https://i.imgur.com/TcQEenU.png)
+   ![Clion 配置 映射验证](/img/posts/TcQEenU.png)
 
-   ![Clion 配置 上传文件到 remote host](https://i.imgur.com/ftDuwWC.png)
+   ![Clion 配置 上传文件到 remote host](/img/posts/ftDuwWC.png)
 
 #### 解决依赖包问题
 
@@ -131,7 +131,7 @@ excerpt: 项目式学习（Project Based Learning）能够快速检验和提高�
 
 * 将调试调整为远程，避免调用本地的 MinGW（Windows）。
 
-  ![Clion 配置 Debug](https://i.imgur.com/a0drG6y.png)
+  ![Clion 配置 Debug](/img/posts/a0drG6y.png)
 
 ### 结论
 

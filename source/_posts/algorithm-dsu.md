@@ -2,8 +2,8 @@
 title: 并查集
 date: 2023-06-06 21:26:54
 updated: 2025-04-19 16:22:12
-cover: https://i.imgur.com/Jhp4n7Z.jpeg
-thumbnail: https://i.imgur.com/Jhp4n7Z.jpeg
+cover: /img/posts/Jhp4n7Z.jpeg
+thumbnail: /img/posts/Jhp4n7Z.jpeg
 categories: [编程, 算法]
 tags:
     - 算法

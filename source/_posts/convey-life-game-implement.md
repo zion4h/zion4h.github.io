@@ -2,8 +2,8 @@
 title: 复现康威的生命游戏
 date: 2024-07-04 19:13:07
 updated: 2025-04-19 16:22:12
-cover: https://i.imgur.com/QGol8ne.png
-thumbnail: https://i.imgur.com/QGol8ne.png
+cover: /img/posts/QGol8ne.png
+thumbnail: /img/posts/QGol8ne.png
 categories: ['编程', '扫盲']
 tags:
     - intro
@@ -230,7 +230,7 @@ BoardMap gotoNext() {
 6. **无规则图案**
    一些图案不属于上述任何一种类别。
 
-   ![Gosper Glider Gun](https://i.imgur.com/fN7NR1R.png)
+   ![Gosper Glider Gun](/img/posts/fN7NR1R.png)
 
 ## 总结
 

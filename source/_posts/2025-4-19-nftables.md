@@ -3,8 +3,8 @@
 title: nftables 实践——替代 iptables
 date: 2025-04-19 21:18:00
 updated: 2025-04-19 23:10:30
-cover: https://i.imgur.com/OYCdymy.jpg
-thumbnail: https://i.imgur.com/OYCdymy.jpg
+cover: /img/posts/OYCdymy.jpg
+thumbnail: /img/posts/OYCdymy.jpg
 categories: [Linux, 防火墙]
 toc: true
 ---

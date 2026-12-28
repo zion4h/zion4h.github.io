@@ -2,8 +2,8 @@
 title: 如何用 C 语言编写一个 Shell
 date: 2024-07-14 19:45:43
 updated: 2025-04-19 16:22:12
-cover: https://i.imgur.com/bcF5qZr.jpeg
-thumbnail: https://i.imgur.com/bcF5qZr.jpeg
+cover: /img/posts/bcF5qZr.jpeg
+thumbnail: /img/posts/bcF5qZr.jpeg
 categories: ['编程', '扫盲']
 tags:
     - intro
@@ -44,7 +44,7 @@ vagrant@ubuntu-xenial:~$ cat /etc/shells
 
 Shell 并不负责命令行的真正执行，而是通过 `execvp` 系统调用来执行命令。根据手册，`execvp` 是一个更加友好的 `exec` 方法，其中 `v` 表示支持一组可变参数，`p` 表示无需提供目标程序的完整路径。
 
-![手册描述截图](https://i.imgur.com/xZAtGwG.png)
+![手册描述截图](/img/posts/xZAtGwG.png)
 
 虽然 shell 像是一个搬运工，但在执行某些特殊命令时，仍然需要单独处理。例如 `cd` 命令，它允许你更改当前目录。然而，“当前目录” 是一个进程的属性，如果让子程序执行，shell 的 “当前目录” 不会发生变化。同理，还有 `exit` 命令。
 
@@ -109,9 +109,9 @@ int ZionSH::execute(char **args) {
 
 需要参考的指令如下：
 
-* [fork](https://man7.org/linux/man-pages/man2/fork.2.html) ![fork 方法](https://i.imgur.com/AYPgnU0.png)
-* [waitpid](https://man7.org/linux/man-pages/man2/waitpid.2.html) ![waitpid 方法](https://i.imgur.com/6NqfqWM.png)
-* [chdir](https://man7.org/linux/man-pages/man2/chdir.2.html) ![chdir 方法](https://i.imgur.com/GTgwgBm.png)
+* [fork](https://man7.org/linux/man-pages/man2/fork.2.html) ![fork 方法](/img/posts/AYPgnU0.png)
+* [waitpid](https://man7.org/linux/man-pages/man2/waitpid.2.html) ![waitpid 方法](/img/posts/6NqfqWM.png)
+* [chdir](https://man7.org/linux/man-pages/man2/chdir.2.html) ![chdir 方法](/img/posts/GTgwgBm.png)
 
 ### 代码实现
 

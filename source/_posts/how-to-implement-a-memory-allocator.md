@@ -2,8 +2,8 @@
 title: 如何实现一个内存分配器？
 date: 2024-07-03 10:58:58
 updated: 2025-04-19 16:22:12
-cover: https://i.imgur.com/0oLikma.png
-thumbnail: https://i.imgur.com/0oLikma.png
+cover: /img/posts/0oLikma.png
+thumbnail: /img/posts/0oLikma.png
 categories: ['编程', '扫盲']
 tags:
     - intro
@@ -19,7 +19,7 @@ excerpt: 这篇文章会用C写一个内存分配器，本质是对malloc(), cal
 
 一个程序的虚拟地址空间结构包括以下部分：代码段 (text)，数据段 (data)，未初始化数据段 (BSS)，堆 (Heap) 和栈 (Stack)。其中，堆是用于动态内存分配的区域，内存块的申请和释放操作都在这里进行。`brk` 指向堆的末尾，我们可以通过 `sbrk()` 函数控制 `brk` 位置从而分配和释放内存。
 
-![虚拟地址空间结构](https://i.imgur.com/9tcpIkI.jpeg)
+![虚拟地址空间结构](/img/posts/9tcpIkI.jpeg)
 
 ### 内存分配的问题
 
@@ -35,7 +35,7 @@ excerpt: 这篇文章会用C写一个内存分配器，本质是对malloc(), cal
 
 我们将创建一个名为 `header_block` 的结构体来保存这些信息。具体来说，当我们想要释放 B 时，我们会将 B 的状态设置为空闲状态。当申请新的内存块时，我们可以检查被标记为空闲的内存块，如果申请的空间小于或等于该内存块的大小，我们就直接使用这个空闲内存块，并将其状态修改为非空闲。为了方便管理，我们采用链表结构将申请的内存块链接起来。
 
-![块链图示](https://i.imgur.com/BQqas9C.png)
+![块链图示](/img/posts/BQqas9C.png)
 
 ### 线程安全
 
@@ -239,7 +239,7 @@ void *realloc(void *_Nullable ptr, size_t size) {
 
 `realloc()` 函数首先检查输入参数。如果 `ptr` 为 NULL，那么它就调用 `malloc()` 函数。如果 `size` 为 0，那么它就调用 `free()` 函数并返回 NULL。然后，它检查当前的内存块是否足够大。如果足够大，那么它就直接返回这个块。否则，它就分配一个新的内存块，复制旧的内存块的内容，释放旧的内存块，然后返回新的内存块。
 
-![运行测试结果](https://i.imgur.com/Aas0fDU.png)
+![运行测试结果](/img/posts/Aas0fDU.png)
 
 ### 完整代码
 

@@ -2,8 +2,8 @@
 title: C++ 入门/扫盲
 date: 2023-06-09 08:18:00
 updated: 2025-04-19 16:22:12
-cover: https://i.imgur.com/Ysqn3vw.jpeg
-thumbnail: https://i.imgur.com/Ysqn3vw.jpeg
+cover: /img/posts/Ysqn3vw.jpeg
+thumbnail: /img/posts/Ysqn3vw.jpeg
 categories: [编程, C++, 扫盲]
 tags:
     - c++

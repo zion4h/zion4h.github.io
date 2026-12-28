@@ -3,8 +3,8 @@ title: Systemd 实践 - KVM 虚拟机自动重启
 date: 2025-04-19 18:24:39
 updated: 2025-05-06 14:16:29
 categories: [Linux]
-cover: https://i.imgur.com/VoPapJr.jpg
-thumbnail: https://i.imgur.com/VoPapJr.jpg
+cover: /img/posts/VoPapJr.jpg
+thumbnail: /img/posts/VoPapJr.jpg
 toc: true
 ---
 最近遇到一个需求，需要使用 `systemd` 实现 KVM 虚拟机的自动重启功能。

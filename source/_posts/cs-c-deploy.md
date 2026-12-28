@@ -2,7 +2,7 @@
 title: 搭建 C 语言编程环境指南
 date: 2024-10-01 22:19:39
 updated: 2025-04-19 16:24:20
-cover: https://i.imgur.com/HGBwT6T.jpeg
+cover: /img/posts/HGBwT6T.jpeg
 categories: [编程, C]
 toc: true
 ---
