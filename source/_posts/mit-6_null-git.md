@@ -1,6 +1,7 @@
 ---
 title: MIT 6.NULL 版本控制 (Git)
 date: 2023-04-18 14:20:22
+updated: 2025-04-19 16:22:12
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img005.webp
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img005.webp
 categories: [编程, Labs, MIT 6.Null]

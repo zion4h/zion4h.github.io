@@ -1,6 +1,7 @@
 ---
 title: 复现康威的生命游戏
 date: 2024-07-04 19:13:07
+updated: 2025-04-19 16:22:12
 cover: https://i.imgur.com/QGol8ne.png
 thumbnail: https://i.imgur.com/QGol8ne.png
 categories: ['编程', '扫盲']

@@ -1,6 +1,7 @@
 ---
 title: 如何实现一个内存分配器？
 date: 2024-07-03 10:58:58
+updated: 2025-04-19 16:22:12
 cover: https://i.imgur.com/0oLikma.png
 thumbnail: https://i.imgur.com/0oLikma.png
 categories: ['编程', '扫盲']

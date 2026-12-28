@@ -1,6 +1,7 @@
 ---
 title: MIT 6.824 Lab1 构建一个 MapReduce 系统
 date: 2022-12-01 12:00:00
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img264.jpg
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img264.jpg
 categories: [编程, Labs, MIT 6.824]

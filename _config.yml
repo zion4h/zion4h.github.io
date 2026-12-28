@@ -81,7 +81,7 @@ meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
 ## updated_option supports 'mtime', 'date', 'empty'
-updated_option: 'mtime'
+updated_option: 'date'
 
 # Pagination
 ## Set per_page to 0 to disable pagination
@@ -106,6 +106,8 @@ deploy:
   repo: git@github.com:zion4h/zion4h.github.io.git
   branch: gh-pages
   message: Site updated
+  name: zion4h
+  email: zion4h@users.noreply.github.com
 
 # RSS
 feed:

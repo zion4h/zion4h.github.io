@@ -1,6 +1,7 @@
 ---
 title: 如何用 C 语言编写一个 Shell
 date: 2024-07-14 19:45:43
+updated: 2025-04-19 16:22:12
 cover: https://i.imgur.com/bcF5qZr.jpeg
 thumbnail: https://i.imgur.com/bcF5qZr.jpeg
 categories: ['编程', '扫盲']

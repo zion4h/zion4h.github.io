@@ -1,6 +1,7 @@
 ---
 title: 如何选择开源许可证？
 date: 2023-03-31 00:24:42
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1002.jpg
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1002.jpg
 categories: 

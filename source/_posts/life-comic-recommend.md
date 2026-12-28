@@ -1,6 +1,7 @@
 ---
 title: 一些动漫推荐
 date: 2017-03-15 22:51:06 
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img0100.jpg
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img0100.jpg
 categories: [生活, 评论]

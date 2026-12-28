@@ -1,6 +1,7 @@
 ---
 title: MIT 6.Null Shell 脚本编程和常用工具
 date: 2022-12-12 22:21:35
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img002.jpg
 categories: [编程, Labs, MIT 6.Null]
 tags: 

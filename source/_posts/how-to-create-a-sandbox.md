@@ -1,6 +1,7 @@
 ---
 title: 如何创建一个随意折腾的 Linux 沙盒环境？
 date: 2024-07-02 21:09:21
+updated: 2025-04-19 16:22:12
 cover: https://i.imgur.com/WVccm9R.png
 thumbnail: https://i.imgur.com/WVccm9R.png
 categories: ['编程', '扫盲']

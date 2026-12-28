@@ -1,6 +1,7 @@
 ---
 title: 如何选择你的字体
 date: 2023-04-27 00:27:50
+updated: 2025-04-19 16:22:12
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img008.jpg
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img008.jpg
 categories: [编程, 艺术]

@@ -1,6 +1,7 @@
 ---
 title: 最小生成树
 date: 2023-06-10 17:06:03
+updated: 2025-04-19 16:22:12
 cover: https://i.imgur.com/EI7uBgh.jpeg
 thumbnail: https://i.imgur.com/EI7uBgh.jpeg
 categories: [编程, 算法]

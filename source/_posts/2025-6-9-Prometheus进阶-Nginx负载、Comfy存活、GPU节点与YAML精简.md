@@ -2,6 +2,7 @@
 title: Prometheus 全链路监控实战：  
        Nginx QPS、ComfyUI 存活、GPU 指标，到 Docker-VPN 网段踩坑记录
 date: 2025-06-09 14:00:00
+updated: 2025-06-16 14:22:31
 toc: true
 tags:
   - Prometheus

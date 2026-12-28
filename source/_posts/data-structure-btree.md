@@ -1,6 +1,7 @@
 ---
 title: B 树
 date: 2023-04-01 16:06:46
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1004.jpg
 categories: [编程, 数据结构]
 toc: true

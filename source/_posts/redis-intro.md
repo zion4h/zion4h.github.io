@@ -1,6 +1,7 @@
 ---
 title: Redis 基础扫盲
 date: 2023-03-01 21:29:32
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1000.jpg
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1000.jpg
 categories: [IT, 数据库]

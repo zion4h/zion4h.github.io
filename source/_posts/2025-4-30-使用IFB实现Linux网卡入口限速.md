@@ -1,6 +1,7 @@
 ---
 title: 使用 Linux 流量控制（ifb+tc）实现 Host 上下行带宽管理实录
 date: 2025-04-30 14:52:44
+updated: 2025-05-12 17:13:54
 categories: [Linux, Network]
 tags: [tc, ifb, 流控，带宽管理]
 toc: true

@@ -1,6 +1,7 @@
 ---
 title: MIT 6.824 Lab2 PartA
 date: 2022-12-03 12:00:00
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img259.jpg
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img259.jpg
 categories: [编程, Labs, MIT 6.824]

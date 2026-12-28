@@ -1,6 +1,7 @@
 ---
 title: Java 扫盲（二）集合
 date: 2023-04-07 00:08:42
+updated: 2025-04-19 16:22:12
 cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1007.jpg
 thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1007.jpg
 categories: [编程, Java, 扫盲]
