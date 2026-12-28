@@ -2,7 +2,7 @@
 title: MIT 6.Null 如何玩转Shell
 date: 2022-12-12 13:22:58
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img000.jpeg
+cover: /img/posts/img000.jpeg
 categories: [编程, Labs, MIT 6.Null]
 tags: 
     - shell

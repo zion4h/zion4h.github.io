@@ -2,7 +2,7 @@
 title: CSAPP Lab2 Defusing a Binary Bomb
 date: 2022-06-02 12:00:00
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img251.jpg
+cover: /img/posts/img251.jpg
 categories: [编程, Labs, CMU 15-213]
 toc: true
 ---

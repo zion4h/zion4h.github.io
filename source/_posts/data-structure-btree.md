@@ -2,7 +2,7 @@
 title: B 树
 date: 2023-04-01 16:06:46
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1004.jpg
+cover: /img/posts/wallpaperimg1004.jpg
 categories: [编程, 数据结构]
 toc: true
 tags: 
@@ -56,7 +56,7 @@ B 树和二叉搜索树、红黑树一样，将和关键字相关联的 “**卫
 
 一棵 **2-3 树**由 **2-node** 节点或 **3-node** 节点构成，由 John Hopcroft 于 1970 年发明。
 
-![2-3-tree.png](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/2-3-tree.png)
+![2-3-tree.png](/img/posts/2-3-tree.png)
 
 为了保持平衡，2-3 树的所有叶节点放在同一层，节点元素值也是有序排放的。
 
@@ -64,7 +64,7 @@ B 树和二叉搜索树、红黑树一样，将和关键字相关联的 “**卫
 
 由 **2-3 树**推广，**2-3-4 树**的内部节点还包含 **4-node** 节点。
 
-![2-3-4-tree.png](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/2-3-4-tree.png)
+![2-3-4-tree.png](/img/posts/2-3-4-tree.png)
 
 同样为了保持平衡，**2-3-4 树**所有叶节点也放在同一层，节点元素内部有序排列。
 
@@ -189,7 +189,7 @@ def B_TREE_INSERT_NONFULL(x, k):
 
 这时候，采用 B 树作为数据库索引结构意义出现了。假设我们构建一个 100 阶的 B 树，并让它保存_一百万条数据，那么我们访问一条记录只需要 3 次_，也就是 0.03 秒。
 
-![btree.png](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/btree.png)
+![btree.png](/img/posts/btree.png)
 
 B 树用在数据库有这样几点优势：
 
@@ -216,4 +216,4 @@ MySQL 的 InnoDB 采用 B + 树存储索引，相较于 B 树，由于元素都�
 
 [跳表](https://en.wikipedia.org/wiki/Skip_list)是一个概率数据结构，最大亮点是能够以 ${\mathcal {O}}(\log n)$ 复杂进行查询和增删。它实现快速查询的原理其实很简单，在维持更少元素的子序列上查找即可，这样就能跳过非目标的元素了。
 
-![跳表添加元素](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/Skip_list_add_element-en.gif)
+![跳表添加元素](/img/posts/Skip_list_add_element-en.gif)

@@ -2,7 +2,7 @@
 title: 背包 DP
 date: 2022-12-06 21:29:32
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img006.jpg
+cover: /img/posts/img006.jpg
 categories: [编程, 算法]
 tags: 
     - leetcode 
@@ -93,7 +93,7 @@ $$
 
 优化后的伪代码如下：
 
-![fake code](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/dp-pack-fake-code.png)
+![fake code](/img/posts/dp-pack-fake-code.png)
 
 三重循环不可随意更替，内部第二重循环的逆序是因为在第三重循环会更新 $F \[v]$ 的值，而优化时只能在 $i-1$ 的基础上优化。
 

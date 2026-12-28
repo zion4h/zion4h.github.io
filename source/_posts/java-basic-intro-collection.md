@@ -2,8 +2,8 @@
 title: Java 扫盲（二）集合
 date: 2023-04-07 00:08:42
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1007.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1007.jpg
+cover: /img/posts/wallpaperimg1007.jpg
+thumbnail: /img/posts/wallpaperimg1007.jpg
 categories: [编程, Java, 扫盲]
 tags:
     - java
@@ -18,7 +18,7 @@ toc: true
 
 Java 1.2 版本后通过 java.util.Collection 和 java.util.Map 解决了两个问题：统一管理容器对象，而不用像以前那样各种 API 满天飞，最直观的感受是程序员在算法中用起来很顺手；容易拓展，我们可以很方便地构建一个类似的自定义数据结构。
 
-![Collection Framework hierarchy](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/collection-framework-hierarchy-in-java.webp)
+![Collection Framework hierarchy](/img/posts/collection-framework-hierarchy-in-java.webp)
 
 观察上图，其实可以得出很多观点，比如：
 

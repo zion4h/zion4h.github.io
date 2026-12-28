@@ -2,7 +2,7 @@
 title: 算法（持续更新）
 date: 2013/7/13 20:46:25
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img004.jpg
+cover: /img/posts/img004.jpg
 toc: true
 categories: [编程, 算法]
 tags: 
@@ -25,7 +25,7 @@ tags:
 * [Trie](https://en.wikipedia.org/wiki/Trie)
 * [DFA](https://en.wikipedia.org/wiki/Deterministic_finite_automaton)
 
-![Trie](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/Trie_example.png)
+![Trie](/img/posts/Trie_example.png)
 
 ```rust
 structure Node

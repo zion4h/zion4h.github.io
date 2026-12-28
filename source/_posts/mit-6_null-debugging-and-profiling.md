@@ -2,8 +2,8 @@
 title: MIT 6.Null 调试和性能分析
 date: 2023-05-02 14:31:49
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img009.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img009.jpg
+cover: /img/posts/img009.jpg
+thumbnail: /img/posts/img009.jpg
 categories: [编程, Labs, MIT 6.Null]
 tags:
     - shell
@@ -100,7 +100,7 @@ for _ in range(100):
     time.sleep(0.3)
 ```
 
-![小程序 logger 运行展示](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230502151128.png)
+![小程序 logger 运行展示](/img/posts/20230502151128.png)
 
 终端可以通过颜色提高可读性，像 `ls` 或者 `grep` 都使用 [ANSI 转义序列](https://en.wikipedia.org/wiki/ANSI_escape_code) 来让 shell 修改输出的颜色。e.g.，执行 `echo -e "\e[38;2;255;0;0mThis is red\e[0m"` 会输出一行红色的 This is red 在终端。当然，前提是这个终端支持 [24-bit truecolor](https://github.com/termstandard/colors)，像 Mac OS 的 terminal 就并不支持，需要改用只支持 16 色的 ANSI 转义序列，e.g.，执行 `echo -e "\e[31;1mThis is red\e[0m"`。
 
@@ -114,11 +114,11 @@ for _ in range(100):
 
 我们可以用 [logger](https://www.man7.org/linux/man-pages/man1/logger.1.html) 打印消息到系统日志中，很多编程语言都有绑定对系统日志的打印。
 
-![logger](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230502174410.png)
+![logger](/img/posts/20230502174410.png)
 
 我们也可以用一些可视化效果更好的工具比如 [lnav](https://lnav.org/) 来浏览日志，可以到 [snapcraft](https://snapcraft.io/lnav) 下载。
 
-![lnav](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230502180636.png)
+![lnav](/img/posts/20230502180636.png)
 
 ### 调试器
 
@@ -157,7 +157,7 @@ for _ in range(100):
 
 然而这些时钟 “墙” 可能会误导你做出错误的判断，因为进程可能会在这对时钟间等待某个事件（比如打印），而且其他进程也会在这对时钟间运行。通常 **time 工具**会将 `Real`，`User` 和 `Sys` 时间作区分，“`User + Sys`” 才能得到进程实际消耗的 **CPU 时间**，StackOverflow 上有提出 [相关问题](https://stackoverflow.com/questions/556405/what-do-real-user-and-sys-mean-in-the-output-of-time1)。
 
-![time 演示](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230502190437.png)
+![time 演示](/img/posts/20230502190437.png)
 
 ### Profilers
 
@@ -176,7 +176,7 @@ for _ in range(100):
 
 ### 资源监控
 
-![htop](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230503152037.png)
+![htop](/img/posts/20230503152037.png)
 
 * 泛用监控：最流行的当属 **htop**，它本身是 **top** 的改进版，按 `h` 可以查看详细使用手册。类似的，有 **glances** 的替品，个人觉得排版视觉更美观。
 * **I/O 操作**：[iotop](https://www.man7.org/linux/man-pages/man8/iotop.8.html)

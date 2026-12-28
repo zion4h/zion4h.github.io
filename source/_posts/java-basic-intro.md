@@ -2,8 +2,8 @@
 title: Java 扫盲（一）基础中的基础
 date: 2023-04-05 00:14:33
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1006.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1006.jpg
+cover: /img/posts/wallpaperimg1006.jpg
+thumbnail: /img/posts/wallpaperimg1006.jpg
 categories: [编程, Java, 扫盲]
 tags:
     - java
@@ -15,7 +15,7 @@ toc: true
 
 <!-- more -->
 
-![TIOBE Index 2023](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/TIOB-2023.png)
+![TIOBE Index 2023](/img/posts/TIOB-2023.png)
 
 在学习一门编程语言之前，按照惯例，附上三篇大牛漫谈雄文，分别是 **Paul Graham**、**Bruce Eckel** 和 **Peter Norvig**。
 
@@ -99,7 +99,7 @@ class B extends A{
 
 线程类指那些继承自 Thread 的类，唤醒指让线程状态从阻塞态转为就绪态。
 
-![Thread status](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/thread-status.png)
+![Thread status](/img/posts/thread-status.png)
 
 `wait`, `notify` 和 `notifyAll` 方法是 Java 留给线程通信的，本质是修改锁对象状态。比如其中的 `notify` 就是用来唤醒**单个线程**的。
 
@@ -132,7 +132,7 @@ Java 中的 `String` 底层是 `char` 数组，但是实现了 `CharSequence` �
 
 通过**反射**，我们可以知道一个对象的类是什么，它能够执行哪些方法。换句话说，我们可以在运行时通过反射调用 `private` 方法甚至构造一个对象。
 
-![Java lang pkg](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/javalang.png)
+![Java lang pkg](/img/posts/javalang.png)
 
 我们的调试和测试工具就有用到反射，常用的框架比如 **JDBC**、**Spring**、**SpringBoot** 等都用到了反射，将数据库参数这种都写在配置文件中而不是代码里，让程序运行的时候自动去取。
 
@@ -144,7 +144,7 @@ Java 用异常捕获来处理运行时发生的错误，比如 `ClassNotFoundExc
 
 异常又可以细分为 **Checked Exceptions** 和 **Unchecked Exceptions**，前者是可以恢复的。
 
-![Exceptions](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/exception-java.jpg)
+![Exceptions](/img/posts/exception-java.jpg)
 
 我们可以利用 Java 的异常机制来检测失败和成功而不是笼统返回 `true` 或者 `false`。
 

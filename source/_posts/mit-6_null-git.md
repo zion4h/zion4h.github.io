@@ -2,8 +2,8 @@
 title: MIT 6.NULL 版本控制 (Git)
 date: 2023-04-18 14:20:22
 updated: 2025-04-19 16:22:12
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img005.webp
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img005.webp
+thumbnail: /img/posts/img005.webp
+cover: /img/posts/img005.webp
 categories: [编程, Labs, MIT 6.Null]
 tags: 
     - shell
@@ -26,7 +26,7 @@ toc: true
 
 ## Git 数据模型
 
-![Git by xkcd](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/git-xkcd.png)
+![Git by xkcd](/img/posts/git-xkcd.png)
 
 这个漫画讽刺了 Git 的接口设计，太过抽象容易让人困惑，以至于最后大家都像念魔咒一样用它。但如果我们自底向上，先去了解 Git 的底层设计，也就是 **Git 数据模型**，理解起 **Git** 的运作来会更加的轻松。
 
@@ -202,19 +202,19 @@ o <-- o <-- o <-- o <---- o
 
 \*\*Fast-Forward Merge（快进式合并）\*\* 其实并不需要我们做额外操作，它是 Git 本身内置的。
 
-![快进式合并](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230503163121.png)
+![快进式合并](/img/posts/20230503163121.png)
 
 ### Three-Way Merge
 
 如果在合并时使用 `--no-ff` 参数，Git 就会采用 **Three-Way Merge（三方合并）**。所谓三方合并是同 “先 `diff`，再手工决定” 的两方合并相区别的，它会根据原始文档内容判断到底该保留谁的，简单来说是舍旧迎新策略。
 
-![三方合并](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230503165154.png)
+![三方合并](/img/posts/20230503165154.png)
 
 ### Squash Merge
 
 \*\*Squash Merge（压缩式合并）\*\* 本身和普通 `merge` 没什么两样，但是它能让整个 log 更加干净。我们正常合并会让新 `commit` 拥有两个父节点，但很多时候我们的分支只是做了一些很细小的修改，如果直接 `merge` 会让整个 log 看着非常乱，而压缩式合并能够解决我们这种需求。当然，它是原理本身不难猜到，就是将分支改动在主干上重放，然后需要手动 `commit`。
 
-![压缩式合并](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230503171038.png)
+![压缩式合并](/img/posts/20230503171038.png)
 
 ### Rebase
 
@@ -260,25 +260,25 @@ if __name__ == '__main__':
 
 ### 查看
 
-![git branch -vv](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/git-branch-vv.png)
+![git branch -vv](/img/posts/git-branch-vv.png)
 
 ### 添加猫猫功能
 
-![add cat feature](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230423163903.png)
+![add cat feature](/img/posts/20230423163903.png)
 
 ### 添加狗狗功能
 
-![add dog feature](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230423164506.png)
+![add dog feature](/img/posts/20230423164506.png)
 
 ### 合并分支
 
-![合并猫狗](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230423165417.png)
+![合并猫狗](/img/posts/20230423165417.png)
 
-![冲突代码](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/0C0uJtMNir.png)
+![冲突代码](/img/posts/0C0uJtMNir.png)
 
 代码冲突解决后记得将冲突文件添加到暂存区，最后键入 `git merge --continue`，解决！
 
-![over](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230423165822.png)
+![over](/img/posts/20230423165822.png)
 
 ## 实践 2 远程访问
 
@@ -286,19 +286,19 @@ if __name__ == '__main__':
 
 将本地 git 项目和远程项目绑定，如果是从远端拷贝到本地，那直接克隆就好。但若是先建立的本地项目，想要发送到远程，则需要配置 remote，再 push。
 
-![添加远程仓库](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230523180410.png)
+![添加远程仓库](/img/posts/20230523180410.png)
 
 ### 同步更新
 
 你在修改代码的同时，别人也在修改代码，因次我们除了保持本地与远程同名分支代码的同步外，想要合并到主干分支，务必请求 pull request 简称 PR。
 
-![提交 PR](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230523182656.png)
+![提交 PR](/img/posts/20230523182656.png)
 
 上传到远端分支 Bob 后，我们可以提交 PR，然后仓库管理员会审核，如果有冲突的代码会手动解决冲突。
 
-![远程审核](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230523182951.png)
+![远程审核](/img/posts/20230523182951.png)
 
-![手动修改并通过](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230523183208.png)
+![手动修改并通过](/img/posts/20230523183208.png)
 
 ## 参考
 

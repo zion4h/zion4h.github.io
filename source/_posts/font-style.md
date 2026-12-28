@@ -2,8 +2,8 @@
 title: 如何选择你的字体
 date: 2023-04-27 00:27:50
 updated: 2025-04-19 16:22:12
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img008.jpg
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img008.jpg
+thumbnail: /img/posts/img008.jpg
+cover: /img/posts/img008.jpg
 categories: [编程, 艺术]
 tags:
     - font
@@ -20,7 +20,7 @@ toc: true
 
 中文字体本身有楷体、宋体、仿宋、黑体和圆体等区分，但在计算机中我们一般就参考英文字体分类方式，继续按**衬线**、**无衬线**、**艺术字**、**手写体**和**等宽体**区分即可。为什么不参考传统方式呢？因为在我看来，中国并无特殊地方，中文也并无特殊地方，对于文字这类交流工具，统一、规范才是我们第一需要参考的，其次是美观。何谓美观？优雅律动符合数学之道，而不是动不动嚷嚷着两千年如何如何。旧不如新也是必然的，中文字体的选择太少我想跟太循规蹈矩脱不了干系。
 
-![宋体 vs 黑体](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230430153334.png)
+![宋体 vs 黑体](/img/posts/20230430153334.png)
 
 宋体就是一种典型的衬线字体，而黑体则是一种典型的非衬线字体，在电子阅读体验上我更喜欢后者，即使长时间阅读也不会很累，但前者会让我望而生畏，没有阅读的欲望。
 
@@ -30,7 +30,7 @@ toc: true
 
 ## 衬线字体、无衬线字体和等宽字体
 
-![Sans Serif vs Serif](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/Sans_Serif-2.jpg)
+![Sans Serif vs Serif](/img/posts/Sans_Serif-2.jpg)
 
 简单来说，**衬线字体 Serif** 和 **无衬线字体 Sans Serif** 的区别就是字的结束点有没有用衬线修饰。如上图，我们其实很容易区分二者，其中 sans 在拉丁文中意为 without。
 
@@ -46,7 +46,7 @@ toc: true
 
 就阅读体验来说，电脑和书本是很不一样的，像经典的红头文件这种办公用纸基本都是**仿宋体 GB2312**，看到就一股子官僚气，如果有人在网页上也统统用这种字体就会让读者感到很无聊。作为一个读者而言，我的阅读和设备、系统、浏览器有关。我用的显示器是 AOC 的 **U27P2C**，当时主要考虑了两个属性，一个是 4k 屏幕，另一个是 Type-C 反充。我使用的浏览器是 Chrome 和 Firefox，会将网页放大到 125% 乃至 133%，浏览器本身也需要你为衬线和无衬线分别选择一款字体。Mac 的阅读体验会优于 Windows，这是一种直观感受，但我没有去深究原因。
 
-![Firefox 字体设置](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230430161055.png)
+![Firefox 字体设置](/img/posts/20230430161055.png)
 
 ## font-family
 

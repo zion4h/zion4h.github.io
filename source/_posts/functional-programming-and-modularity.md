@@ -2,8 +2,8 @@
 title: 函数式编程和模块化
 date: 2022-12-11 12:00:00
 updated: 2025-04-19 16:22:12
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img009.jpg
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img009.jpg
+thumbnail: /img/posts/img009.jpg
+cover: /img/posts/img009.jpg
 toc: true
 categories: 
     - [编程, 函数式编程]

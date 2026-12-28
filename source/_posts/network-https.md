@@ -2,7 +2,7 @@
 title: 计算机网络 HTTPS
 date: 2023-03-27 22:50:39
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1001.jpg
+cover: /img/posts/wallpaperimg1001.jpg
 categories: 
     - [IT, 网络]
 toc: true
@@ -51,7 +51,7 @@ SSL 升级之后就成了 TLS，核心我们只需要记住两点：**非对称�
 
 为了保证客户端拿到手的公钥是服务端的而不是黑客的，我们还需要数字证书和 CA 去验证身份。
 
-![ca.jpg](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/network.jpg)
+![ca.jpg](/img/posts/network.jpg)
 
 ## 参考
 

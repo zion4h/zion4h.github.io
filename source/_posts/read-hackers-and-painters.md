@@ -2,8 +2,8 @@
 title: 读《黑客与画家》有感
 date: 2023-05-20 18:25:06
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img012.png
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img012.png
+cover: /img/posts/img012.png
+thumbnail: /img/posts/img012.png
 categories: [生活, 评论]
 tags:
     - 黑客文化

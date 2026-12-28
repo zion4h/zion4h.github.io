@@ -2,7 +2,7 @@
 title: CSAPP Lab1 Manipulating Bits
 date: 2022-06-01 12:00:00
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img455.jpg
+cover: /img/posts/img455.jpg
 categories: [编程, Labs, CMU 15-213]
 toc: true
 ---

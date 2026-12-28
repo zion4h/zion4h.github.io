@@ -2,8 +2,8 @@
 title: 并发编程
 date: 2023-05-21 20:23:03
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img013.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img013.jpg
+cover: /img/posts/img013.jpg
+thumbnail: /img/posts/img013.jpg
 categories: [编程, 并发]
 tags:
     - 并发
@@ -17,7 +17,7 @@ toc: true
 
 <!--more-->
 
-![Intel CPU Introductions](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/CPU.png)
+![Intel CPU Introductions](/img/posts/CPU.png)
 
 ## 并发还是并行？
 

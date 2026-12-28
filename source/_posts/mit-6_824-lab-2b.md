@@ -2,7 +2,7 @@
 title: 6-824-LAB-2B
 date: 2022-12-08 10:22:53
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img000.jpeg
+cover: /img/posts/img000.jpeg
 categories: [编程, Labs, MIT 6.824]
 tags: 
     - raft
@@ -17,7 +17,7 @@ toc: true
 
 ## 流程分析
 
-![appendentries-rpc](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/appendentries-rpc.png)
+![appendentries-rpc](/img/posts/appendentries-rpc.png)
 
 下面讨论安全复制，当一个 **entry** 被复制到主体服务器后，我们称它和在其之前的全部 entry 都是可提交的。而 `leader` 会一直记录可提交 **entry** 的最高下标即 **commitIndex**，并在发送 **append** 消息以及心跳时一并传递。当一个 `follower` 知道一个 **entry** 时可提交时，它会将其应用到本地状态机上。
 
@@ -39,7 +39,7 @@ _**Livelocks**_
 
 在 Lab2 中，产生**活锁**的常见场景是，刚选出一个新 `leader`，此时一个其他节点又发起了新的选举导致新 `leader` 立马被抛弃。解决这个问题的关键在于重置选举计时器的时机，我们只会在如下三个场景重置：<u>a）从当前 leader 处获得 **append 消息**时；b）发起新的选举时；c）向 candidate 投票时。</u>
 
-![requestvote-rpc](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/requestvote-rpc.png)
+![requestvote-rpc](/img/posts/requestvote-rpc.png)
 
 其中 c 情况尤为特别，当网络不稳定时，不同服务器底层日志可能有差异，这时候只会有少数几个服务器满足 _**up-to-date**_ 要求。如果每当有投票请求就重置计时器而不是确定投票时重置，那么满足 _**up-to-date**_ 日志的服务器可能迟迟不能开始选举。另外，一旦 candidate 超时就要立刻发起新的选举。
 

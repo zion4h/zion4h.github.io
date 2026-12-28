@@ -2,8 +2,8 @@
 title: 如何选择开源许可证？
 date: 2023-03-31 00:24:42
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1002.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1002.jpg
+cover: /img/posts/wallpaperimg1002.jpg
+thumbnail: /img/posts/wallpaperimg1002.jpg
 categories: 
     - [编程, 开源]
 toc: true
@@ -51,13 +51,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 [Apache 协议](https://en.wikipedia.org/wiki/Apache_License) 是自由软件协议，而由 Mozilla 基金会开发的 [MPL 协议](https://en.wikipedia.org/wiki/Mozilla_Public_License) 则更适用于专有软件。
 
 如果实在感到迷惑，可以看下面**阮一峰**制作的一图流：
-![Open Source License Choice](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/open-source-license.png)
+![Open Source License Choice](/img/posts/open-source-license.png)
 
 ## Creative Commons
 
 [Creative Commons 许可证](https://creativecommons.org/licenses/)是允许免费分发其他受版权保护的 “作品” 的几种公共版权许可证之一。你只需要做出[两个选择](https://creativecommons.org/choose/)，是否共享以及是否商用。
 
-![署名-非商业性使用-相同方式共享 4.0 国际](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/20230507214354.png)
+![署名-非商业性使用-相同方式共享 4.0 国际](/img/posts/20230507214354.png)
 
 ## 参考
 

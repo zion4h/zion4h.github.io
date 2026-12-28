@@ -2,8 +2,8 @@
 title: Redis 基础扫盲
 date: 2023-03-01 21:29:32
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1000.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1000.jpg
+cover: /img/posts/wallpaperimg1000.jpg
+thumbnail: /img/posts/wallpaperimg1000.jpg
 categories: [IT, 数据库]
 toc: true
 tags: 
@@ -30,19 +30,19 @@ tags:
 
 尽管 C 语言本身就有定义字符串，但是 Redis 为了存储二进制文件重新自动定义了一个 String，准确的说是用 `SDS` **简单动态字符串**实现的，String 是 Redis 最常用也是最基本的数据类型，注意区分数据类型和数据结构，`SDS` 是数据结构。
 
-![String](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/redis-data-structures-strings.svg)
+![String](/img/posts/redis-data-structures-strings.svg)
 
 ### List
 
 List 可以简单当做一个双链表结构，支持双端插入和取出，不过一旦深入，就会发现它的底层并不简单。List 基本单元是 `quicklist`，而 `quicklist` 的基本单元是 `ziplist`。`ziplist` 自己又是一个特殊**双链表**，它使用**连续块并且没有维护双指针**，另一方面它保存前一个 `entry` 的长度和当前 `entry` 的长度，进而推断出下一个元素和上一个元素起始位置。为什么要这么嵌套循环设计呢？答案是为了节省内存，因为 Redis 本身是基于内存的，如果基于传统链表实现，那么肯定会产生大量内存碎片，非常浪费。
 
-![List](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/redis-data-structures-lists.svg)
+![List](/img/posts/redis-data-structures-lists.svg)
 
 ### Hash
 
 Hash 是标准的 **HashTable 架构**，即依靠挂链来解决冲突，如果 K/V 长度较小，Redis 会用 `ziplist` 取代 hashtable 对象，其他的感觉没什么好说的。
 
-![Hash](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/redis-data-structures-hashes.svg)
+![Hash](/img/posts/redis-data-structures-hashes.svg)
 
 ### Set
 
@@ -52,19 +52,19 @@ Set 可以由 `intset` 或 `hashtable` 构成，原因和 Hash 类似，当一�
 
 ZSet 也是集合，我们在插入元素的同时要声明该元素的分数，以便它内部比较排序。然后，再谈论下它的底层结构，一般我们用 `ziplist` 或者 `skiplist` 构成，只有在元素个数少于 128 并且元素长度小于 64 字节时使用 `ziplist`。
 
-![ZSet](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/redis-data-structures-sorted-sets.svg)
+![ZSet](/img/posts/redis-data-structures-sorted-sets.svg)
 
 跳表是在链表基础上发展而来的，为了提升查询效率，我们可以在单链表之上再加一层链表，但只保留一半，每个元素除了指向后一个元素还指向下一层的 “自己”，其可行性是建立在元素有序排列的基础之上的。当然，看到这里，我们不难想到，跳表稍微复杂点的地方是插入和删除，会以类似查询的方式对相邻元素更新。
 
 简单来说，记住下面这张图即可
 
-![Redis structur](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/redis-total-structure.png)
+![Redis structur](/img/posts/redis-total-structure.png)
 
 ### Bitmap
 
 位图对象也是为了节省内存而设计的，如果光看手册可能不知道它该用在什么地方，其实最常见的使用场景就是海量数据统计，比如判断用户是否在线，我们可以根据用户 ID 来获取位图偏移量，对该比特位上设置用户当前登录状态。
 
-![Bitmap](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/redis-data-structures-bitmaps.svg)
+![Bitmap](/img/posts/redis-data-structures-bitmaps.svg)
 
 其他应用场景：用户每月签到情况、连续签到用户总数（这里有用到 **BITOP**）
 

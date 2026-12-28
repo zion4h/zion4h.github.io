@@ -2,8 +2,8 @@
 title: 输入网址按回车发生了什么？
 date: 2023-04-03 19:28:30
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1005.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/wallpaperimg1005.jpg
+cover: /img/posts/wallpaperimg1005.jpg
+thumbnail: /img/posts/wallpaperimg1005.jpg
 categories: 
     - [IT, 网络]
 tags: 
@@ -44,7 +44,7 @@ toc: true
 
 当我们获取 ip 后，要通过 **TCP** 连接目标服务器进行通信，这个建立连接的过程我们一般形象地称为**三次握手**。
 
-![TCP connection](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/TCP-connection.png)
+![TCP connection](/img/posts/TCP-connection.png)
 
 1. 第一步，客户端想要和服务器建立连接，因此它向服务器发送了一个带 **SYN** 的段，并告诉服务器它将从哪个序列号开始发送段
 2. 第二步，服务器返回一个带 **SYN** 和 **ACK** 的段，其中 **ACK** 表示它响应第一步客户端发送来的段，而 **SYN** 则表示它可能从哪个序列号开始发送
@@ -54,13 +54,13 @@ toc: true
 
 浏览器会帮我们构造 **HTTP** 请求，发送给服务器。**HTTP** 请求由请求行、请求头和请求体三部分构成，请求行由**请求方法**、**URL** 字段（如 `/`）和 **HTTP 协议版本** 字段 3 个部分组成；请求头是一组 `key: value`；在请求头和请求体之间有一个空行 `CRLF`，_请求体可以为空_。
 
-![HTTP request](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/https-request.webp)
+![HTTP request](/img/posts/https-request.webp)
 
 ## 渲染页面
 
 接收到服务器响应文本后，浏览器开始渲染页面：
 
-![DOM tree](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/1200px-DOM-model.svg.png)
+![DOM tree](/img/posts/1200px-DOM-model.svg.png)
 
 1. 根据 HTML 解析 DOM 树
 2. 根据 CSS 解析 CSS 规则树
@@ -68,13 +68,13 @@ toc: true
 4. 根据生成的渲染树计算每个节点的信息
 5. 根据每个节点的信息绘制画面给用户
 
-![CSS rule](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/css-rule.svg)
+![CSS rule](/img/posts/css-rule.svg)
 
 ## TCP 四次挥手
 
 TCP 断开连接过程我们一般简称四次挥手，具体过程如下：
 
-![TCP release](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/tcp-release.png)
+![TCP release](/img/posts/tcp-release.png)
 
 1. 第一步，假设客户端决定断开连接（注意，服务端也可以选择断开），则它向服务器发送一个带 FIN 的段，并进入 FIN\_WAIT\_1 状态
 2. 第二步，服务端响应第一步中客户端发出的断开连接请求，因此发送一个带 ACK 的段

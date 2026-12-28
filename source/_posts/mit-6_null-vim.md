@@ -2,7 +2,7 @@
 title: MIT 6.Null Vim
 date: 2022-12-16 15:36:26
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img003.jpg
+cover: /img/posts/img003.jpg
 categories: [编程, Labs, MIT 6.Null]
 tags: 
     - vim

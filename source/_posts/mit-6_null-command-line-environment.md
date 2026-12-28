@@ -2,7 +2,7 @@
 title: MIT 6.Null 命令行环境部署
 date: 2022-12-17 12:48:33
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img001.jpg
+cover: /img/posts/img001.jpg
 categories: [编程, Labs, MIT 6.Null]
 tags: 
     - shell
@@ -38,17 +38,17 @@ while true:
     i += 1
 ```
 
-![kill process](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/Kill-process.png)
+![kill process](/img/posts/Kill-process.png)
 
 当然，一种更优雅直接的方式是向进程传递 `SIGTERM` 信号，利用 [kill](https://www.man7.org/linux/man-pages/man1/kill.1.html) 命令向进程发送信号。
 
-![kill -l](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/kill-15.png)
+![kill -l](/img/posts/kill-15.png)
 
 ### 暂停或将进程放入后台
 
 想要让运行的 **Job** 暂停，可以键入 `Ctrl z` 发送信号 `SIGTSTP`，这里面的 **TSTP** 是 **Terminal Stop** 的缩写。而之后则可以使用 [bg](https://man7.org/linux/man-pages/man1/bg.1p.html) 或者 [fg](https://www.man7.org/linux/man-pages/man1/fg.1p.html) 命令将暂停的任务继续运行。
 
-![前后台Job控制](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/fg-bg-demo.png)
+![前后台Job控制](/img/posts/fg-bg-demo.png)
 
 想要查看更多信号相关信息，可以点击 [here](https://en.wikipedia.org/wiki/Signal_\(IPC\))，或者直接键入 `man signal` 在终端查看。
 
@@ -56,7 +56,7 @@ while true:
 
 一次性运行多个任务的时候，我们可以同时开多个终端窗口监视它们进度，但在命令行界面使用终端多路复用器是一种更加通用的解决方案，尤其在远程连接机器的时候。
 
-![tmux demo](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/tmux.png)
+![tmux demo](/img/posts/tmux.png)
 
 最流行的终端多路复用器就是 **TMUX**，可以自己配置快捷键来快速创建和切换标签和界面。在 **TMUX** 中，一个 **Session** 就是一个独立的工作空间可以有多个窗口，而一个窗口就是一个可视标签同一个 **Session** 可以切割出多个窗口，一个窗口可以分为多个 **Pane**。
 

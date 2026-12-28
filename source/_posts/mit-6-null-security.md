@@ -2,8 +2,8 @@
 title: MIT 6.Null 安全和密码学
 date: 2023-05-04 22:16:10
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img010.png
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img010.png
+cover: /img/posts/img010.png
+thumbnail: /img/posts/img010.png
 categories: [编程, Labs, MIT 6.Null]
 tags:
     - shell
@@ -20,7 +20,7 @@ toc: true
 
 想要保证计算机安全，就需要高强度的密码，让别人猜不着。但是什么才算高强度的密码呢？答案是**香农熵**。香农熵常用来测量随机性，而_随机性越高的密码强度也更高_。
 
-![密码强度](https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/password_strength.png)
+![密码强度](/img/posts/password_strength.png)
 
 正如上面 XKCD 漫画所描述的那样，密码强度这个概念可能有点反直觉，因为人们通常会将 “**高强度密码**” 同 “**人类难记住的密码**” 相混淆。那些用古诗去切换密码并洋洋得意的人，比如 `2Ghymcl-1Hblsqt`，甚至不少是计算机专家。
 

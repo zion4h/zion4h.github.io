@@ -2,8 +2,8 @@
 title: 单源最短路径问题
 date: 2023-05-21 20:34:23
 updated: 2025-04-19 16:22:12
-cover: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img014.jpg
-thumbnail: https://cdn.jsdelivr.net/gh/zion4h/picture-home@main/img014.jpg
+cover: /img/posts/img014.jpg
+thumbnail: /img/posts/img014.jpg
 categories: [编程, 算法]
 tags:
     - 算法
