@@ -5,10 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img264.jpg
 thumbnail: /img/posts/img264.jpg
 categories: [编程, Labs, MIT 6.824]
-tags: 
-    - raft
-    - go
 toc: true
+topic: MIT 6.824
+tags: [分布式, Go]
+keywords: [raft]
 ---
 
 遵循 [lab 页](https://pdos.csail.mit.edu/6.824/labs/lab-mr.html) 指导，并在本地部署好项目。我在观摩完 mrsequential 部分的代码后，再结合 [MapReduce 论文](https://static.googleusercontent.com/media/research.google.com/zh-CN//archive/mapreduce-osdi04.pdf)，理清了基本思路。

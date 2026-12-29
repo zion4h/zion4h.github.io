@@ -6,6 +6,8 @@ categories: [Linux]
 cover: /img/posts/VoPapJr.jpg
 thumbnail: /img/posts/VoPapJr.jpg
 toc: true
+topic: 运维实战
+tags: [Linux, 运维]
 ---
 最近遇到一个需求，需要使用 `systemd` 实现 KVM 虚拟机的自动重启功能。
 

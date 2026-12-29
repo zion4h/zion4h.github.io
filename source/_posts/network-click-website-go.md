@@ -6,11 +6,10 @@ cover: /img/posts/wallpaperimg1005.jpg
 thumbnail: /img/posts/wallpaperimg1005.jpg
 categories: 
     - [IT, 网络]
-tags: 
-    - 网络
-    - dns
-    - tcp
 toc: true
+topic: 网络与数据库
+tags: [网络]
+keywords: [dns, tcp]
 ---
 
 当我们在浏览器输入 `https://www.youtbe.com`，并按下 `Enter` 键，便能进入油管慢慢泡视频。在这个过程中，究竟发生了什么？其实简单来说就是一个 URL 解析、DNS 查询、TCP 连接、HTTP 连接、页面渲染以及断开连接，下面，我将按序详细描述整个过程。

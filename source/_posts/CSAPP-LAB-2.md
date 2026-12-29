@@ -5,6 +5,8 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img251.jpg
 categories: [编程, Labs, CMU 15-213]
 toc: true
+topic: CSAPP
+tags: [C/C++]
 ---
 
 由于实验需要在 x86-64 环境下使用，因此我不得不放弃使用 m1 芯片的 mac 转而使用 win10 在虚拟机上跑了个 centos，这里用 vmware 安装好后，再在 centos 上安装 GDB 即可。

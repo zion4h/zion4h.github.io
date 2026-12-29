@@ -1,0 +1,10 @@
+<% const hs = headings(page); const topic = topic_of(page); const group = topic_groups().flatMap(g => g.children || [g]).find(g => g.name === topic) || { posts: [] }; -%>
+<div class="b">
+<aside class="ix"><% if (hs.length > 1) { %><h2>本页</h2><ul><% hs.forEach(h => { %><li<%- h.depth ? ' class="l3"' : '' %>><a href="#<%= encodeURIComponent(h.id) %>"><%- h.text %></a></li><% }) %></ul><% } %>
+<h2><%= topic %></h2><ul><% group.posts.forEach(p => { %><li><a<%- p.path === page.path ? ' aria-current="page"' : '' %> href="<%= url_for(p.path) %>"><%= p.title %></a></li><% }) %></ul></aside>
+<main class="main"><h1><%= page.title %></h1>
+<p class="by"><%= date(page.date, 'YYYY-MM-DD') %>，<%= topic %><% if (page.tags.length) { %>，<%- page.tags.map(t => `<a href="${url_for(t.path)}">${escape_html(t.name)}</a>`).join('、') %><% } %><% if (theme.busuanzi) { %><span id="busuanzi_container_page_pv" style="display:none">，<span id="busuanzi_value_page_pv"></span> 次阅读</span><% } %></p>
+<div class="md"><%- page.content %></div>
+<nav class="pn"><% if (page.prev && !page.prev.hidden) { %><span>后一篇：<a href="<%= url_for(page.prev.path) %>"><%= page.prev.title %></a></span><% } %><% if (page.next && !page.next.hidden) { %><span>前一篇：<a href="<%= url_for(page.next.path) %>"><%= page.next.title %></a></span><% } %></nav>
+<% if (theme.comment && page.comments !== false) { const c = theme.comment; %><section id="comments" data-gitalk="<%= JSON.stringify({ id: comment_id(page), repo: c.repo, owner: c.owner, admin: c.admin, clientID: c.client_id, clientSecret: c.client_secret, language: 'zh-CN' }) %>"></section><% } %></main>
+</div>

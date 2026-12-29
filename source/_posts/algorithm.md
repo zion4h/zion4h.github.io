@@ -5,9 +5,9 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img004.jpg
 toc: true
 categories: [编程, 算法]
-tags: 
-    - leetcode
-    - algorithm
+topic: 算法
+tags: [算法]
+keywords: [leetcode]
 ---
 
 > The palest ink is better than the best memory.

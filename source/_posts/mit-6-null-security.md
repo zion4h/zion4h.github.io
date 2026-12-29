@@ -5,11 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img010.png
 thumbnail: /img/posts/img010.png
 categories: [编程, Labs, MIT 6.Null]
-tags:
-    - shell
-    - security
-    - cryptography
 toc: true
+topic: MIT 6.Null
+tags: [安全]
+keywords: [cryptography, security]
 ---
 
 标题很唬人，但实际上我们并不需要去学习如何设计安全系统或密码协议，而只需要理解和实际编程相关的东西，比如在 Git 中使用 **Hash 函数**或在 SSH 中使用 **KDF** 和**对称非对称加密**，密码学突然就接地气了。

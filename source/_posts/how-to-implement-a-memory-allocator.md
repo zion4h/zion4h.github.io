@@ -5,10 +5,11 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/0oLikma.png
 thumbnail: /img/posts/0oLikma.png
 categories: ['编程', '扫盲']
-tags:
-    - intro
 toc: true
 excerpt: 这篇文章会用C写一个内存分配器，本质是对malloc(), calloc(), realloc() 和 free()的复现。
+topic: 从零实现
+tags: [C/C++, 并发]
+keywords: [malloc]
 ---
 
 ## 使用 C 语言实现内存分配器

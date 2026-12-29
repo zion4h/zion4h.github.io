@@ -5,10 +5,11 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/WVccm9R.png
 thumbnail: /img/posts/WVccm9R.png
 categories: ['编程', '扫盲']
-tags:
-    - intro
 toc: true
 excerpt: 项目式学习（Project Based Learning）能够快速检验和提高一个人的编程水平，而学习过程中又不可避免地会编写运行一些 Demo。然而，如果直接使用 Windows 或者 MacOS 多少会面临环境部署问题，因此拥有一个能随意折腾地 Linux 沙盒对我来说开始变得尤为迫切。因此，在本篇博客中，我将介绍如何在 Windows 上轻松创建一个 Linux 沙盒。
+topic: 运维实战
+tags: [Linux]
+keywords: [Vagrant, 虚拟机]
 ---
 
 ### 介绍

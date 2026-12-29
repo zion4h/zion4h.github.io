@@ -5,10 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img013.jpg
 thumbnail: /img/posts/img013.jpg
 categories: [编程, 并发]
-tags:
-    - 并发
-    - TODO
 toc: true
+topic: 语言与编程
+tags: [并发, Java]
+todo: true
 ---
 
 > “[The Free Lunch Is Over](http://www.gotw.ca/publications/concurrency-ddj.htm)” -- Herb Sutter

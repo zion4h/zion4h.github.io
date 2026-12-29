@@ -6,8 +6,8 @@ cover: /img/posts/wallpaperimg1003.jpg
 categories: 
     - [IT, 数据库]
 toc: true
-tags: 
-    - mysql
+topic: 网络与数据库
+tags: [数据库]
 ---
 
 **MySQL** 是一个 **GPL 开源**的 **DBMS** （关系数据库管理系统），根据 [DB-Engines](https://db-engines.com/en/ranking)，截止 2023 年它的流行程度已仅次于 Oracle。其实有很多其他比 MySQL 好用的 DBMS，但为什么它能如此受欢迎呢，个人认为主要有三点：**开源免费**、**简单易用**、**知名度高**。

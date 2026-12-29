@@ -5,6 +5,8 @@ updated: 2025-04-19 16:24:20
 cover: /img/posts/HGBwT6T.jpeg
 categories: [编程, C]
 toc: true
+topic: 语言与编程
+tags: [C/C++, 工具]
 ---
 
 C 语言是一个经典且高效的编程语言，广泛应用于操作系统、嵌入式系统等开发中。本文将详细介绍如何在 Linux 环境下搭建一个 C 语言开发环境，包括编译器安装、代码编辑器设置、Git 全局配置、Zsh 快捷键优化等，帮助你快速上手 C 语言编程。

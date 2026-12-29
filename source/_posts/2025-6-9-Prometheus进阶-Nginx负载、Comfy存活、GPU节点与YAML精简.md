@@ -4,14 +4,11 @@ title: Prometheus 全链路监控实战：
 date: 2025-06-09 14:00:00
 updated: 2025-06-16 14:22:31
 toc: true
-tags:
-  - Prometheus
-  - Docker
-  - Nginx
-  - GPU
-  - Blackbox
 categories:
   - Ops
+topic: 运维实战
+tags: [运维]
+keywords: [Blackbox, 监控]
 ---
 
 > 一篇给团队新人看的「一把梭」笔记：  

@@ -1,0 +1,1 @@
+<main class="main one"><h1><%= page.title %></h1><ul class="tg"><% site[page.terms].toArray().filter(t => t.length).sort((a, b) => b.length - a.length || a.name.localeCompare(b.name)).forEach(t => { %><li><a href="<%= url_for(t.path) %>"><%= t.name %></a> <small><%= t.length %></small></li><% }) %></ul></main>

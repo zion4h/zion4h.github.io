@@ -5,10 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img016.jpg
 thumbnail: /img/posts/img016.jpg
 categories: [IT]
-tags:
-    - 算法
-    - DP
 toc: true
+topic: 算法
+tags: [算法]
+keywords: [动态规划]
 ---
 
 算法常见题之**数位 DP**，从题面来看数据范围很大（比如 10 的 20 次方，**无法暴力**），喜欢问在 `[L, R]` 中有多少符合的数。

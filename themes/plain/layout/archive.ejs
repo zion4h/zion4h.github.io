@@ -1,0 +1,2 @@
+<main class="main one"><h1><%= page.tag || page.category || '归档' %></h1>
+<% let year = 0; shown(page.posts).forEach(p => { const y = date(p.date, 'YYYY'); if (y !== year) { %><%- year ? '</ul>' : '' %><h2 class="y"><%= y %></h2><ul class="ls"><% year = y; } %><li><time datetime="<%= date(p.date, 'YYYY-MM-DD') %>"><%= date(p.date, 'MM-DD') %></time><a class="t" href="<%= url_for(p.path) %>"><%= p.title %></a></li><% }) %></ul></main>

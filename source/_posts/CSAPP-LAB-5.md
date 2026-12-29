@@ -5,6 +5,8 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img253.jpg
 categories: [编程, Labs, CMU 15-213]
 toc: true
+topic: CSAPP
+tags: [C/C++]
 ---
 
 ## 环境准备

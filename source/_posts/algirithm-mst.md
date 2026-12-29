@@ -5,10 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/EI7uBgh.jpeg
 thumbnail: /img/posts/EI7uBgh.jpeg
 categories: [编程, 算法]
-tags:
-    - 算法
-    - MST
 toc: true
+topic: 算法
+tags: [算法]
+keywords: [MST]
 ---
 
 **最小生成树**源于最短电路连接，我们希望连接所有组件的针脚，同时又巴不得连线最短。由于连接了全部点，同时无环，因此又叫最小树。

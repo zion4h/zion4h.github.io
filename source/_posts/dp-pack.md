@@ -4,10 +4,10 @@ date: 2022-12-06 21:29:32
 updated: 2025-04-19 16:22:12
 cover: /img/posts/img006.jpg
 categories: [编程, 算法]
-tags: 
-    - leetcode 
-    - algorithm
 toc: true
+topic: 算法
+tags: [算法]
+keywords: [leetcode, 动态规划]
 ---
 
 背包问题探讨了如何用有限背包去装入尽可能多或者尽可能贵的物品，或者说用**有限空间换取最大价值的问题**。当然，问题是多样化的，我们需要将问题中涉及到的资源抽象对应到背包的空间和价值两个维度上。

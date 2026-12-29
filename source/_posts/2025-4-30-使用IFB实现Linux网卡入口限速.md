@@ -3,8 +3,10 @@ title: 使用 Linux 流量控制（ifb+tc）实现 Host 上下行带宽管理实
 date: 2025-04-30 14:52:44
 updated: 2025-05-12 17:13:54
 categories: [Linux, Network]
-tags: [tc, ifb, 流控，带宽管理]
 toc: true
+topic: 运维实战
+tags: [Linux, 网络]
+keywords: [限速, 流控]
 ---
 
 为实现对 Host 的上下行速度控制，需要借助 Linux 流量控制相关工具。Linux 流量控制包含三个部分：**流量分类、流量标记、流量策略**。

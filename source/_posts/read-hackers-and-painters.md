@@ -5,10 +5,9 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img012.png
 thumbnail: /img/posts/img012.png
 categories: [生活, 评论]
-tags:
-    - 黑客文化
-    - TODO
 toc: true
+topic: 随笔
+todo: true
 ---
 
 我大学的时候有翻过几页这本书，但阅读体验不好没看多少。虽然很多人吹捧它，可是我并不想在这种书上浪费时间，因为读它跟读《Java 编程思想》一样让我感到吃力，而这本书并不会给我找工作提供任何帮助。后来，还有学长推荐《摩托车与禅》，我都将它们归类为一个靠创业挣了钱的美国人专门拍了部自己的阿甘正传，明显不适合我。但最近，因为编程随想的一篇文章 [每周转载：IT 大牛谈编程语言（网文 3 篇）](https://program-think.blogspot.com/2012/05/weekly-share-5.html)，让我开始对书的作者产生了浓厚的兴趣。

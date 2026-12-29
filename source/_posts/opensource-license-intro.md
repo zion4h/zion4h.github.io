@@ -7,8 +7,7 @@ thumbnail: /img/posts/wallpaperimg1002.jpg
 categories: 
     - [编程, 开源]
 toc: true
-tags: 
-    - 开源
+topic: 随笔
 ---
 
 **开源促进会 OSI** 是**开源定义 OSD** 的管理者，由 Bruce Perens 和 Eric S. Raymond 创立于 1998 年，我们寻常用的开源协议都需要该组织认可，要求符合 **OSD** 定义。

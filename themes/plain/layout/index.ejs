@@ -1,0 +1,7 @@
+<div class="b">
+<aside class="ix"><input id="q" type="search" placeholder="搜索标题、摘要、标签" aria-label="搜索标题、摘要、标签">
+<% topic_groups().forEach(g => { %><h2><%= g.name %><small><%= g.posts.length %></small></h2><% (g.children || [g]).forEach(c => { if (g.children) { %><h3><%= c.name %><% if (c.note) { %><small><%= c.note %></small><% } %></h3><% } %><ul><% c.posts.forEach(p => { %><li><a href="<%= url_for(p.path) %>"><%= p.title %></a></li><% }) %></ul><% }) %><% }) %></aside>
+<main><% let year = 0; shown(page.posts).forEach((p, i) => { const y = date(p.date, 'YYYY'); if (y !== year) { %><%- year ? '</section>' : '' %><section><h2 class="y"><%= y %></h2><% year = y; } const secs = sections(p); %>
+<article data-k="<%= p.tags.map(t => t.name).join(' ') %> <%= topic_of(p) %> <%= (p.keywords || []).join(' ') %>"><h3><a class="t" href="<%= url_for(p.path) %>"><%= p.title %></a> <time datetime="<%= date(p.date, 'YYYY-MM-DD') %>"><%= date(p.date, 'YYYY-MM-DD') %></time></h3><%- intro(p, i < 14 ? 330 : 170) %><% if (secs.length > 1) { %><p class="s"><%- secs.map(s => `<a href="${url_for(p.path)}#${encodeURIComponent(s.id)}">${s.text}</a>`).join('<i>/</i>') %></p><% } %></article><% }) %></section>
+<p id="no" hidden>没有找到</p></main>
+</div>

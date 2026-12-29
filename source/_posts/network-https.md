@@ -6,9 +6,8 @@ cover: /img/posts/wallpaperimg1001.jpg
 categories: 
     - [IT, 网络]
 toc: true
-tags: 
-    - 网络
-    - 计算机基础
+topic: 网络与数据库
+tags: [网络, 安全]
 ---
 
 **HTTPS** 主要解决了 **HTTP** 的两个问题，第一是不再明文传输避免传输的内容被偷窥，第二个是提高了通信传输的安全性防止内容被篡改。

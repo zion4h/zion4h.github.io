@@ -5,6 +5,8 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img252.jpg
 categories: [编程, Labs, CMU 15-213]
 toc: true
+topic: CSAPP
+tags: [C/C++, 安全]
 ---
 
 由于是直接上手做的，看完 readme 后也是一头雾水，结合 [attacklab.pdf (cmu.edu)](http://csapp.cs.cmu.edu/3e/attacklab.pdf) 和原书第三版的 3.10.3 和 3.10.4 才恍然大悟，当然视频资料也有不少。另外，之前又犯了个错误，就是我在 mac 上反编译了 ctarget，注意 csapp 的系列实验都应在 x86 环境下进行。

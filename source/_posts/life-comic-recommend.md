@@ -5,9 +5,8 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img0100.jpg
 thumbnail: /img/posts/img0100.jpg
 categories: [生活, 评论]
-tags:
-    - 动漫
 toc: true
+topic: 随笔
 ---
 
 这篇文章是我在大一写的，主要目的是给想了解日漫的朋友们推荐一些水平优秀的动漫，顺带也为我的动漫史划上句号，年龄过了，动漫给的已不是我所想的了。

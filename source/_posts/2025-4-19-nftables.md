@@ -7,6 +7,9 @@ cover: /img/posts/OYCdymy.jpg
 thumbnail: /img/posts/OYCdymy.jpg
 categories: [Linux, 防火墙]
 toc: true
+topic: 运维实战
+tags: [Linux, 网络]
+keywords: [防火墙]
 ---
 
 `nftables` 作为 iptables 的接班人，在实际使用中也确实感受到了它的简洁、优雅，最重要的是**装b**！

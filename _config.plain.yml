@@ -1,0 +1,36 @@
+# 文档风主题 themes/plain 的配置
+
+intro: 系统、算法与编程笔记
+favicon: /img/kitty.png
+github: https://github.com/zion4h
+
+# 左侧索引的分组和顺序。文章开头写 topic: 组名 决定归哪组，没写的归到 default_topic
+# 有 children 的组，文章的 topic 写子组名
+topics:
+  - name: 运维实战
+  - name: 从零实现
+  - name: 网络与数据库
+  - name: 语言与编程
+  - name: 算法
+  - name: 课程实验
+    children:
+      - name: CSAPP
+      - name: MIT 6.Null
+        note: 命令行工具
+      - name: MIT 6.824
+        note: 分布式
+  - name: 随笔
+default_topic: 随笔
+
+comment:
+  client_id: 6f5a7e1a8b910087187d
+  client_secret: 24cd36d0774c992dbd5536246799438ee849c1da
+  repo: zion4h.github.io
+  owner: zion4h
+  admin: [zion4h]
+
+# 统计只在正式域名下生效，本地预览不计数
+baidu_analytics: a9f2a7370cea3cc47e78ce7e91a24ccc
+google_analytics: G-PB49LZ7RGB
+bing_webmaster: E57A0E10BC15ABA0F469F0806A5EDEB0
+busuanzi: true

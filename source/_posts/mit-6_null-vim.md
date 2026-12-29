@@ -4,10 +4,9 @@ date: 2022-12-16 15:36:26
 updated: 2025-04-19 16:22:12
 cover: /img/posts/img003.jpg
 categories: [编程, Labs, MIT 6.Null]
-tags: 
-    - vim
-    - shell
 toc: true
+topic: MIT 6.Null
+tags: [工具]
 ---
 
 据 [Stack Overflow](https://survey.stackoverflow.co/2022/#integrated-development-environment) 2022 年统计，[Visual Studio Code](https://code.visualstudio.com) 是全平台最流行的编辑器，而 [Vim](https://www.vim.org) 则是最流行的命令行文本编辑器。**Vim** 源于 1976 年的 **Vi 编辑器**，许多工具都支持 **Vim** 仿真模式（比如 **Visual Studio Code**），如果点进 **Vim** 官网，你会看到一个巨古老的界面，硬核气息可谓是扑面而来。

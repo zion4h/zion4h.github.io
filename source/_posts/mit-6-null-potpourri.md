@@ -5,9 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img011.jpg
 thumbnail: /img/posts/img011.jpg
 categories: [编程, Labs, MIT 6.Null]
-tags:
-    - shell
 toc: true
+topic: MIT 6.Null
+tags: [工具]
+keywords: [shell]
 ---
 
 本篇大杂烩包括键盘重映射、守护进程、FUSE、备份、APIs、命令行模板、窗口管理器、VPNs、Markdown 等。

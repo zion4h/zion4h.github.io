@@ -5,10 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/bcF5qZr.jpeg
 thumbnail: /img/posts/bcF5qZr.jpeg
 categories: ['编程', '扫盲']
-tags:
-    - intro
 toc: true
 excerpt: Shell，或者说 Unix shell，本质上是一个命令行解释器。它是一个计算机程序，允许用户通过命令行与操作系统交互。Shell 有两种界面形式：命令行界面 (CLI) 和图形用户界面 (GUI)（例如 Windows 中的文件浏览器）。常见的 CLI 有 `sh`、`zsh`、`bash` 等，其中 `sh` 是第一个流行的 shell，`bash` 是 Linux 系统自带的 shell，而 `zsh` 则是最受欢迎的 shell 之一。
+topic: 从零实现
+tags: [C/C++, Shell]
 ---
 
 ## Shell 具体指的是什么？

@@ -4,10 +4,10 @@ date: 2022-12-08 10:22:53
 updated: 2025-04-19 16:22:12
 cover: /img/posts/img000.jpeg
 categories: [编程, Labs, MIT 6.824]
-tags: 
-    - raft
-    - go
 toc: true
+topic: MIT 6.824
+tags: [分布式, Go]
+keywords: [raft]
 ---
 
 `TODO`

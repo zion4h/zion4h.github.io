@@ -5,10 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/QGol8ne.png
 thumbnail: /img/posts/QGol8ne.png
 categories: ['编程', '扫盲']
-tags:
-    - intro
 toc: true
 excerpt: 康威生命游戏（英语：Conway's Game of Life），又称康威生命棋，是英国数学家约翰·何顿·康威在1970年发明的细胞自动机。它最初于1970年10月在《科学美国人》杂志上马丁·葛登能的“数学游戏”专栏出现。
+topic: 从零实现
+tags: [C/C++]
 ---
 
 ## 康威提出该游戏的原因

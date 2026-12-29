@@ -5,10 +5,9 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/Jhp4n7Z.jpeg
 thumbnail: /img/posts/Jhp4n7Z.jpeg
 categories: [编程, 算法]
-tags:
-    - 算法
-    - 并查集
 toc: true
+topic: 算法
+tags: [算法]
 ---
 
 算法常见题之**并查集**或者不相交集合数据结构 **DSU**，当有一组集合 n 个元素，假设我们经常需要：（1）判定某个元素属于哪个集合，（2）将两个集合合并成一个集合。那么，我们只需要维护一个**并查集**即可。

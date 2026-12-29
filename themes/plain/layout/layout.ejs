@@ -1,0 +1,26 @@
+<% const post = is_post(); const home = is_home(); const sub = post || !home; const heading = page.title || page.tag || page.category || (is_archive() ? '归档' : ''); -%>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= heading ? heading + ' - ' + config.title : config.title %></title>
+<%- open_graph({ description: post ? strip_html(intro(page, 100)).trim().slice(0, 150) : theme.intro }) %>
+<link rel="canonical" href="<%= full_url_for(page.path || '').replace(/index\.html$/, '') %>">
+<link rel="alternate" href="<%= url_for('/atom.xml') %>" title="<%= config.title %>" type="application/atom+xml">
+<link rel="icon" href="<%= url_for(theme.favicon) %>">
+<% if (theme.bing_webmaster) { %><meta name="msvalidate.01" content="<%= theme.bing_webmaster %>"><% } %>
+<link rel="stylesheet" href="<%= url_for('/plain.css') %>">
+</head>
+<body class="<%= home ? 'home' : post ? 'post' : 'list' %>">
+<header class="hd"><a class="nm" href="<%= url_for('/') %>"><%= config.title %></a><span><%= theme.intro %></span><nav><% if (sub) { %><a href="<%= url_for('/') %>">全部文章</a><% } %><a href="<%= url_for('/tags/') %>">标签</a><a href="<%= url_for('/atom.xml') %>">RSS</a><a href="<%= theme.github %>">GitHub</a></nav></header>
+<%- body %>
+<footer class="ft"><%= config.author %>，<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><% if (theme.busuanzi) { %><span id="busuanzi_container_site_uv" style="display:none">，<span id="busuanzi_value_site_uv"></span> 人来过</span><% } %></footer>
+<% if (post && page.content.includes('class="tex"')) { %><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><% } %>
+<script defer src="<%= url_for('/plain.js') %>"></script>
+<script>if(location.hostname===<%- JSON.stringify(new URL(config.url).hostname) %>){const add=s=>{const e=document.createElement('script');e.async=true;e.src=s;document.head.append(e)};
+<% if (theme.baidu_analytics) { %>window._hmt=window._hmt||[];add('https://hm.baidu.com/hm.js?<%= theme.baidu_analytics %>');
+<% } if (theme.google_analytics) { %>window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','<%= theme.google_analytics %>');add('https://www.googletagmanager.com/gtag/js?id=<%= theme.google_analytics %>');
+<% } if (theme.busuanzi) { %>add('https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js');<% } %>}</script>
+</body>
+</html>

@@ -4,9 +4,9 @@ date: 2022-12-12 13:22:58
 updated: 2025-04-19 16:22:12
 cover: /img/posts/img000.jpeg
 categories: [编程, Labs, MIT 6.Null]
-tags: 
-    - shell
 toc: true
+topic: MIT 6.Null
+tags: [Shell]
 ---
 
 [6.Null](https://missing.csail.mit.edu) 是 **MIT** 专为介绍常用计算机工具所开设的一门课程。我在过去的工作和学习过程中可能已经接触过 **git**、**vim** 等工具，也会使用一些简单的命令行指令比如 `cd`、`cp`、`mv` 等，但远远谈不上熟练。

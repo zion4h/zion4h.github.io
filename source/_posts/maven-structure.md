@@ -5,9 +5,9 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img015.jpg
 thumbnail: /img/posts/img015.jpg
 categories: [IT]
-tags:
-    - maven
 toc: true
+topic: 语言与编程
+tags: [Java, 工具]
 ---
 
 本文将简单介绍如何解析 Maven 的 目录结构和 POM 文件结构。

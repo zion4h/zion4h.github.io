@@ -62,13 +62,18 @@ prismjs:
 # order_by: Posts order. (Order by date descending by default)
 index_generator:
   path: ''
-  per_page: 6
+  per_page: 0
   order_by: -date
 
 # Category & Tag
 default_category: uncategorized
 category_map:
+# 标签在网址里的写法，沿用以前的小写地址
 tag_map:
+  Java: java
+  Go: go
+  Shell: shell
+  C/C++: c
 
 # Metadata elements
 ## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
@@ -85,7 +90,7 @@ updated_option: 'date'
 
 # Pagination
 ## Set per_page to 0 to disable pagination
-per_page: 6
+per_page: 0
 pagination_dir: page
 
 # Include / Exclude file(s)
@@ -97,8 +102,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: icarus
-
+theme: plain
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:

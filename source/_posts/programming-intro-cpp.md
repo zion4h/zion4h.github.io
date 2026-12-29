@@ -5,11 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/Ysqn3vw.jpeg
 thumbnail: /img/posts/Ysqn3vw.jpeg
 categories: [编程, C++, 扫盲]
-tags:
-    - c++
-    - 入门
-    - TODO
 toc: true
+topic: 语言与编程
+tags: [C/C++]
+todo: true
 ---
 
 简单列出一些 C++ 语言的特点和知识，目前处于 “知其然” 阶段。

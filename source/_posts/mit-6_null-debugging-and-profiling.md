@@ -5,11 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/img009.jpg
 thumbnail: /img/posts/img009.jpg
 categories: [编程, Labs, MIT 6.Null]
-tags:
-    - shell
-    - debug
-    - profile
 toc: true
+topic: MIT 6.Null
+tags: [工具]
+keywords: [debug, profile]
 ---
 
 > “Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.” — Brian Kernighan, _Unix for Beginners_.

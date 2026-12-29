@@ -5,8 +5,9 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/wallpaperimg1004.jpg
 categories: [编程, 数据结构]
 toc: true
-tags: 
-    - btree
+topic: 算法
+tags: [算法, 数据库]
+keywords: [btree]
 ---
 
 探讨 **B 树**和其变种的数据结构，比如 **B 树**、**B+ 树**、**红黑树**等。

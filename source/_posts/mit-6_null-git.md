@@ -5,10 +5,9 @@ updated: 2025-04-19 16:22:12
 thumbnail: /img/posts/img005.webp
 cover: /img/posts/img005.webp
 categories: [编程, Labs, MIT 6.Null]
-tags: 
-    - shell
-    - git
 toc: true
+topic: MIT 6.Null
+tags: [工具]
 ---
 
 **_Version Control Systems_ (VCSs) 版本控制系统** 是专门用来跟踪源码变动的工具。

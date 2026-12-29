@@ -5,11 +5,10 @@ updated: 2025-04-19 16:22:12
 cover: /img/posts/wallpaperimg1007.jpg
 thumbnail: /img/posts/wallpaperimg1007.jpg
 categories: [编程, Java, 扫盲]
-tags:
-    - java
-    - intro
-    - TODO
 toc: true
+topic: 语言与编程
+tags: [Java]
+todo: true
 ---
 
 介绍 Java 集合相关，如何设计，为什么这样设计？主要从存储和速度两个方面考虑。
