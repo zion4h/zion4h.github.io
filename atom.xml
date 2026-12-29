@@ -36,10 +36,10 @@
     <link href="https://zion4h.github.io/2025/06/23/2025-6-23-SSH%E7%99%BB%E9%99%86/"/>
     <id>https://zion4h.github.io/2025/06/23/2025-6-23-SSH%E7%99%BB%E9%99%86/</id>
     <published>2025-06-23T02:59:22.000Z</published>
-    <updated>2025-09-23T02:01:38.000Z</updated>
+    <updated>2026-12-29T09:00:00.000Z</updated>
     
     
-    <summary type="html">从 ssh-copy-id 一把钥匙一台机器，到 ssh-agent 少输密码，再到用 SSH CA 签证书：机器和人一多，怎么让登录不再靠逐台分发公钥。</summary>
+    <summary type="html">用 authorized_keys 管理登陆，机器和人一多就很难维护：加一个人要改所有服务器，走一个人也要改所有服务器。本文介绍 OpenSSH 自带的证书机制，包括它的工作原理、配置步骤、怎么收回权限，以及什么时候值得用。</summary>
     
     
     
@@ -55,10 +55,10 @@
     <link href="https://zion4h.github.io/2025/06/18/2025-6-18-%E6%8E%A5%E5%8F%A3%E8%AF%B7%E6%B1%82%E7%AD%BE%E5%90%8D%E4%B8%8E%E8%AE%A4%E8%AF%81%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94/"/>
     <id>https://zion4h.github.io/2025/06/18/2025-6-18-%E6%8E%A5%E5%8F%A3%E8%AF%B7%E6%B1%82%E7%AD%BE%E5%90%8D%E4%B8%8E%E8%AE%A4%E8%AF%81%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94/</id>
     <published>2025-06-18T06:49:45.000Z</published>
-    <updated>2025-09-23T02:02:54.000Z</updated>
+    <updated>2026-12-29T10:00:00.000Z</updated>
     
     
-    <summary type="html">只要是在公网、跨团队或跨语言调用 REST／GraphQL／gRPC／WebSocket，最常见做法就是“在每个请求上做签名，再让服务端验签”。下面给出两套可以直接落地的方案。</summary>
+    <summary type="html">服务端收到一个请求，怎么知道是谁发的、内容有没有被改过？本文介绍请求签名和 JWT 两种常见做法，说明它们各自保护了什么、没有保护什么，并给出 Go 实现。</summary>
     
     
     

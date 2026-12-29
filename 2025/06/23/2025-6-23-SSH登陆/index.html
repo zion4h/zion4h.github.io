@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SSH 登陆与证书化实践 - Blowin&#39; in the Wind</title>
-<meta name="description" content="从 ssh-copy-id 一把钥匙一台机器，到 ssh-agent 少输密码，再到用 SSH CA 签证书：机器和人一多，怎么让登录不再靠逐台分发公钥。">
+<meta name="description" content="用 authorized_keys 管理登陆，机器和人一多就很难维护：加一个人要改所有服务器，走一个人也要改所有服务器。本文介绍 OpenSSH 自带的证书机制，包括它的工作原理、配置步骤、怎么收回权限，以及什么时候值得用。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SSH 登陆与证书化实践">
 <meta property="og:url" content="https://zion4h.github.io/2025/06/23/2025-6-23-SSH%E7%99%BB%E9%99%86/index.html">
 <meta property="og:site_name" content="Blowin&#39; in the Wind">
-<meta property="og:description" content="从 ssh-copy-id 一把钥匙一台机器，到 ssh-agent 少输密码，再到用 SSH CA 签证书：机器和人一多，怎么让登录不再靠逐台分发公钥。">
+<meta property="og:description" content="用 authorized_keys 管理登陆，机器和人一多就很难维护：加一个人要改所有服务器，走一个人也要改所有服务器。本文介绍 OpenSSH 自带的证书机制，包括它的工作原理、配置步骤、怎么收回权限，以及什么时候值得用。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-06-23T02:59:22.000Z">
-<meta property="article:modified_time" content="2025-09-23T02:01:38.000Z">
+<meta property="article:modified_time" content="2026-12-29T09:00:00.000Z">
 <meta property="article:author" content="zion h4">
 <meta property="article:tag" content="运维">
 <meta property="article:tag" content="安全">
@@ -26,112 +26,54 @@
 <body class="post">
 <header class="hd"><a class="nm" href="/">Blowin&#39; in the Wind</a><span>系统、算法与编程笔记</span><nav><a href="/">全部文章</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a target="_blank" rel="noopener" href="https://github.com/zion4h">GitHub</a></nav></header>
 <div class="b">
-<aside class="ix"><h2>本页</h2><ul><li><a href="#%E5%8E%9F%E7%90%86%E9%80%9F%E8%AE%B0">原理速记</a></li><li><a href="#ssh-copy-id-%E2%80%94%E2%80%94-%E4%B8%80%E9%94%AE%E5%88%86%E5%8F%91%E5%85%AC%E9%92%A5">ssh-copy-id —— 一键分发公钥</a></li><li><a href="#ssh-agent-%E2%80%94%E2%80%94-%E7%A7%81%E9%92%A5%E5%8F%AA%E8%A7%A3%E9%94%81%E4%B8%80%E6%AC%A1">ssh-agent —— 私钥只解锁一次</a></li><li><a href="#%E5%B0%8F%E5%9B%A2%E9%98%9F%E9%AB%98%E9%A2%91%E5%8F%98%E6%9B%B4%EF%BC%9F%E4%B8%8A-SSH-CA">小团队高频变更？上 SSH CA</a></li><li class="l3"><a href="#3-1-%E7%97%9B%E7%82%B9">3.1 痛点</a></li><li class="l3"><a href="#3-2-%E6%A0%B8%E5%BF%83%E6%80%9D%E8%B7%AF">3.2 核心思路</a></li><li class="l3"><a href="#3-3-%E4%B8%80%E6%AC%A1%E6%80%A7%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD">3.3 一次性基础设施</a></li><li class="l3"><a href="#3-4-%E6%97%A5%E5%B8%B8%E5%A2%9E%E5%88%A0%E7%94%A8%E6%88%B7">3.4 日常增删用户</a></li><li class="l3"><a href="#3-5-%E6%88%90%E6%9C%AC%E5%AF%B9%E6%AF%94">3.5 成本对比</a></li><li><a href="#%E6%9C%80%E5%B0%8F%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83%EF%BC%88Hands-on%EF%BC%89">最小实验环境（Hands-on）</a></li><li class="l3"><a href="#4-1-%E7%9B%AE%E5%BD%95%E8%A7%84%E5%88%92">4.1 目录规划</a></li><li class="l3"><a href="#4-2-%E7%94%9F%E6%88%90%E4%B8%A4%E7%B1%BB-CA%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89">4.2 生成两类 CA（可选）</a></li><li class="l3"><a href="#4-3-%E7%BB%99%E6%9F%90%E5%8F%B0%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AD%BE-Host-%E8%AF%81%E4%B9%A6%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89">4.3 给某台服务器签 Host 证书（可选）</a></li><li class="l3"><a href="#4-4-%E7%BB%99%E7%94%A8%E6%88%B7%E7%AD%BE%E8%AF%81%E4%B9%A6%E5%B9%B6%E7%99%BB%E9%99%86">4.4 给用户签证书并登陆</a></li><li><a href="#FAQ">FAQ</a></li><li><a href="#%E7%BB%93%E8%AF%AD">结语</a></li></ul>
+<aside class="ix"><h2>本页</h2><ul><li><a href="#%E5%85%AC%E9%92%A5%E7%99%BB%E9%99%86%E7%9A%84%E9%97%AE%E9%A2%98%E5%9C%A8%E5%93%AA">公钥登陆的问题在哪</a></li><li><a href="#%E4%B8%80%E6%AC%A1%E8%AF%81%E4%B9%A6%E7%99%BB%E9%99%86%E6%98%AF%E6%80%8E%E4%B9%88%E5%AE%8C%E6%88%90%E7%9A%84">一次证书登陆是怎么完成的</a></li><li><a href="#%E8%AE%A9%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BF%A1%E4%BB%BB-CA">让服务器信任 CA</a></li><li><a href="#%E7%AD%BE%E5%8F%91%E8%AF%81%E4%B9%A6">签发证书</a></li><li><a href="#%E6%94%B6%E5%9B%9E%E6%9D%83%E9%99%90">收回权限</a></li><li><a href="#%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B9%9F%E7%AD%BE%E4%B8%80%E5%BC%A0%E8%AF%81%E4%B9%A6">给服务器也签一张证书</a></li><li><a href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E7%94%A8">什么时候值得用</a></li></ul>
 <h2>运维实战</h2><ul><li><a aria-current="page" href="/2025/06/23/2025-6-23-SSH%E7%99%BB%E9%99%86/">SSH 登陆与证书化实践</a></li><li><a href="/2025/06/18/2025-6-18-%E6%8E%A5%E5%8F%A3%E8%AF%B7%E6%B1%82%E7%AD%BE%E5%90%8D%E4%B8%8E%E8%AE%A4%E8%AF%81%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94/">接口请求签名与认证的两种方案对比</a></li><li><a href="/2025/06/09/2025-6-9-Prometheus%E8%BF%9B%E9%98%B6-Nginx%E8%B4%9F%E8%BD%BD%E3%80%81Comfy%E5%AD%98%E6%B4%BB%E3%80%81GPU%E8%8A%82%E7%82%B9%E4%B8%8EYAML%E7%B2%BE%E7%AE%80/">Prometheus 全链路监控实战： Nginx QPS、ComfyUI 存活、GPU 指标，到 Docker-VPN 网段踩坑记录</a></li><li><a href="/2025/04/30/2025-4-30-Nginx%E7%AE%A1%E7%90%86-%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91%E6%9D%83%E9%99%90%E9%85%8D%E7%BD%AE/">Nginx 管理&amp;端口转发权限配置</a></li><li><a href="/2025/04/30/2025-4-30-%E4%BD%BF%E7%94%A8IFB%E5%AE%9E%E7%8E%B0Linux%E7%BD%91%E5%8D%A1%E5%85%A5%E5%8F%A3%E9%99%90%E9%80%9F/">使用 Linux 流量控制（ifb+tc）实现 Host 上下行带宽管理实录</a></li><li><a href="/2025/04/19/2025-4-19-%E6%9C%8D%E5%8A%A1%E5%99%A8%20KVM%20%E8%99%9A%E6%8B%9F%E5%8C%96%20+%20GPU%20%E7%9B%B4%E9%80%9A%E9%83%A8%E7%BD%B2%E8%AE%B0%E5%BD%95/">服务器 KVM 虚拟化 + GPU 直通部署记录</a></li><li><a href="/2025/04/19/2025-4-19-nftables/">nftables 实践——替代 iptables</a></li><li><a href="/2025/04/19/2025-4-19-systemd-practic/">Systemd 实践 - KVM 虚拟机自动重启</a></li><li><a href="/2024/07/02/how-to-create-a-sandbox/">如何创建一个随意折腾的 Linux 沙盒环境？</a></li></ul></aside>
 <main class="main"><h1>SSH 登陆与证书化实践</h1>
 <p class="by">2025-06-23，运维实战，<a href="/tags/%E8%BF%90%E7%BB%B4/">运维</a>、<a href="/tags/%E5%AE%89%E5%85%A8/">安全</a><span id="busuanzi_container_page_pv" style="display:none">，<span id="busuanzi_value_page_pv"></span> 次阅读</span></p>
-<div class="md"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><p><strong>目录</strong></p>
-<ol>
-<li>原理速记</li>
-<li>ssh-copy-id —— 一键分发公钥</li>
-<li>ssh-agent —— 私钥只解锁一次</li>
-<li>小团队高频变更？上 SSH CA</li>
-<li>最小实验环境</li>
-<li>FAQ</li>
-<li>结语</li>
-</ol>
-<!--more-->
-<hr>
-<h2 id="原理速记">原理速记</h2>
-<ol>
-<li>
-<p>每个用户在本地生成一对 <strong>非对称密钥</strong></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -C <span class="string">&quot;alice@example.com&quot;</span></span><br></pre></td></tr></table></figure>
-<p>• 私钥 <code>~/.ssh/id_ed25519</code> 仅保存在本机<br>
-• 公钥 <code>~/.ssh/id_ed25519.pub</code> 追加到远端用户 <strong>~/.ssh/authorized_keys</strong> 即可完成免密登陆</p>
-</li>
-<li>
-<p>当 <code>authorized_keys</code> 会被 CM/定时任务覆盖时，可在服务端 <strong>/etc/ssh/sshd_config</strong> 启用第二个文件：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">AuthorizedKeysFile .ssh/authorized_keys .ssh/authorized_keys2</span><br></pre></td></tr></table></figure>
-<p>将个人公钥写入 <code>authorized_keys2</code>，与配置管理系统互不干扰。修改后执行</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo systemctl reload sshd</span><br></pre></td></tr></table></figure>
-</li>
-</ol>
-<hr>
-<h2 id="ssh-copy-id-——-一键分发公钥">ssh-copy-id —— 一键分发公钥</h2>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-copy-id alice@serverA</span><br></pre></td></tr></table></figure>
-<p>底层做的事：先正常 ssh 登陆，再把本地 <code>~/.ssh/id_*.pub</code> 追加到远端的 <code>authorized_keys</code>。<br>
-• 优点：一行命令，无需 <code>echo &gt;&gt;</code><br>
-• 缺点：一次只能处理「一台主机 &amp; 一位用户」，批量场景捉襟见肘</p>
-<hr>
-<h2 id="ssh-agent-——-私钥只解锁一次">ssh-agent —— 私钥只解锁一次</h2>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">eval</span> <span class="string">&quot;<span class="subst">$(ssh-agent -s)</span>&quot;</span>        <span class="comment"># 启动 agent</span></span><br><span class="line">ssh-add ~/.ssh/id_ed25519     <span class="comment"># 加载私钥</span></span><br></pre></td></tr></table></figure>
-<p>• 首次输入私钥密码后即缓存在内存，后续连接无需重复输入<br>
-• <code>~/.ssh/config</code> 中加入 <code>AddKeysToAgent yes</code> 可自动加载<br>
-• macOS、Windows (Pageant/WSL) 均提供图形化托管</p>
-<hr>
-<h2 id="小团队高频变更？上-SSH-CA">小团队高频变更？上 <strong>SSH CA</strong></h2>
-<h3 id="3-1-痛点">3.1 痛点</h3>
-<p>N 台机器 × M 个人<br>
-• 传统模式：需维护 N × M 条公钥；新成员/离职/新服务器 → 全量同步，极易遗漏<br>
-• 权限收敛粒度有限，仅靠「加/删整行公钥」</p>
-<h3 id="3-2-核心思路">3.2 核心思路</h3>
-<ol>
-<li>由管理员创建一对 <strong>CA 私钥 / CA 公钥</strong></li>
-<li>仅 <strong>CA 公钥</strong> 下发到所有服务器，并在 <code>sshd_config</code> 中信任之</li>
-<li>用户公钥不再直接进服务器，而是先由 <strong>CA 私钥</strong> 签成 <em>证书</em> (<code>*-cert.pub</code>)</li>
-<li>用户本地携带「私钥 + 证书」即可登陆，服务器负责校验证书是否由受信 CA 签发且仍在有效期内</li>
-</ol>
-<h3 id="3-3-一次性基础设施">3.3 一次性基础设施</h3>
-<p>管理员机：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1) 生成 CA</span></span><br><span class="line">ssh-keygen -t ed25519 -f ~/ca_root -C <span class="string">&quot;company-user-ca&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2) 把公钥下发并写入 sshd_config</span></span><br><span class="line"><span class="keyword">for</span> h <span class="keyword">in</span> serverA serverB; <span class="keyword">do</span></span><br><span class="line">  scp ~/ca_root.pub root@<span class="variable">$h</span>:/etc/ssh/ca_root.pub</span><br><span class="line">  ssh root@<span class="variable">$h</span> <span class="string">&quot;echo &#x27;TrustedUserCAKeys /etc/ssh/ca_root.pub&#x27; &gt;&gt; /etc/ssh/sshd_config \</span></span><br><span class="line"><span class="string">               &amp;&amp; systemctl reload sshd&quot;</span></span><br><span class="line"><span class="keyword">done</span></span><br></pre></td></tr></table></figure>
-<h3 id="3-4-日常增删用户">3.4 日常增删用户</h3>
-<p>新增 <em>bob</em>，有效期 90 天，只允许以账号 bob 登陆：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -s ~/ca_root        \        <span class="comment"># CA 私钥</span></span><br><span class="line">           -I bob               \        <span class="comment"># 证书 ID</span></span><br><span class="line">           -n bob               \        <span class="comment"># principals（允许的登录名）</span></span><br><span class="line">           -V +90d              \        <span class="comment"># 有效期</span></span><br><span class="line">           -z 20250623001       \        <span class="comment"># 序列号，可用于撤销</span></span><br><span class="line">           ~/.ssh/bob.pub                <span class="comment"># 用户公钥</span></span><br><span class="line"><span class="comment"># 产出文件： ~/.ssh/bob-cert.pub</span></span><br></pre></td></tr></table></figure>
-<p>发送 <code>bob-cert.pub</code> 给用户，用户侧配置</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ~/.ssh/config</span></span><br><span class="line">Host *.corp</span><br><span class="line">  User bob</span><br><span class="line">  IdentityFile    ~/.ssh/bob           <span class="comment"># 私钥</span></span><br><span class="line">  CertificateFile ~/.ssh/bob-cert.pub  <span class="comment"># 证书</span></span><br></pre></td></tr></table></figure>
-<p>至此无需再触碰服务器。若要收回权限，只需把序号 <code>20250623001</code> 加入服务器的 <strong>RevokedKeys</strong> 列表并 reload sshd。</p>
-<h3 id="3-5-成本对比">3.5 成本对比</h3>
-<p>10 台机器 × 10 名成员<br>
-• 传统：100 次写 authorized_keys<br>
-• CA：下发 <strong>1 个 CA 公钥</strong> 到 10 台机器 + 签 10 份证书，共 <strong>20 次操作</strong><br>
-后续「加人/加机」都只需 <strong>1 步</strong>，线性成本</p>
-<hr>
-<h2 id="最小实验环境（Hands-on）">最小实验环境（Hands-on）</h2>
-<p>以下步骤可在两台虚拟机里 3 分钟跑通。</p>
-<h3 id="4-1-目录规划">4.1 目录规划</h3>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/ssh-ca/&#123;ca,<span class="built_in">users</span>,hosts&#125;</span><br><span class="line"><span class="built_in">cd</span> ~/ssh-ca</span><br></pre></td></tr></table></figure>
-<h3 id="4-2-生成两类-CA（可选）">4.2 生成两类 CA（可选）</h3>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 用户 CA：用于给人签证书</span></span><br><span class="line">ssh-keygen -t ed25519 -f ca/user_ca -C <span class="string">&quot;User CA Key&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 主机 CA：用于给服务器自己签 Host 证书（可选）</span></span><br><span class="line">ssh-keygen -t ed25519 -f ca/host_ca -C <span class="string">&quot;Host CA Key&quot;</span></span><br></pre></td></tr></table></figure>
-<p>目录结构</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">.</span><br><span class="line">├── ca</span><br><span class="line">│   ├── host_ca         host_ca.pub</span><br><span class="line">│   └── user_ca         user_ca.pub</span><br><span class="line">├── hosts               # 主机公钥/证书存放处</span><br><span class="line">└── users               # 用户公钥/证书存放处</span><br></pre></td></tr></table></figure>
-<h3 id="4-3-给某台服务器签-Host-证书（可选）">4.3 给某台服务器签 Host 证书（可选）</h3>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1) 服务器上生成自身 host key（如已存在可跳过）</span></span><br><span class="line">sudo ssh-keygen -t ed25519 -f /etc/ssh/ssh_host_ed25519_key -N <span class="string">&#x27;&#x27;</span> -C <span class="string">&#x27;host ed25519 key&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2) 用 host_ca 私钥签发</span></span><br><span class="line">sudo ssh-keygen -s ~/ssh-ca/ca/host_ca        \</span><br><span class="line">                -I host_10.10.90.105          \</span><br><span class="line">                -h                            \</span><br><span class="line">                -n 10.10.90.105               \</span><br><span class="line">                -V <span class="string">&#x27;+52w&#x27;</span>                     \</span><br><span class="line">                /etc/ssh/ssh_host_ed25519_key.pub</span><br><span class="line"><span class="comment"># 产出 /etc/ssh/ssh_host_ed25519_key-cert.pub</span></span><br></pre></td></tr></table></figure>
-<p>客户端将 <code>ca/host_ca.pub</code> 添入 <code>~/.ssh/known_hosts</code> 的 <code>@cert-authority</code> 记录后，即可基于证书校验主机身份，彻底告别 “yes/no” 指纹确认。</p>
-<h3 id="4-4-给用户签证书并登陆">4.4 给用户签证书并登陆</h3>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># （管理员机）收到 bob 的 id_ed25519.pub</span></span><br><span class="line">ssh-keygen -s ca/user_ca -I bob -n bob -V +1d <span class="built_in">users</span>/bob.pub</span><br><span class="line"><span class="comment"># 产出 users/bob-cert.pub</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># （bob 本地）</span></span><br><span class="line"><span class="built_in">mv</span> <span class="built_in">users</span>/bob-cert.pub ~/.ssh/</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;</span></span><br><span class="line"><span class="string">Host server?.demo</span></span><br><span class="line"><span class="string">  User bob</span></span><br><span class="line"><span class="string">  IdentityFile    ~/.ssh/id_ed25519</span></span><br><span class="line"><span class="string">  CertificateFile ~/.ssh/bob-cert.pub</span></span><br><span class="line"><span class="string">&#x27;</span> &gt;&gt; ~/.ssh/config</span><br><span class="line"></span><br><span class="line">ssh server1.demo   <span class="comment"># 免密</span></span><br></pre></td></tr></table></figure>
-<hr>
-<h2 id="FAQ">FAQ</h2>
-<p>Q1 如果同一用户需要不同权限，是否要多张证书？<br>
-A 是。建议<strong>一个权限集合对应一张证书</strong>，通过 <code>-n dev,gpu</code> 等 principals 控制。登陆时 OpenSSH 会自动匹配多张证书，无需手动 <code>-o CertificateFile=</code>。</p>
-<p>Q2 如何收回某位成员的 <em>admin</em> 权限但保留 <em>gpu</em>？<br>
-给他重新签一张不含 <em>admin</em> 的新证书，并把旧证书的序列号写入服务器端 <code>RevokedKeys</code>。</p>
-<p>Q3 证书吊销如何自动分发？<br>
-用你现有的 CM／Ansible／Salt 维护一份集中式 <code>ssh_ca_revoked</code> 文件，并在 sshd_config 中：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">RevokedKeys /etc/ssh/ssh_ca_revoked</span><br></pre></td></tr></table></figure>
-<p>配合 CI/CD 即可秒级下发、热更新。</p>
-<p>Q4 如何自动化签发？<br>
-写一个 REST/CLI 的 “CA 服务”：<br>
-• 入参：用户公钥 + 角色组（dev/gpu/test/tmp/long-term…）<br>
-• 出参：同名 <code>*.pub-cert.pub</code><br>
-再配合 Jenkins/GitLab Runner 即可做到“一键申请、一键续期”。</p>
-<hr>
-<h2 id="结语">结语</h2>
-<p>SSH CA 不是新技术，却极易被忽视。只需一次性部署，即可：</p>
-<p>• 将公钥管理从 <em>O(N×M)</em> 降至 <em>O(N+M)</em><br>
-• 对成员/主机实现「秒级生效、秒级撤销」<br>
-• 精细化权限（principals + 有效期）与审计（证书序列号）</p>
-<p>希望本文能帮你在下一轮服务器扩容或团队变动时，减少 80%+ 的重复劳动。Happy Hacking!</p>
+<div class="md"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><p>多数人用 SSH 都是从 <code>ssh-copy-id</code> 开始的：生成一对密钥，把公钥复制到服务器上，以后就能免密登陆。只有几台机器时，这样完全够用。</p>
+<p>机器和人多起来以后，问题就出现了。每台服务器都单独保存着一份允许登陆的公钥，所以十个人管理十台服务器，就有一百条公钥要维护。有人加入，要改十台服务器；有人离开，也要改十台，漏掉的那台上会一直留着一个能登陆的旧公钥。</p>
+<p>OpenSSH 从 2010 年的 5.4 版起就自带了另一种办法，叫作证书。本文介绍它的工作原理和配置步骤，以及怎么收回权限，最后说说什么时候值得用。</p>
+<h2 id="公钥登陆的问题在哪">公钥登陆的问题在哪</h2>
+<p>使用公钥登陆时，服务器会查看 <code>~/.ssh/authorized_keys</code>，确认里面有你的公钥，再让你的电脑证明自己持有对应的私钥。（证明的过程可以看我之前写的 <a href="/2023/05/04/mit-6-null-security/">密码学笔记</a>。）</p>
+<p>也就是说，“谁可以登陆”记录在服务器上，而且每台服务器各记各的。证书换了一种做法：服务器不再记录具体的人，只记录它信任的签发者，也就是 CA。每个人带着 CA 签发的证书来登陆，服务器只需要验证证书是不是真的。</p>
+<p><svg viewBox="0 0 680 195" role="img" aria-label="左边每个人和每台服务器都要连一条线，右边双方都只和 CA 有关系" style="display:block;width:100%;max-width:680px;margin:1.2em 0;font-size:12.5px" fill="currentColor"><rect x="5" y="26" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="40.0" y="44.5" text-anchor="middle">alice</text><rect x="5" y="76" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="40.0" y="94.5" text-anchor="middle">bob</text><rect x="5" y="126" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="40.0" y="144.5" text-anchor="middle">carol</text><rect x="225" y="26" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="260.0" y="44.5" text-anchor="middle">serverA</text><rect x="225" y="76" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="260.0" y="94.5" text-anchor="middle">serverB</text><rect x="225" y="126" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="260.0" y="144.5" text-anchor="middle">serverC</text><line x1="75" y1="40" x2="225" y2="40" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="40" x2="225" y2="90" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="40" x2="225" y2="140" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="90" x2="225" y2="40" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="90" x2="225" y2="90" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="90" x2="225" y2="140" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="140" x2="225" y2="40" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="140" x2="225" y2="90" stroke="currentColor" stroke-opacity=".4"/><line x1="75" y1="140" x2="225" y2="140" stroke="currentColor" stroke-opacity=".4"/><rect x="385" y="26" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="420.0" y="44.5" text-anchor="middle">alice</text><line x1="455" y1="40" x2="495" y2="90" stroke="currentColor" stroke-opacity=".4"/><rect x="385" y="76" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="420.0" y="94.5" text-anchor="middle">bob</text><line x1="455" y1="90" x2="495" y2="90" stroke="currentColor" stroke-opacity=".4"/><rect x="385" y="126" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="420.0" y="144.5" text-anchor="middle">carol</text><line x1="455" y1="140" x2="495" y2="90" stroke="currentColor" stroke-opacity=".4"/><rect x="495" y="76" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="530.0" y="94.5" text-anchor="middle">CA</text><rect x="605" y="26" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="640.0" y="44.5" text-anchor="middle">serverA</text><line x1="565" y1="90" x2="605" y2="40" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 3"/><rect x="605" y="76" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="640.0" y="94.5" text-anchor="middle">serverB</text><line x1="565" y1="90" x2="605" y2="90" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 3"/><rect x="605" y="126" width="70" height="28" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="640.0" y="144.5" text-anchor="middle">serverC</text><line x1="565" y1="90" x2="605" y2="140" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 3"/><text x="150" y="185" text-anchor="middle">authorized_keys：每条线是一份公钥</text><text x="530" y="185" text-anchor="middle">证书：实线是签发，虚线是信任</text></svg></p>
+<p>这样一来，新人加入时只要签一张证书，不用改动任何服务器。新增服务器时，也只要让它信任这个 CA。</p>
+<h2 id="一次证书登陆是怎么完成的">一次证书登陆是怎么完成的</h2>
+<p>CA 听起来很正式，其实就是一对普通的 SSH 密钥。证书则是一个小文件，里面有用户的公钥、允许使用的登录名和有效期，并带有 CA 私钥的签名。</p>
+<p>bob 登陆服务器时，他的电脑会把证书一起发过去。服务器用手里的 CA 公钥验证签名，然后检查证书有没有过期、是否允许使用 bob 这个登录名、有没有被吊销。都没问题的话，服务器再确认 bob 持有对应的私钥，登陆就完成了。因为最后这一步，只拿到证书而没有私钥是登陆不了的。</p>
+<p>整个过程中，服务器不需要联系 CA，也不需要事先知道 bob 是谁。所以 CA 不必是一个一直在线的服务，放在管理员的电脑上就可以。</p>
+<h2 id="让服务器信任-CA">让服务器信任 CA</h2>
+<p>首先，在管理员的电脑上生成 CA：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -f ca_root</span><br></pre></td></tr></table></figure>
+<p>私钥 <code>ca_root</code> 可以签出任何人的证书，泄露它就等于泄露所有服务器的登陆权限。生成时应该设置密码，也不要把它放到服务器上。</p>
+<p>接着，把公钥 <code>ca_root.pub</code> 复制到每台服务器的 <code>/etc/ssh/</code>，并在 sshd 配置中加入两行：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">TrustedUserCAKeys /etc/ssh/ca_root.pub</span><br><span class="line">RevokedKeys /etc/ssh/revoked_keys</span><br></pre></td></tr></table></figure>
+<p>第二行指定吊销名单，暂时用不上，但要先用 <code>touch /etc/ssh/revoked_keys</code> 建一个空文件。如果这个文件不存在，sshd 无法判断哪些证书已被吊销，就会拒绝所有公钥登陆。</p>
+<p>最后运行 <code>sshd -t</code> 检查配置，再重新加载 sshd。这一步出错可能会把自己关在外面，所以建议保留一个已经登陆的窗口，确认新窗口能登陆后再关闭。</p>
+<h2 id="签发证书">签发证书</h2>
+<p>现在可以给 bob 签证书了。他只需要提供自己的公钥 <code>bob.pub</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -s ca_root -I bob-1001 -n bob -V +90d -z 1001 bob.pub</span><br></pre></td></tr></table></figure>
+<p>这条命令生成 <code>bob-cert.pub</code>，允许 bob 以 <code>bob</code> 这个登录名登陆，90 天内有效。<code>-I</code> 是证书的名字，会出现在服务器的登陆日志里；<code>-z</code> 是序列号，吊销时会用到。</p>
+<p>有效期和序列号都可以不写，但最好写上。不写有效期，证书永远不会过期；不写序列号，它默认是 0，以后就没法按序列号吊销。</p>
+<p>bob 收到证书后，把它和私钥放在同一个目录即可。私钥叫 <code>bob</code>，证书叫 <code>bob-cert.pub</code>，SSH 会根据文件名自动找到它。需要注意的是，证书只负责登陆，不会创建账号，服务器上仍然要有 bob 这个用户。</p>
+<h2 id="收回权限">收回权限</h2>
+<p>多数情况下，收回权限不需要做任何事，不再续签，证书到期后自然失效。有效期越短，离职的人还能登陆的时间就越短。</p>
+<p>如果等不到过期，比如有人丢了电脑，就要用到吊销名单。先生成名单，并确认证书已经在里面：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;serial: 1001&#x27;</span> &gt; revoke.txt</span><br><span class="line">ssh-keygen -k -f revoked_keys -s ca_root.pub revoke.txt</span><br><span class="line">ssh-keygen -Q -f revoked_keys bob-cert.pub      <span class="comment"># 应显示 REVOKED</span></span><br></pre></td></tr></table></figure>
+<p>再把 <code>revoked_keys</code> 复制到每台服务器，下一次登陆时就会生效，不用重新加载 sshd。以后往名单里追加时，第二条命令要加上 <code>-u</code>，否则会覆盖原来的内容。</p>
+<p>这里有一个容易踩的坑：吊销名单必须用 <code>ssh-keygen</code> 生成，不能直接把 <code>1001</code> 写进文件。sshd 遇到无法识别的内容，会认为整个名单不可用，于是拒绝所有人的公钥和证书登陆，日志里能看到 <code>invalid format</code>。</p>
+<h2 id="给服务器也签一张证书">给服务器也签一张证书</h2>
+<p>证书也可以反过来用，让用户验证服务器。第一次连接新服务器时，SSH 会显示一串指纹，问你是否信任，但很少有人真的去核对。如果服务器也有证书，这一步就可以自动完成。</p>
+<p>做法和前面类似。另外生成一个 CA，取回服务器的公钥，签好后再放回去。<code>-h</code> 表示这是服务器的证书，<code>-n</code> 填大家连接时使用的地址：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -f host_ca</span><br><span class="line">scp root@10.10.90.105:/etc/ssh/ssh_host_ed25519_key.pub serverA.pub</span><br><span class="line">ssh-keygen -s host_ca -I serverA -h -n 10.10.90.105 -V +52w serverA.pub</span><br><span class="line">scp serverA-cert.pub root@10.10.90.105:/etc/ssh/ssh_host_ed25519_key-cert.pub</span><br></pre></td></tr></table></figure>
+<p>然后在服务器的 sshd 配置中启用这张证书，并重新加载：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HostCertificate /etc/ssh/ssh_host_ed25519_key-cert.pub</span><br></pre></td></tr></table></figure>
+<p>用户这边，在 <code>~/.ssh/known_hosts</code> 中加入一行，末尾是 <code>host_ca.pub</code> 的内容。之后连接这个网段中签过证书的服务器，就不会再询问指纹：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">@cert-authority 10.10.90.* ssh-ed25519 AAAA...</span><br></pre></td></tr></table></figure>
+<h2 id="什么时候值得用">什么时候值得用</h2>
+<p>证书并没有让维护工作消失，而是换了一种形式。加人和加机器变得简单，但证书会过期，需要定期续签。十个人的团队，如果证书 90 天有效，一年大约要续签 40 次。紧急吊销时，也仍然要更新每一台服务器。</p>
+<p>所以，如果只有几台机器，人员也很少变动，<code>authorized_keys</code> 更省事。如果经常有人加入或离开，或者机器数量还在增长，证书就很合适。真正用起来时，建议先把续签做成脚本，这样才能放心地把有效期设短，吊销名单也就只在紧急情况下才需要。</p>
+<p>更多细节可以查看 <a target="_blank" rel="noopener" href="https://man.openbsd.org/ssh-keygen">ssh-keygen</a> 和 <a target="_blank" rel="noopener" href="https://man.openbsd.org/sshd_config">sshd_config</a> 的手册。</p>
 </div>
 <nav class="pn"><span>后一篇：<a href="/2025/09/23/2025-9-22-%E8%B0%88%E8%B0%88%20AI%20%E5%86%99%E4%BD%9C/">谈谈 AI 写博客</a></span><span>前一篇：<a href="/2025/06/18/2025-6-18-%E6%8E%A5%E5%8F%A3%E8%AF%B7%E6%B1%82%E7%AD%BE%E5%90%8D%E4%B8%8E%E8%AE%A4%E8%AF%81%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94/">接口请求签名与认证的两种方案对比</a></span></nav>
 <section id="comments" data-gitalk="{&#34;id&#34;:&#34;a0ff875289e66348b2b4be06526f6965&#34;,&#34;repo&#34;:&#34;zion4h.github.io&#34;,&#34;owner&#34;:&#34;zion4h&#34;,&#34;admin&#34;:[&#34;zion4h&#34;],&#34;clientID&#34;:&#34;6f5a7e1a8b910087187d&#34;,&#34;clientSecret&#34;:&#34;24cd36d0774c992dbd5536246799438ee849c1da&#34;,&#34;language&#34;:&#34;zh-CN&#34;}"></section></main>
