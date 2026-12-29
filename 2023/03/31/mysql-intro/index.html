@@ -39,7 +39,33 @@
 <p>首先我们应当明确一点，索引是用来 <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html">优化 SQL 查询</a> 的，或者说提高 <code>SELECT</code> 操作速度的，当然前提是要在查询条件中使用索引列。</p>
 <h3 id="创建索引">创建索引</h3>
 <p>由 <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/create-index.html">CREATE INDEX Statement</a>，</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line">CREATE [UNIQUE | FULLTEXT | SPATIAL] INDEX index_name</span><br><span class="line">    [index_type]</span><br><span class="line">    ON tbl_name (key_part,...)</span><br><span class="line">    [index_option]</span><br><span class="line">    [algorithm_option | lock_option] ...</span><br><span class="line"></span><br><span class="line">key_part: &#123;col_name [(length)] | (<span class="built_in">expr</span>)&#125; [ASC | DESC]</span><br><span class="line"></span><br><span class="line">index_option: &#123;</span><br><span class="line">    KEY_BLOCK_SIZE [=] value</span><br><span class="line">  | index_type</span><br><span class="line">  | WITH PARSER parser_name</span><br><span class="line">  | COMMENT <span class="string">&#x27;string&#x27;</span></span><br><span class="line">  | &#123;VISIBLE | INVISIBLE&#125;</span><br><span class="line">  | ENGINE_ATTRIBUTE [=] <span class="string">&#x27;string&#x27;</span></span><br><span class="line">  | SECONDARY_ENGINE_ATTRIBUTE [=] <span class="string">&#x27;string&#x27;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">index_type:</span><br><span class="line">    USING &#123;BTREE | HASH&#125;</span><br><span class="line"></span><br><span class="line">algorithm_option:</span><br><span class="line">    ALGORITHM [=] &#123;DEFAULT | INPLACE | COPY&#125;</span><br><span class="line"></span><br><span class="line">lock_option:</span><br><span class="line">    LOCK [=] &#123;DEFAULT | NONE | SHARED | EXCLUSIVE&#125;</span><br></pre></td></tr></table></figure>
+<div class="cb"><div class="bar"><span>SQL</span></div><pre class="language-sql" data-language="sql"><code class="language-sql"><span class="l"><span class="token keyword">CREATE</span> <span class="token punctuation">[</span><span class="token keyword">UNIQUE</span> <span class="token operator">|</span> FULLTEXT <span class="token operator">|</span> SPATIAL<span class="token punctuation">]</span> <span class="token keyword">INDEX</span> index_name
+</span><span class="l">    <span class="token punctuation">[</span>index_type<span class="token punctuation">]</span>
+</span><span class="l">    <span class="token keyword">ON</span> tbl_name <span class="token punctuation">(</span>key_part<span class="token punctuation">,</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span>
+</span><span class="l">    <span class="token punctuation">[</span>index_option<span class="token punctuation">]</span>
+</span><span class="l">    <span class="token punctuation">[</span>algorithm_option <span class="token operator">|</span> lock_option<span class="token punctuation">]</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</span><span class="l">
+</span><span class="l">key_part: &#123;col_name <span class="token punctuation">[</span><span class="token punctuation">(</span>length<span class="token punctuation">)</span><span class="token punctuation">]</span> <span class="token operator">|</span> <span class="token punctuation">(</span>expr<span class="token punctuation">)</span>&#125; <span class="token punctuation">[</span><span class="token keyword">ASC</span> <span class="token operator">|</span> <span class="token keyword">DESC</span><span class="token punctuation">]</span>
+</span><span class="l">
+</span><span class="l">index_option: &#123;
+</span><span class="l">    KEY_BLOCK_SIZE <span class="token punctuation">[</span><span class="token operator">=</span><span class="token punctuation">]</span> <span class="token keyword">value</span>
+</span><span class="l">  <span class="token operator">|</span> index_type
+</span><span class="l">  <span class="token operator">|</span> <span class="token keyword">WITH</span> PARSER parser_name
+</span><span class="l">  <span class="token operator">|</span> <span class="token keyword">COMMENT</span> <span class="token string">'string'</span>
+</span><span class="l">  <span class="token operator">|</span> &#123;VISIBLE <span class="token operator">|</span> INVISIBLE&#125;
+</span><span class="l">  <span class="token operator">|</span> ENGINE_ATTRIBUTE <span class="token punctuation">[</span><span class="token operator">=</span><span class="token punctuation">]</span> <span class="token string">'string'</span>
+</span><span class="l">  <span class="token operator">|</span> SECONDARY_ENGINE_ATTRIBUTE <span class="token punctuation">[</span><span class="token operator">=</span><span class="token punctuation">]</span> <span class="token string">'string'</span>
+</span><span class="l">&#125;
+</span><span class="l">
+</span><span class="l">index_type:
+</span><span class="l">    <span class="token keyword">USING</span> &#123;<span class="token keyword">BTREE</span> <span class="token operator">|</span> <span class="token keyword">HASH</span>&#125;
+</span><span class="l">
+</span><span class="l">algorithm_option:
+</span><span class="l">    <span class="token keyword">ALGORITHM</span> <span class="token punctuation">[</span><span class="token operator">=</span><span class="token punctuation">]</span> &#123;<span class="token keyword">DEFAULT</span> <span class="token operator">|</span> INPLACE <span class="token operator">|</span> COPY&#125;
+</span><span class="l">
+</span><span class="l">lock_option:
+</span><span class="l">    <span class="token keyword">LOCK</span> <span class="token punctuation">[</span><span class="token operator">=</span><span class="token punctuation">]</span> &#123;<span class="token keyword">DEFAULT</span> <span class="token operator">|</span> NONE <span class="token operator">|</span> SHARED <span class="token operator">|</span> EXCLUSIVE&#125;
+</span></code></pre></div>
 <h3 id="前缀索引">前缀索引</h3>
 <p>有时候索引列很长比如 <code>CHAR(200)</code>，但在前 10 个或者前 20 个字符，大多数值又是唯一的，我们可以对索引列的前 N 个字符创建索引，从而<strong>节省索引空间并加速查询</strong>。</p>
 <h3 id="全文本索引">全文本索引</h3>
@@ -67,7 +93,24 @@
 </ul>
 <h3 id="组合索引的最左前缀特性">组合索引的最左前缀特性</h3>
 <p>如果我们创建了一个组合索引，我们也不强求在条件句中用上全部的索引列，而是只要用到了最左边的索引列就能用上这个组合索引。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; create index ind_sales2_companyid_moneys on sales2(company_id,moneys);</span><br><span class="line">Query OK, 1000 rows affected (0.03 sec)</span><br><span class="line">Records: 1000 Duplicates: 0 Warnings: 0</span><br><span class="line"></span><br><span class="line">mysql&gt; explain select * from sales2 <span class="built_in">where</span> company_id = 2006\G;</span><br><span class="line">*************************** 1. row ***************************</span><br><span class="line"> <span class="built_in">id</span>: 1</span><br><span class="line"> select_type: SIMPLE</span><br><span class="line"> table: sales2</span><br><span class="line"> <span class="built_in">type</span>: ref</span><br><span class="line">possible_keys: ind_sales2_companyid_moneys</span><br><span class="line">key: ind_sales2_companyid_moneys</span><br><span class="line"> key_len: 5</span><br><span class="line"> ref: const</span><br><span class="line"> rows: 1</span><br><span class="line"> Extra: Using <span class="built_in">where</span></span><br><span class="line">1 row <span class="keyword">in</span> <span class="built_in">set</span> (0.00 sec)</span><br></pre></td></tr></table></figure>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">create</span> <span class="token keyword">index</span> ind_sales2_companyid_moneys <span class="token keyword">on</span> sales2<span class="token punctuation">(</span>company_id<span class="token punctuation">,</span>moneys<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span><span class="l out">Query OK, 1000 rows affected (0.03 sec)
+</span><span class="l out">Records: 1000 Duplicates: 0 Warnings: 0
+</span><span class="l out">
+</span><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">explain</span> <span class="token keyword">select</span> <span class="token operator">*</span> <span class="token keyword">from</span> sales2 <span class="token keyword">where</span> company_id <span class="token operator">=</span> <span class="token number">2006</span>\G<span class="token punctuation">;</span>
+</span><span class="l out">*************************** 1. row ***************************
+</span><span class="l out"> id: 1
+</span><span class="l out"> select_type: SIMPLE
+</span><span class="l out"> table: sales2
+</span><span class="l out"> type: ref
+</span><span class="l out">possible_keys: ind_sales2_companyid_moneys
+</span><span class="l out">key: ind_sales2_companyid_moneys
+</span><span class="l out"> key_len: 5
+</span><span class="l out"> ref: const
+</span><span class="l out"> rows: 1
+</span><span class="l out"> Extra: Using where
+</span><span class="l out">1 row in set (0.00 sec)
+</span></code></pre></div>
 <h3 id="索引的-like-查询">索引的 like 查询</h3>
 <p>如果查询条件是 <code>like</code>，那么 <code>%</code> 不能放在开头，否则无法使用索引；对于大文本查询，我们要用全文搜索，而不是 <code>like %…%</code>。</p>
 <h3 id="无法使用索引的场景">无法使用索引的场景</h3>
@@ -81,7 +124,20 @@
 <h2 id="事务和锁定语句">事务和锁定语句</h2>
 <p><a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/sql-transactional-statements.html">MySQL 事务</a> 一般指的<strong>本地事务</strong>，但它也能通过 <strong>XA 事务</strong>支持<strong>分布式事务</strong>。</p>
 <h3 id="事务控制命令">事务控制命令</h3>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">START</span> TRANSACTION</span><br><span class="line">    [transaction_characteristic [, transaction_characteristic] ...]</span><br><span class="line"></span><br><span class="line">transaction_characteristic: &#123;</span><br><span class="line">    <span class="keyword">WITH</span> CONSISTENT SNAPSHOT</span><br><span class="line">  <span class="operator">|</span> READ WRITE</span><br><span class="line">  <span class="operator">|</span> READ <span class="keyword">ONLY</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">BEGIN</span> [WORK]</span><br><span class="line"><span class="keyword">COMMIT</span> [WORK] [<span class="keyword">AND</span> [<span class="keyword">NO</span>] CHAIN] [[<span class="keyword">NO</span>] <span class="keyword">RELEASE</span>]</span><br><span class="line"><span class="keyword">ROLLBACK</span> [WORK] [<span class="keyword">AND</span> [<span class="keyword">NO</span>] CHAIN] [[<span class="keyword">NO</span>] <span class="keyword">RELEASE</span>]</span><br><span class="line"><span class="keyword">SET</span> autocommit <span class="operator">=</span> &#123;<span class="number">0</span> <span class="operator">|</span> <span class="number">1</span>&#125;</span><br></pre></td></tr></table></figure>
+<div class="cb"><div class="bar"><span>SQL</span></div><pre class="language-sql" data-language="sql"><code class="language-sql"><span class="l"><span class="token keyword">START</span> <span class="token keyword">TRANSACTION</span>
+</span><span class="l">    <span class="token punctuation">[</span>transaction_characteristic <span class="token punctuation">[</span><span class="token punctuation">,</span> transaction_characteristic<span class="token punctuation">]</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">]</span>
+</span><span class="l">
+</span><span class="l">transaction_characteristic: &#123;
+</span><span class="l">    <span class="token keyword">WITH</span> <span class="token keyword">CONSISTENT</span> <span class="token keyword">SNAPSHOT</span>
+</span><span class="l">  <span class="token operator">|</span> <span class="token keyword">READ</span> <span class="token keyword">WRITE</span>
+</span><span class="l">  <span class="token operator">|</span> <span class="token keyword">READ</span> ONLY
+</span><span class="l">&#125;
+</span><span class="l">
+</span><span class="l"><span class="token keyword">BEGIN</span> <span class="token punctuation">[</span><span class="token keyword">WORK</span><span class="token punctuation">]</span>
+</span><span class="l"><span class="token keyword">COMMIT</span> <span class="token punctuation">[</span><span class="token keyword">WORK</span><span class="token punctuation">]</span> <span class="token punctuation">[</span><span class="token operator">AND</span> <span class="token punctuation">[</span><span class="token keyword">NO</span><span class="token punctuation">]</span> <span class="token keyword">CHAIN</span><span class="token punctuation">]</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token keyword">NO</span><span class="token punctuation">]</span> <span class="token keyword">RELEASE</span><span class="token punctuation">]</span>
+</span><span class="l"><span class="token keyword">ROLLBACK</span> <span class="token punctuation">[</span><span class="token keyword">WORK</span><span class="token punctuation">]</span> <span class="token punctuation">[</span><span class="token operator">AND</span> <span class="token punctuation">[</span><span class="token keyword">NO</span><span class="token punctuation">]</span> <span class="token keyword">CHAIN</span><span class="token punctuation">]</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token keyword">NO</span><span class="token punctuation">]</span> <span class="token keyword">RELEASE</span><span class="token punctuation">]</span>
+</span><span class="l"><span class="token keyword">SET</span> autocommit <span class="token operator">=</span> &#123;<span class="token number">0</span> <span class="token operator">|</span> <span class="token number">1</span>&#125;
+</span></code></pre></div>
 <ul>
 <li><code>START TRANSACTION</code> 或 <code>BEGIN</code> 开启一个新的事务，后者就是个别名，不用纠结</li>
 <li><code>COMMIT</code> 提交当前事务</li>
@@ -92,27 +148,77 @@
 <p>当我们开始一个事务时，如果还有未提交的事务存在那么它会被立刻提交。</p>
 <p>如果有 <code>LOCK TABLES</code>，那么也会强制释放表锁。另外一点是，任何 <strong>DDL 语句</strong>都无法回滚。</p>
 <h3 id="事务断点">事务断点</h3>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SAVEPOINT</span> identifier</span><br><span class="line"><span class="keyword">ROLLBACK</span> [WORK] <span class="keyword">TO</span> [<span class="keyword">SAVEPOINT</span>] identifier</span><br><span class="line"><span class="keyword">RELEASE</span> <span class="keyword">SAVEPOINT</span> identifier</span><br></pre></td></tr></table></figure>
+<div class="cb"><div class="bar"><span>SQL</span></div><pre class="language-sql" data-language="sql"><code class="language-sql"><span class="l"><span class="token keyword">SAVEPOINT</span> identifier
+</span><span class="l"><span class="token keyword">ROLLBACK</span> <span class="token punctuation">[</span><span class="token keyword">WORK</span><span class="token punctuation">]</span> <span class="token keyword">TO</span> <span class="token punctuation">[</span><span class="token keyword">SAVEPOINT</span><span class="token punctuation">]</span> identifier
+</span><span class="l"><span class="token keyword">RELEASE</span> <span class="token keyword">SAVEPOINT</span> identifier
+</span></code></pre></div>
 <p>事务断点的使用方法如上，很直观。如果创建同名断点时会覆盖旧的断点。</p>
 <p>在执行回滚操作后，晚于回滚位置之后的保存点都将删除，并且回滚位置之后存储的行锁都不会释放，除非是新增的行。</p>
 <h3 id="锁定语句">锁定语句</h3>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">LOCK TABLES</span><br><span class="line">    tbl_name [[<span class="keyword">AS</span>] alias] lock_type</span><br><span class="line">    [, tbl_name [[<span class="keyword">AS</span>] alias] lock_type] ...</span><br><span class="line"></span><br><span class="line">lock_type: &#123;</span><br><span class="line">    READ [<span class="keyword">LOCAL</span>]</span><br><span class="line">  <span class="operator">|</span> [LOW_PRIORITY] WRITE</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">UNLOCK TABLES</span><br></pre></td></tr></table></figure>
+<div class="cb"><div class="bar"><span>SQL</span></div><pre class="language-sql" data-language="sql"><code class="language-sql"><span class="l"><span class="token keyword">LOCK</span> <span class="token keyword">TABLES</span>
+</span><span class="l">    tbl_name <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token keyword">AS</span><span class="token punctuation">]</span> alias<span class="token punctuation">]</span> lock_type
+</span><span class="l">    <span class="token punctuation">[</span><span class="token punctuation">,</span> tbl_name <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token keyword">AS</span><span class="token punctuation">]</span> alias<span class="token punctuation">]</span> lock_type<span class="token punctuation">]</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</span><span class="l">
+</span><span class="l">lock_type: &#123;
+</span><span class="l">    <span class="token keyword">READ</span> <span class="token punctuation">[</span><span class="token keyword">LOCAL</span><span class="token punctuation">]</span>
+</span><span class="l">  <span class="token operator">|</span> <span class="token punctuation">[</span>LOW_PRIORITY<span class="token punctuation">]</span> <span class="token keyword">WRITE</span>
+</span><span class="l">&#125;
+</span><span class="l">
+</span><span class="l"><span class="token keyword">UNLOCK</span> <span class="token keyword">TABLES</span>
+</span></code></pre></div>
 <ol>
 <li>
 <p>使用 LOCK TABLES 的只能访问被锁定表格</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; LOCK TABLES t1 READ;</span><br><span class="line">mysql&gt; SELECT COUNT(*) FROM t1;</span><br><span class="line">+----------+</span><br><span class="line">| COUNT(*) |</span><br><span class="line">+----------+</span><br><span class="line">|        3 |</span><br><span class="line">+----------+</span><br><span class="line">mysql&gt; SELECT COUNT(*) FROM t2;</span><br><span class="line">ERROR 1100 (HY000): Table <span class="string">&#x27;t2&#x27;</span> was not locked with LOCK TABLES</span><br></pre></td></tr></table></figure>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">LOCK</span> <span class="token keyword">TABLES</span> t1 <span class="token keyword">READ</span><span class="token punctuation">;</span>
+</span><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">SELECT</span> <span class="token function">COUNT</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">FROM</span> t1<span class="token punctuation">;</span>
+</span><span class="l out">+----------+
+</span><span class="l out">| COUNT(*) |
+</span><span class="l out">+----------+
+</span><span class="l out">|        3 |
+</span><span class="l out">+----------+
+</span><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">SELECT</span> <span class="token function">COUNT</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">FROM</span> t2<span class="token punctuation">;</span>
+</span><span class="l out">ERROR 1100 (HY000): Table &#39;t2&#39; was not locked with LOCK TABLES
+</span></code></pre></div>
 </li>
 <li>
 <p>锁定时使用表名或者别名都可以，但是我们在访问这些锁定表一定要和锁定语句的声明保持一致</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">mysql&gt; LOCK TABLE t WRITE, t AS t1 READ;</span><br><span class="line">mysql&gt; INSERT INTO t SELECT * FROM t;</span><br><span class="line">ERROR 1100: Table <span class="string">&#x27;t&#x27;</span> was not locked with LOCK TABLES</span><br><span class="line">mysql&gt; INSERT INTO t SELECT * FROM t AS t1;</span><br></pre></td></tr></table></figure>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">LOCK</span> <span class="token keyword">TABLE</span> t <span class="token keyword">WRITE</span><span class="token punctuation">,</span> t <span class="token keyword">AS</span> t1 <span class="token keyword">READ</span><span class="token punctuation">;</span>
+</span><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> t <span class="token keyword">SELECT</span> <span class="token operator">*</span> <span class="token keyword">FROM</span> t<span class="token punctuation">;</span>
+</span><span class="l out">ERROR 1100: Table &#39;t&#39; was not locked with LOCK TABLES
+</span><span class="l cmd"><span class="pr">mysql&gt; </span><span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> t <span class="token keyword">SELECT</span> <span class="token operator">*</span> <span class="token keyword">FROM</span> t <span class="token keyword">AS</span> t1<span class="token punctuation">;</span>
+</span></code></pre></div>
 </li>
 <li>
 <p><a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/lock-tables.html">LOCK TABLES</a> 和 <a target="_blank" rel="noopener" href="https://dev.mysql.com/doc/refman/8.0/en/lock-tables.html">UNLOCK TABLES</a> 配合事务使用：</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SET</span> autocommit<span class="operator">=</span><span class="number">0</span>;</span><br><span class="line">LOCK TABLES t1 WRITE, t2 READ, ...;</span><br><span class="line">... do something <span class="keyword">with</span> tables t1 <span class="keyword">and</span> t2 here ...</span><br><span class="line"><span class="keyword">COMMIT</span>;</span><br><span class="line">UNLOCK TABLES;</span><br></pre></td></tr></table></figure>
+<div class="cb"><div class="bar"><span>SQL</span></div><pre class="language-sql" data-language="sql"><code class="language-sql"><span class="l"><span class="token keyword">SET</span> autocommit<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">;</span>
+</span><span class="l"><span class="token keyword">LOCK</span> <span class="token keyword">TABLES</span> t1 <span class="token keyword">WRITE</span><span class="token punctuation">,</span> t2 <span class="token keyword">READ</span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">;</span>
+</span><span class="l"><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token keyword">do</span> something <span class="token keyword">with</span> <span class="token keyword">tables</span> t1 <span class="token operator">and</span> t2 here <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</span><span class="l"><span class="token keyword">COMMIT</span><span class="token punctuation">;</span>
+</span><span class="l"><span class="token keyword">UNLOCK</span> <span class="token keyword">TABLES</span><span class="token punctuation">;</span>
+</span></code></pre></div>
 </li>
 </ol>
 <h3 id="设置事务">设置事务</h3>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SET</span> [<span class="keyword">GLOBAL</span> <span class="operator">|</span> SESSION] TRANSACTION</span><br><span class="line">    transaction_characteristic [, transaction_characteristic] ...</span><br><span class="line"></span><br><span class="line">transaction_characteristic: &#123;</span><br><span class="line">    ISOLATION LEVEL level</span><br><span class="line">  <span class="operator">|</span> access_mode</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">level: &#123;</span><br><span class="line">     REPEATABLE READ</span><br><span class="line">   <span class="operator">|</span> READ COMMITTED</span><br><span class="line">   <span class="operator">|</span> READ UNCOMMITTED</span><br><span class="line">   <span class="operator">|</span> SERIALIZABLE</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">access_mode: &#123;</span><br><span class="line">     READ WRITE</span><br><span class="line">   <span class="operator">|</span> READ <span class="keyword">ONLY</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<div class="cb"><div class="bar"><span>SQL</span></div><pre class="language-sql" data-language="sql"><code class="language-sql"><span class="l"><span class="token keyword">SET</span> <span class="token punctuation">[</span><span class="token keyword">GLOBAL</span> <span class="token operator">|</span> <span class="token keyword">SESSION</span><span class="token punctuation">]</span> <span class="token keyword">TRANSACTION</span>
+</span><span class="l">    transaction_characteristic <span class="token punctuation">[</span><span class="token punctuation">,</span> transaction_characteristic<span class="token punctuation">]</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</span><span class="l">
+</span><span class="l">transaction_characteristic: &#123;
+</span><span class="l">    <span class="token keyword">ISOLATION</span> <span class="token keyword">LEVEL</span> <span class="token keyword">level</span>
+</span><span class="l">  <span class="token operator">|</span> access_mode
+</span><span class="l">&#125;
+</span><span class="l">
+</span><span class="l"><span class="token keyword">level</span>: &#123;
+</span><span class="l">     <span class="token keyword">REPEATABLE</span> <span class="token keyword">READ</span>
+</span><span class="l">   <span class="token operator">|</span> <span class="token keyword">READ</span> <span class="token keyword">COMMITTED</span>
+</span><span class="l">   <span class="token operator">|</span> <span class="token keyword">READ</span> <span class="token keyword">UNCOMMITTED</span>
+</span><span class="l">   <span class="token operator">|</span> <span class="token keyword">SERIALIZABLE</span>
+</span><span class="l">&#125;
+</span><span class="l">
+</span><span class="l">access_mode: &#123;
+</span><span class="l">     <span class="token keyword">READ</span> <span class="token keyword">WRITE</span>
+</span><span class="l">   <span class="token operator">|</span> <span class="token keyword">READ</span> ONLY
+</span><span class="l">&#125;
+</span></code></pre></div>
 <ol>
 <li>
 <p>设置事务隔离级别</p>

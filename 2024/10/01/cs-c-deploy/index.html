@@ -38,48 +38,74 @@
 <p>C 语言的编译器主要有 GCC 和 Clang，推荐安装 GCC 作为主要编译器。</p>
 <h3 id="1-1-安装-GCC">1.1 安装 GCC</h3>
 <p>可以通过以下命令在 Ubuntu 系统上安装 GCC：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo apt update</span><br><span class="line">sudo apt install build-essential</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token function">sudo</span> <span class="token sudo-command function">apt</span> update
+</span><span class="l"><span class="token function">sudo</span> <span class="token sudo-command function">apt</span> <span class="token function">install</span> build-essential
+</span></code></pre></div>
 <p>检查安装是否成功：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gcc --version</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l">gcc <span class="token parameter variable">--version</span>
+</span></code></pre></div>
 <p>你应该看到类似以下的输出，说明 GCC 安装成功：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gcc (Ubuntu 9.3.0-10ubuntu2) 9.3.0</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l">gcc <span class="token punctuation">(</span>Ubuntu <span class="token number">9.3</span>.0-10ubuntu2<span class="token punctuation">)</span> <span class="token number">9.3</span>.0
+</span></code></pre></div>
 <h3 id="1-2-安装-Clang（可选）">1.2 安装 Clang（可选）</h3>
 <p>如果你想使用 Clang 编译器，也可以通过以下命令安装：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt install clang</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token function">sudo</span> <span class="token sudo-command function">apt</span> <span class="token function">install</span> clang
+</span></code></pre></div>
 <p>之后同样可以通过 <code>clang --version</code> 来检查安装情况。</p>
 <h2 id="2-设置-VPN-代理（可选）">2. 设置 VPN 代理（可选）</h2>
 <p>如果你需要通过 VPN 访问外网，可以在虚拟机中设置 VPN 代理，以下是设置 VPN 的基础步骤：</p>
 <h3 id="2-1-配置-HTTP-和-HTTPS-代理">2.1 配置 HTTP 和 HTTPS 代理</h3>
 <p>在终端中设置 HTTP 和 HTTPS 代理：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> http_proxy=http://192.168.168.1:1080/</span><br><span class="line"><span class="built_in">export</span> https_proxy=http://192.168.168.1:1080/</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token builtin class-name">export</span> <span class="token assign-left variable">http_proxy</span><span class="token operator">=</span>http://192.168.168.1:1080/
+</span><span class="l"><span class="token builtin class-name">export</span> <span class="token assign-left variable">https_proxy</span><span class="token operator">=</span>http://192.168.168.1:1080/
+</span></code></pre></div>
 <p>使用 <code>curl</code> 测试代理是否生效：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl www.google.com</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token function">curl</span> www.google.com
+</span></code></pre></div>
 <p>更多关于 VPN 配置的内容可以参考<a target="_blank" rel="noopener" href="https://miaochenlu.github.io/2020/08/21/UbuntuNet/">这篇教程</a>。</p>
 <h2 id="3-配置代码编辑器">3. 配置代码编辑器</h2>
 <p>为了提高编码效率，你可以使用文本编辑器的插件和自动格式化工具。推荐使用 Clang-Format 来保持代码风格一致。</p>
 <h3 id="3-1-安装并配置-Clang-Format">3.1 安装并配置 Clang-Format</h3>
 <p>使用 Clang-Format 格式化代码，首先确保已安装：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt install clang-format</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token function">sudo</span> <span class="token sudo-command function">apt</span> <span class="token function">install</span> clang-format
+</span></code></pre></div>
 <p>然后通过<a target="_blank" rel="noopener" href="https://zed0.co.uk/clang-format-configurator/">在线配置工具</a>生成配置文件，或者使用以下配置作为起点：</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">BasedOnStyle:</span> <span class="string">LLVM</span></span><br><span class="line"><span class="attr">IndentWidth:</span> <span class="number">4</span></span><br><span class="line"><span class="attr">ColumnLimit:</span> <span class="number">100</span></span><br><span class="line"><span class="attr">SpaceAfterCStyleCast:</span> <span class="literal">true</span></span><br><span class="line"><span class="attr">UseTab:</span> <span class="string">Never</span></span><br><span class="line"><span class="attr">AlignTrailingComments:</span> <span class="literal">true</span></span><br><span class="line"><span class="attr">BreakBeforeBraces:</span> <span class="string">Allman</span></span><br><span class="line"><span class="attr">BraceWrapping:</span></span><br><span class="line">  <span class="attr">AfterControlStatement:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<div class="cb"><div class="bar"><span>.clang-format</span></div><pre class="language-yaml" data-language="yaml"><code class="language-yaml"><span class="l"><span class="token key atrule">BasedOnStyle</span><span class="token punctuation">:</span> LLVM
+</span><span class="l"><span class="token key atrule">IndentWidth</span><span class="token punctuation">:</span> <span class="token number">4</span>
+</span><span class="l"><span class="token key atrule">ColumnLimit</span><span class="token punctuation">:</span> <span class="token number">100</span>
+</span><span class="l"><span class="token key atrule">SpaceAfterCStyleCast</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span><span class="l"><span class="token key atrule">UseTab</span><span class="token punctuation">:</span> Never
+</span><span class="l"><span class="token key atrule">AlignTrailingComments</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span><span class="l"><span class="token key atrule">BreakBeforeBraces</span><span class="token punctuation">:</span> Allman
+</span><span class="l"><span class="token key atrule">BraceWrapping</span><span class="token punctuation">:</span>
+</span><span class="l">  <span class="token key atrule">AfterControlStatement</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+</span></code></pre></div>
 <p>将上述内容保存为 <code>.clang-format</code> 文件，放置于项目根目录，之后在代码编写完成后运行：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">clang-format -i *.c</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l">clang-format <span class="token parameter variable">-i</span> *.c
+</span></code></pre></div>
 <p>这将自动格式化所有的 <code>.c</code> 文件。</p>
 <h2 id="4-Git-配置">4. Git 配置</h2>
 <p>全局设置 Git 可以帮助你在不同的项目中保持一致的用户信息和提交规范。</p>
 <h3 id="4-1-设置全局用户名和邮箱">4.1 设置全局用户名和邮箱</h3>
 <p>使用以下命令设置 Git 的用户名和邮箱：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global user.name <span class="string">&quot;huangzining&quot;</span></span><br><span class="line">git config --global user.email <span class="string">&quot;21210240206@m.fudan.edu.cn&quot;</span></span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token function">git</span> config <span class="token parameter variable">--global</span> user.name <span class="token string">"huangzining"</span>
+</span><span class="l"><span class="token function">git</span> config <span class="token parameter variable">--global</span> user.email <span class="token string">"21210240206@m.fudan.edu.cn"</span>
+</span></code></pre></div>
 <p>之后你可以运行 <code>git config --list</code> 来检查配置是否正确。</p>
 <h2 id="5-优化-Zsh-命令行">5. 优化 Zsh 命令行</h2>
 <p>Zsh 是一个强大的 Shell，可以通过配置快捷键来提升工作效率。</p>
 <h3 id="5-1-配置-Home-和-End-键">5.1 配置 Home 和 End 键</h3>
 <p>在 Zsh 中可以通过 <code>bindkey</code> 命令绑定快捷键。例如，绑定 Home 和 End 键以便快速跳转到行首和行尾：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">bindkey</span> <span class="string">&#x27;\e[1~&#x27;</span> beginning-of-line</span><br><span class="line"><span class="built_in">bindkey</span> <span class="string">&#x27;\e[4~&#x27;</span> end-of-line</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l">bindkey <span class="token string">'\e[1~'</span> beginning-of-line
+</span><span class="l">bindkey <span class="token string">'\e[4~'</span> end-of-line
+</span></code></pre></div>
 <p>要使这些配置生效，你可以将它们添加到 <code>.zshrc</code> 文件中。</p>
 <h3 id="5-2-配置常用快捷键">5.2 配置常用快捷键</h3>
 <p>同样的，你可以为删除键（Delete）、PgUp 和 PgDn 等常用按键绑定功能：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">bindkey</span> <span class="string">&#x27;\e[3~&#x27;</span> delete-char</span><br><span class="line"><span class="built_in">bindkey</span> <span class="string">&#x27;\e[6~&#x27;</span> end-of-history</span><br><span class="line"><span class="built_in">bindkey</span> <span class="string">&#x27;\e[5~&#x27;</span> insert-last-word</span><br></pre></td></tr></table></figure>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l">bindkey <span class="token string">'\e[3~'</span> delete-char
+</span><span class="l">bindkey <span class="token string">'\e[6~'</span> end-of-history
+</span><span class="l">bindkey <span class="token string">'\e[5~'</span> insert-last-word
+</span></code></pre></div>
 <p>更多关于 Zsh 配置的内容可以参考<a target="_blank" rel="noopener" href="https://blog.csdn.net/gatieme/article/details/104170950">这篇文章</a>。</p>
 <h2 id="6-常用插件和工具">6. 常用插件和工具</h2>
 <p>在日常开发中，除了基础的编译器和编辑器配置，Git 插件也是非常有用的工具。你可以考虑在 Git 提交时自动格式化代码、生成 changelog 或通过插件增强 Git 的交互性。</p>

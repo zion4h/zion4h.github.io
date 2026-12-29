@@ -99,14 +99,14 @@
   </entry>
   
   <entry>
-    <title>Nginx 管理&amp;端口转发权限配置</title>
+    <title>用 Nginx 给多个内部服务做统一入口</title>
     <link href="https://zion4h.github.io/2025/04/30/2025-4-30-Nginx%E7%AE%A1%E7%90%86-%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91%E6%9D%83%E9%99%90%E9%85%8D%E7%BD%AE/"/>
     <id>https://zion4h.github.io/2025/04/30/2025-4-30-Nginx%E7%AE%A1%E7%90%86-%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91%E6%9D%83%E9%99%90%E9%85%8D%E7%BD%AE/</id>
     <published>2025-04-30T07:46:36.000Z</published>
-    <updated>2025-04-30T08:33:52.000Z</updated>
+    <updated>2026-12-29T10:30:00.000Z</updated>
     
     
-    <summary type="html">&lt;p&gt;Nginx 是一款高性能 Web 服务器和反向代理工具，非常适合搭建多实例服务，统一管理外部访问端口与权限。本文记录完整的安装、配置 SSL/Basic Auth、实例化端口转发以及日志调试全流程，希望对需要集中运维或微服务网关的同学有所助益。&lt;/p&gt;</summary>
+    <summary type="html">几台机器上跑着多个 ComfyUI，每个都有自己的地址和端口，而且谁都能访问。本文用 Nginx 把它们收到同一个 HTTPS 入口后面，按路径转发，并给每个实例单独设置账号。</summary>
     
     
     
