@@ -76,9 +76,9 @@
 <footer class="ft">zion h4，<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><span id="busuanzi_container_site_uv" style="display:none">，<span id="busuanzi_value_site_uv"></span> 人来过</span></footer>
 
 <script defer src="/plain.js"></script>
-<script>if(location.hostname==="zion4h.github.io"){const add=s=>{const e=document.createElement('script');e.async=true;e.src=s;document.head.append(e)};
+<script>if(location.hostname==="zion4h.github.io"){const add=(s,ref)=>{const e=document.createElement('script');e.async=true;if(ref)e.referrerPolicy=ref;e.src=s;document.head.append(e)};
 window._hmt=window._hmt||[];add('https://hm.baidu.com/hm.js?a9f2a7370cea3cc47e78ce7e91a24ccc');
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-PB49LZ7RGB');add('https://www.googletagmanager.com/gtag/js?id=G-PB49LZ7RGB');
-add('https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js');}</script>
+window.showCount=d=>{for(const k of ['site_uv','page_pv']){const v=document.getElementById('busuanzi_value_'+k);if(v&&d[k]){v.textContent=d[k];v.parentElement.style.display='inline'}}};add('https://busuanzi.ibruce.info/busuanzi?jsonpCallback=showCount','no-referrer-when-downgrade');}</script>
 </body>
 </html>
