@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云主机如何绑定公网 IP - Blowin&#39; in the Wind</title>
+<meta name="description" content="很多云主机的网卡上只有内网 IP，公网 IP 在厂商的设备上，所以程序绑定公网 IP 会失败。本文先给本机加上公网 IP，再用 iptables 替换数据包里的 IP。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="云主机如何绑定公网 IP">
+<meta property="og:url" content="https://zion4h.github.io/2026/12/29/2026-12-29-%E4%BA%91%E4%B8%BB%E6%9C%BA%E7%BB%91%E5%AE%9A%E5%85%AC%E7%BD%91IP/index.html">
+<meta property="og:site_name" content="Blowin&#39; in the Wind">
+<meta property="og:description" content="很多云主机的网卡上只有内网 IP，公网 IP 在厂商的设备上，所以程序绑定公网 IP 会失败。本文先给本机加上公网 IP，再用 iptables 替换数据包里的 IP。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/bind-public-ip-location.svg">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/bind-public-ip-packet-flow.svg">
+<meta property="article:published_time" content="2026-12-29T12:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-29T12:30:00.000Z">
+<meta property="article:author" content="zion h4">
+<meta property="article:tag" content="网络">
+<meta property="article:tag" content="运维">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zion4h.github.io/img/posts/bind-public-ip-location.svg">
+<link rel="canonical" href="https://zion4h.github.io/2026/12/29/2026-12-29-%E4%BA%91%E4%B8%BB%E6%9C%BA%E7%BB%91%E5%AE%9A%E5%85%AC%E7%BD%91IP/">
+<link rel="alternate" href="/atom.xml" title="Blowin&#39; in the Wind" type="application/atom+xml">
+<link rel="icon" href="/img/kitty.png">
+<meta name="msvalidate.01" content="E57A0E10BC15ABA0F469F0806A5EDEB0">
+<link rel="stylesheet" href="/plain.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="post">
+<header class="hd"><a class="nm" href="/">Blowin&#39; in the Wind</a><span>系统、算法与编程笔记</span><nav><a href="/">全部文章</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a target="_blank" rel="noopener" href="https://github.com/zion4h">GitHub</a></nav></header>
+<div class="b">
+<aside class="ix"><h2>本页</h2><ul><li><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E5%A4%B1%E8%B4%A5">为什么会失败</a></li><li><a href="#1-%E7%BB%99%E6%9C%AC%E6%9C%BA%E5%8A%A0%E4%B8%8A%E5%85%AC%E7%BD%91-IP">1. 给本机加上公网 IP</a></li><li><a href="#2-%E7%94%A8-iptables-%E6%9B%BF%E6%8D%A2-IP">2. 用 iptables 替换 IP</a></li><li><a href="#3-%E6%B5%8B%E8%AF%95">3. 测试</a></li><li><a href="#4-%E5%BC%80%E6%9C%BA%E8%87%AA%E5%8A%A8%E7%94%9F%E6%95%88">4. 开机自动生效</a></li><li><a href="#5-%E6%92%A4%E9%94%80">5. 撤销</a></li></ul>
+<h2>运维实战</h2><ul><li><a aria-current="page" href="/2026/12/29/2026-12-29-%E4%BA%91%E4%B8%BB%E6%9C%BA%E7%BB%91%E5%AE%9A%E5%85%AC%E7%BD%91IP/">云主机如何绑定公网 IP</a></li><li><a href="/2025/06/23/2025-6-23-SSH%E7%99%BB%E9%99%86/">SSH 登陆与证书化实践</a></li><li><a href="/2025/06/18/2025-6-18-%E6%8E%A5%E5%8F%A3%E8%AF%B7%E6%B1%82%E7%AD%BE%E5%90%8D%E4%B8%8E%E8%AE%A4%E8%AF%81%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94/">接口请求签名与认证的两种方案对比</a></li><li><a href="/2025/06/09/2025-6-9-Prometheus%E8%BF%9B%E9%98%B6-Nginx%E8%B4%9F%E8%BD%BD%E3%80%81Comfy%E5%AD%98%E6%B4%BB%E3%80%81GPU%E8%8A%82%E7%82%B9%E4%B8%8EYAML%E7%B2%BE%E7%AE%80/">Prometheus 全链路监控实战： Nginx QPS、ComfyUI 存活、GPU 指标，到 Docker-VPN 网段踩坑记录</a></li><li><a href="/2025/04/30/2025-4-30-Nginx%E7%AE%A1%E7%90%86-%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91%E6%9D%83%E9%99%90%E9%85%8D%E7%BD%AE/">用 Nginx 给多个内部服务做统一入口</a></li><li><a href="/2025/04/30/2025-4-30-%E4%BD%BF%E7%94%A8IFB%E5%AE%9E%E7%8E%B0Linux%E7%BD%91%E5%8D%A1%E5%85%A5%E5%8F%A3%E9%99%90%E9%80%9F/">用 tc 和 IFB 限制宿主机的上下行带宽</a></li><li><a href="/2025/04/19/2025-4-19-%E6%9C%8D%E5%8A%A1%E5%99%A8%20KVM%20%E8%99%9A%E6%8B%9F%E5%8C%96%20+%20GPU%20%E7%9B%B4%E9%80%9A%E9%83%A8%E7%BD%B2%E8%AE%B0%E5%BD%95/">服务器 KVM 虚拟化 + GPU 直通部署记录</a></li><li><a href="/2025/04/19/2025-4-19-nftables/">nftables 实践——替代 iptables</a></li><li><a href="/2025/04/19/2025-4-19-systemd-practic/">Systemd 实践 - KVM 虚拟机自动重启</a></li><li><a href="/2024/07/02/how-to-create-a-sandbox/">如何创建一个随意折腾的 Linux 沙盒环境？</a></li></ul></aside>
+<main class="main"><h1>云主机如何绑定公网 IP</h1>
+<p class="by">2026-12-29，运维实战，<a href="/tags/%E7%BD%91%E7%BB%9C/">网络</a>、<a href="/tags/%E8%BF%90%E7%BB%B4/">运维</a><span id="busuanzi_container_page_pv" style="display:none">，<span id="busuanzi_value_page_pv"></span> 次阅读</span></p>
+<div class="md"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><p>很多云主机的<strong>网卡上只有内网 IP</strong>，所以程序绑定公网 IP 会失败。解决方法是先给本机加上公网 IP，再用 iptables 替换数据包里的 IP。</p>
+<p>能监听 <code>0.0.0.0</code> 的程序<strong>没有这个问题</strong>。我用的 <a target="_blank" rel="noopener" href="https://www.perfsonar.net/">perfSONAR</a> 会自动调用 iperf3 测速，并且一定要绑定公网 IP，才需要这样处理。</p>
+<p>本文用 <code>203.0.113.10</code> 表示公网 IP，<code>10.0.0.5</code> 表示内网 IP，<code>198.51.100.20</code> 表示对方机器的 IP。</p>
+<h2 id="为什么会失败">为什么会失败</h2>
+<p>网卡上只有内网 IP。本文的网卡名是 <code>eth0</code>，有些系统上是 <code>ens5</code> 或其他名字：</p>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">root@vps:~# </span><span class="token function">ip</span> <span class="token parameter variable">-4</span> <span class="token parameter variable">-br</span> addr
+</span><span class="l out">lo      UNKNOWN   127.0.0.1&#x2F;8
+</span><span class="l out">eth0    UP        <mark>10.0.0.5</mark>&#x2F;24
+</span></code></pre></div>
+<p>公网 IP 在厂商的设备上。数据包进出时，厂商负责把两个 IP 互相替换，这就是 NAT。AWS 的文档说得很直接：</p>
+<blockquote>
+<p>Your instance is only aware of the private (internal) IP address space defined within the VPC and subnet.</p>
+<p>实例只知道自己的内网 IP。——<a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html">AWS：Internet gateways</a></p>
+</blockquote>
+<figure><a href="/img/posts/bind-public-ip-location.svg"><img loading="lazy" src="/img/posts/bind-public-ip-location.svg" width="893" height="333" alt="公网 IP 只存在于厂商的 NAT 上，云主机的 eth0 只有内网 IP"></a><figcaption>图：公网 IP 在厂商那里，不在云主机上</figcaption></figure>
+<p>本机没有公网 IP，绑定时就会报错：</p>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">root@vps:~# </span><span class="token function">iperf3</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">-B</span> <span class="token number">203.0</span>.113.10
+</span><span class="l out">iperf3: error - unable to start listener for connections: <mark>Address not available</mark>
+</span></code></pre></div>
+<h2 id="1-给本机加上公网-IP">1. 给本机加上公网 IP</h2>
+<p>公网 IP 加在 <code>lo</code> 网卡上：</p>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">root@vps:~# </span><span class="token function">ip</span> addr <span class="token function">add</span> <span class="token number"><mark>203.0</mark></span><mark>.113.10/32</mark> dev lo
+</span><span class="l cmd"><span class="pr">root@vps:~# </span><span class="token function">ip</span> <span class="token parameter variable">-4</span> <span class="token parameter variable">-br</span> addr show lo
+</span><span class="l out">lo      UNKNOWN   127.0.0.1&#x2F;8 <mark>203.0.113.10&#x2F;32</mark>
+</span></code></pre></div>
+<p>加完以后，<strong>绑定不会报错，但网络还不通</strong>。我连别人时，发出去的包带着公网 IP，厂商只认内网 IP，通常会把包丢掉。别人连我时，厂商把包转给了内网 IP，但程序只在公网 IP 上等，收不到。所以还要在本机把 IP 换一下。</p>
+<h2 id="2-用-iptables-替换-IP">2. 用 iptables 替换 IP</h2>
+<p>两个方向各要一种规则。<strong>我连别人</strong>时，把来源从公网 IP 换成内网 IP：</p>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l">iptables <span class="token parameter variable">-t</span> nat <span class="token parameter variable">-A</span> POSTROUTING <span class="token parameter variable">-o</span> eth0 <span class="token parameter variable">-s</span> <span class="token number">203.0</span>.113.10 <span class="token punctuation">\</span>
+</span><span class="l">    <span class="token parameter variable">-j</span> <mark>SNAT</mark> <mark>--to-source </mark><span class="token number"><mark>10.0</mark></span><mark>.0.5</mark>
+</span></code></pre></div>
+<p><strong>别人连我</strong>时，把目标从内网 IP 换成公网 IP。iperf3 用的是 5201 端口，TCP 和 UDP 各一条，其他程序则对应各自的端口：</p>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token keyword">for</span> <span class="token for-or-select variable">p</span> <span class="token keyword">in</span> tcp udp<span class="token punctuation">;</span> <span class="token keyword">do</span>
+</span><span class="l">  iptables <span class="token parameter variable">-t</span> nat <span class="token parameter variable">-A</span> PREROUTING <span class="token parameter variable">-i</span> eth0 <span class="token parameter variable">-d</span> <span class="token number">10.0</span>.0.5 <span class="token parameter variable">-p</span> <span class="token variable">$p</span> <span class="token parameter variable">--dport</span> <span class="token number">5201</span> <span class="token punctuation">\</span>
+</span><span class="l">      <span class="token parameter variable">-j</span> <mark>DNAT</mark> <mark>--to-destination </mark><span class="token number"><mark>203.0</mark></span><mark>.113.10</mark>
+</span><span class="l"><span class="token keyword">done</span>
+</span></code></pre></div>
+<p><code>POSTROUTING</code> 在包快出去时处理，<code>PREROUTING</code> 在包刚进来时处理，详见 <a target="_blank" rel="noopener" href="https://man7.org/linux/man-pages/man8/iptables.8.html">iptables 手册</a>。加完以后一共有三条规则：</p>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">root@vps:~# </span><span class="token function">iptables</span> <span class="token parameter variable">-t</span> nat <span class="token parameter variable">-S</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token number">203.0</span>.113.10
+</span><span class="l out">-A PREROUTING -d 10.0.0.5&#x2F;32 -i eth0 -p tcp -m tcp --dport 5201 -j DNAT --to-destination 203.0.113.10
+</span><span class="l out">-A PREROUTING -d 10.0.0.5&#x2F;32 -i eth0 -p udp -m udp --dport 5201 -j DNAT --to-destination 203.0.113.10
+</span><span class="l out">-A POSTROUTING -s 203.0.113.10&#x2F;32 -o eth0 -j SNAT --to-source 10.0.0.5
+</span></code></pre></div>
+<p>现在数据包是这样走的，回包会自动换回来，不用再加规则：</p>
+<figure><a href="/img/posts/bind-public-ip-packet-flow.svg"><img loading="lazy" src="/img/posts/bind-public-ip-packet-flow.svg" width="893" height="375" alt="我连别人时先经过本机 SNAT 再经过厂商 NAT，别人连我时先经过厂商 NAT 再经过本机 DNAT"></a><figcaption>图：数据包的走向，红色是公网 IP，蓝色是内网 IP</figcaption></figure>
+<h2 id="3-测试">3. 测试</h2>
+<p>两个方向用的规则不同，需要分别测试。第一条命令测<strong>我连别人</strong>，对方先运行 <code>iperf3 -s</code>；第二条测<strong>别人连我</strong>，本机先运行 <code>iperf3 -s -B 203.0.113.10</code>：</p>
+<div class="cb sh ses"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l cmd"><span class="pr">root@vps:~# </span><span class="token function">iperf3</span> <span class="token parameter variable">-c</span> <span class="token number">198.51</span>.100.20 <span class="token parameter variable">-B</span> <span class="token number">203.0</span>.113.10
+</span><span class="l cmd"><span class="pr">root@peer:~# </span><span class="token function">iperf3</span> <span class="token parameter variable">-c</span> <span class="token number">203.0</span>.113.10
+</span></code></pre></div>
+<p>两条命令都有测速结果，说明配置正确。不通时，报错和原因的对应关系如下：</p>
+<table>
+<thead>
+<tr>
+<th>报错</th>
+<th>可能的原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Address not available</code></td>
+<td>第 1 步的公网 IP 没有加上</td>
+</tr>
+<tr>
+<td><code>Operation timed out</code></td>
+<td>缺少 SNAT 规则，或者安全组没有放行</td>
+</tr>
+<tr>
+<td><code>Connection refused</code></td>
+<td>缺少 DNAT 规则，或者对方的 iperf3 没有启动</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-开机自动生效">4. 开机自动生效</h2>
+<p>上面的设置<strong>重启后会消失</strong>，所以写成脚本，由 systemd 在开机时运行。标出来的三行是网卡名和两个 IP，因机器而异：</p>
+<div class="cb sh"><div class="bar"><span>&#x2F;usr&#x2F;local&#x2F;sbin&#x2F;public-ip-nat.sh</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token shebang important">#!/bin/sh</span>
+</span><span class="l"><span class="token builtin class-name">set</span> <span class="token parameter variable">-e</span>
+</span><span class="l hl"><span class="token assign-left variable">IFACE</span><span class="token operator">=</span>eth0
+</span><span class="l hl"><span class="token assign-left variable">PUB</span><span class="token operator">=</span><span class="token number">203.0</span>.113.10
+</span><span class="l hl"><span class="token assign-left variable">PRIV</span><span class="token operator">=</span><span class="token number">10.0</span>.0.5
+</span><span class="l">
+</span><span class="l"><span class="token comment"># 先用 -C 检查，没有这条规则才添加</span>
+</span><span class="l"><span class="token function-name function">add_rule</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span>
+</span><span class="l">  <span class="token assign-left variable">chain</span><span class="token operator">=</span><span class="token variable">$1</span><span class="token punctuation">;</span> <span class="token builtin class-name">shift</span>
+</span><span class="l">  iptables <span class="token parameter variable">-t</span> nat <span class="token parameter variable">-C</span> <span class="token string">"<span class="token variable">$chain</span>"</span> <span class="token string">"<span class="token variable">$@</span>"</span> <span class="token operator"><span class="token file-descriptor important">2</span>></span>/dev/null <span class="token operator">||</span>
+</span><span class="l">    iptables <span class="token parameter variable">-t</span> nat <span class="token parameter variable">-I</span> <span class="token string">"<span class="token variable">$chain</span>"</span> <span class="token string">"<span class="token variable">$@</span>"</span>
+</span><span class="l"><span class="token punctuation">&#125;</span>
+</span><span class="l">
+</span><span class="l"><span class="token function">ip</span> addr replace <span class="token variable">$PUB</span><span class="token path">/32</span> dev lo
+</span><span class="l">
+</span><span class="l">add_rule POSTROUTING <span class="token parameter variable">-o</span> <span class="token variable">$IFACE</span> <span class="token parameter variable">-s</span> <span class="token variable">$PUB</span> <span class="token parameter variable">-j</span> SNAT --to-source <span class="token variable">$PRIV</span>
+</span><span class="l"><span class="token keyword">for</span> <span class="token for-or-select variable">p</span> <span class="token keyword">in</span> tcp udp<span class="token punctuation">;</span> <span class="token keyword">do</span>
+</span><span class="l">  add_rule PREROUTING <span class="token parameter variable">-i</span> <span class="token variable">$IFACE</span> <span class="token parameter variable">-d</span> <span class="token variable">$PRIV</span> <span class="token parameter variable">-p</span> <span class="token variable">$p</span> <span class="token parameter variable">--dport</span> <span class="token number">5201</span> <span class="token punctuation">\</span>
+</span><span class="l">    <span class="token parameter variable">-j</span> DNAT --to-destination <span class="token variable">$PUB</span>
+</span><span class="l"><span class="token keyword">done</span>
+</span></code></pre></div>
+<p>对应的 systemd 服务和启用命令：</p>
+<div class="cb"><div class="bar"><span>&#x2F;etc&#x2F;systemd&#x2F;system&#x2F;public-ip-nat.service</span></div><pre class="language-ini" data-language="ini"><code class="language-ini"><span class="l"><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Unit</span><span class="token punctuation">]</span></span>
+</span><span class="l"><span class="token key attr-name">Description</span><span class="token punctuation">=</span><span class="token value attr-value">Bind public IP locally and translate with NAT</span>
+</span><span class="l"><span class="token key attr-name">Wants</span><span class="token punctuation">=</span><span class="token value attr-value">network-online.target</span>
+</span><span class="l"><span class="token key attr-name">After</span><span class="token punctuation">=</span><span class="token value attr-value">network-online.target</span>
+</span><span class="l">
+</span><span class="l"><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Service</span><span class="token punctuation">]</span></span>
+</span><span class="l"><span class="token key attr-name">Type</span><span class="token punctuation">=</span><span class="token value attr-value">oneshot</span>
+</span><span class="l hl"><span class="token key attr-name">ExecStart</span><span class="token punctuation">=</span><span class="token value attr-value">/usr/local/sbin/public-ip-nat.sh</span>
+</span><span class="l"><span class="token key attr-name">RemainAfterExit</span><span class="token punctuation">=</span><span class="token value attr-value">yes</span>
+</span><span class="l">
+</span><span class="l"><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Install</span><span class="token punctuation">]</span></span>
+</span><span class="l"><span class="token key attr-name">WantedBy</span><span class="token punctuation">=</span><span class="token value attr-value">multi-user.target</span>
+</span></code></pre></div>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l"><span class="token function">chmod</span> +x <span class="token path">/usr/local/sbin/public-ip-nat.sh</span>
+</span><span class="l">systemctl daemon-reload
+</span><span class="l">systemctl <span class="token builtin class-name">enable</span> <span class="token parameter variable">--now</span> public-ip-nat
+</span></code></pre></div>
+<p>运行一段时间后突然不通，常见原因有两个：<strong>内网 IP 变了</strong>，脚本里的地址没有跟着改；或者<strong>规则被清空了</strong>，比如重启过防火墙，用 <code>iptables -t nat -S</code> 可以确认。</p>
+<h2 id="5-撤销">5. 撤销</h2>
+<p>撤销时停掉服务，再删除规则和公网 IP：</p>
+<div class="cb sh"><div class="bar"><span>终端</span></div><pre class="language-bash" data-language="bash"><code class="language-bash"><span class="l">systemctl disable <span class="token parameter variable">--now</span> public-ip-nat
+</span><span class="l">
+</span><span class="l">iptables <span class="token parameter variable">-t</span> nat <span class="token parameter variable">-D</span> POSTROUTING <span class="token parameter variable">-o</span> eth0 <span class="token parameter variable">-s</span> <span class="token number">203.0</span>.113.10 <span class="token punctuation">\</span>
+</span><span class="l">    <span class="token parameter variable">-j</span> SNAT --to-source <span class="token number">10.0</span>.0.5
+</span><span class="l"><span class="token keyword">for</span> <span class="token for-or-select variable">p</span> <span class="token keyword">in</span> tcp udp<span class="token punctuation">;</span> <span class="token keyword">do</span>
+</span><span class="l">  iptables <span class="token parameter variable">-t</span> nat <span class="token parameter variable">-D</span> PREROUTING <span class="token parameter variable">-i</span> eth0 <span class="token parameter variable">-d</span> <span class="token number">10.0</span>.0.5 <span class="token parameter variable">-p</span> <span class="token variable">$p</span> <span class="token parameter variable">--dport</span> <span class="token number">5201</span> <span class="token punctuation">\</span>
+</span><span class="l">      <span class="token parameter variable">-j</span> DNAT --to-destination <span class="token number">203.0</span>.113.10
+</span><span class="l"><span class="token keyword">done</span>
+</span><span class="l">
+</span><span class="l"><span class="token function">ip</span> addr del <span class="token number">203.0</span>.113.10/32 dev lo
+</span></code></pre></div>
+</div>
+<nav class="pn"><span>前一篇：<a href="/2025/09/23/2025-9-22-%E8%B0%88%E8%B0%88%20AI%20%E5%86%99%E4%BD%9C/">谈谈 AI 写博客</a></span></nav>
+<section id="comments" data-gitalk="{&#34;id&#34;:&#34;ac4f2150b72e21e01b86039a9ed69cdc&#34;,&#34;repo&#34;:&#34;zion4h.github.io&#34;,&#34;owner&#34;:&#34;zion4h&#34;,&#34;admin&#34;:[&#34;zion4h&#34;],&#34;clientID&#34;:&#34;6f5a7e1a8b910087187d&#34;,&#34;clientSecret&#34;:&#34;24cd36d0774c992dbd5536246799438ee849c1da&#34;,&#34;language&#34;:&#34;zh-CN&#34;}"></section></main>
+</div>
+
+<footer class="ft">zion h4，<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><span id="busuanzi_container_site_uv" style="display:none">，<span id="busuanzi_value_site_uv"></span> 人来过</span></footer>
+
+<script defer src="/plain.js"></script>
+<script>if(location.hostname==="zion4h.github.io"){const add=(s,ref,fail)=>{const e=document.createElement('script');e.async=true;if(ref)e.referrerPolicy=ref;if(fail)e.onerror=fail;e.src=s;document.head.append(e)};
+window._hmt=window._hmt||[];add('https://hm.baidu.com/hm.js?a9f2a7370cea3cc47e78ce7e91a24ccc');
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-PB49LZ7RGB');add('https://www.googletagmanager.com/gtag/js?id=G-PB49LZ7RGB');
+window.showCount=d=>{for(const k of ['site_uv','page_pv']){const v=document.getElementById('busuanzi_value_'+k);if(v&&d[k]){v.textContent=d[k];v.parentElement.style.display='inline'}}};/* 不蒜子经常返回 502，失败了隔几秒再试 */let left=3;const count=()=>{if(left--)add('https://busuanzi.ibruce.info/busuanzi?jsonpCallback=showCount','no-referrer-when-downgrade',()=>setTimeout(count,3000))};count();}</script>
+</body>
+</html>
