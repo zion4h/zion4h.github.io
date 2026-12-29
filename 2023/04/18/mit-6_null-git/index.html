@@ -1,45 +1,50 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta><title>MIT 6.NULL 版本控制 (Git) - Blowin&#039; in the Wind</title><link rel="manifest" href="/manifest.json"><meta name="application-name" content="Welcome to H&#039;s Blog"><meta name="msapplication-TileImage" content="/img/kitty.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Welcome to H&#039;s Blog"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="Version Control Systems (VCSs) 版本控制系统 是专门用来跟踪源码变动的工具。 VCSs 会用快照将文件夹和它里面的内容变化记录下来，每一份快照都完整包含了那一时刻文件夹及其子文件和子文件夹的状态，以及快照创建人信息和快照捎带信息。"><meta property="og:type" content="blog"><meta property="og:title" content="MIT 6.NULL 版本控制 (Git)"><meta property="og:url" content="https://zion4h.github.io/2023/04/18/mit-6_null-git/"><meta property="og:site_name" content="Blowin&#039; in the Wind"><meta property="og:description" content="Version Control Systems (VCSs) 版本控制系统 是专门用来跟踪源码变动的工具。 VCSs 会用快照将文件夹和它里面的内容变化记录下来，每一份快照都完整包含了那一时刻文件夹及其子文件和子文件夹的状态，以及快照创建人信息和快照捎带信息。"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://zion4h.github.io/img/posts/img005.webp"><meta property="article:published_time" content="2023-04-18T06:20:22.000Z"><meta property="article:modified_time" content="2025-04-19T08:22:12.000Z"><meta property="article:author" content="zion h4"><meta property="article:tag" content="shell"><meta property="article:tag" content="git"><meta property="twitter:card" content="summary"><meta property="twitter:image:src" content="https://zion4h.github.io/img/posts/img005.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://zion4h.github.io/2023/04/18/mit-6_null-git/"},"headline":"MIT 6.NULL 版本控制 (Git)","image":["https://zion4h.github.io/img/posts/img005.webp"],"datePublished":"2023-04-18T06:20:22.000Z","dateModified":"2025-04-19T08:22:12.000Z","author":{"@type":"Person","name":"zion h4"},"publisher":{"@type":"Organization","name":"Blowin' in the Wind","logo":{"@type":"ImageObject","url":"https://zion4h.github.io/img/kitty.png"}},"description":"Version Control Systems (VCSs) 版本控制系统 是专门用来跟踪源码变动的工具。 VCSs 会用快照将文件夹和它里面的内容变化记录下来，每一份快照都完整包含了那一时刻文件夹及其子文件和子文件夹的状态，以及快照创建人信息和快照捎带信息。"}</script><link rel="canonical" href="https://zion4h.github.io/2023/04/18/mit-6_null-git/"><link rel="alternate" href="https://zion4h.github.io/atom.xml" title="Blowin&#039; in the Wind" type="application/atom+xml"><link rel="icon" href="/img/kitty.png"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/mono-blue.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;family=Source+Code+Pro"><link rel="stylesheet" href="/css/default.css"><style>body>.footer,body>.navbar,body>.section{opacity:0}</style><!--!--><script>var _hmt = _hmt || [];
-        (function() {
-            var hm = document.createElement("script");
-            hm.src = "//hm.baidu.com/hm.js?a9f2a7370cea3cc47e78ce7e91a24ccc";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();</script><meta name="msvalidate.01" content="E57A0E10BC15ABA0F469F0806A5EDEB0"><script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/css/justifiedGallery.min.css"><script src="https://www.googletagmanager.com/gtag/js?id=G-PB49LZ7RGB" async></script><script>window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-    
-        gtag('config', 'G-PB49LZ7RGB');</script><!--!--><!--!--><style>.pace{-webkit-pointer-events:none;pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pace-inactive{display:none}.pace .pace-progress{background:#3273dc;position:fixed;z-index:2000;top:0;right:100%;width:100%;height:2px}</style><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!--!--><!--!--><!-- hexo injector head_end start --><script>
-  (function () {
-      function switchTab() {
-          if (!location.hash) {
-            return;
-          }
-
-          const id = '#' + CSS.escape(location.hash.substring(1));
-          const $tabMenu = document.querySelector(`.tabs a[href="${id}"]`);
-          if (!$tabMenu) {
-            return;
-          }
-
-          const $tabMenuContainer = $tabMenu.parentElement.parentElement;
-          Array.from($tabMenuContainer.children).forEach($menu => $menu.classList.remove('is-active'));
-          Array.from($tabMenuContainer.querySelectorAll('a'))
-              .map($menu => document.getElementById($menu.getAttribute("href").substring(1)))
-              .forEach($content => $content.classList.add('is-hidden'));
-
-          if ($tabMenu) {
-              $tabMenu.parentElement.classList.add('is-active');
-          }
-          const $activeTab = document.querySelector(id);
-          if ($activeTab) {
-              $activeTab.classList.remove('is-hidden');
-          }
-      }
-      switchTab();
-      window.addEventListener('hashchange', switchTab, false);
-  })();
-  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head><body class="is-2-column"><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/"><img src="/img/kitty.png" alt="Blowin&#039; in the Wind" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/">Home</a><a class="navbar-item" href="/archives">Archives</a><a class="navbar-item" href="/categories">Categories</a><a class="navbar-item" href="/tags">Tags</a><a class="navbar-item" href="/about">About</a></div><div class="navbar-end"><a class="navbar-item" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/zion4h"><i class="fab fa-github"></i></a><a class="navbar-item is-hidden-tablet catalogue" title="目录" href="javascript:;"><i class="fas fa-list-ul"></i></a><a class="navbar-item search" title="搜索" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-9-widescreen"><div class="card"><div class="card-image"><span class="image is-7by3"><img class="fill" src="/img/posts/img005.webp" alt="MIT 6.NULL 版本控制 (Git)"></span></div><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2023-04-18T06:20:22.000Z" title="18/04/2023, 2:20:22 pm">2023-04-18</time>发表</span><span class="level-item"><time dateTime="2025-04-19T08:22:12.000Z" title="19/04/2025, 4:22:12 pm">2025-04-19</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a><span> / </span><a class="link-muted" href="/categories/%E7%BC%96%E7%A8%8B/Labs/">Labs</a><span> / </span><a class="link-muted" href="/categories/%E7%BC%96%E7%A8%8B/Labs/MIT-6-Null/">MIT 6.Null</a></span><span class="level-item">16 分钟读完 (大约2449个字)</span><span class="level-item" id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">0</span>次访问</span></div></div><h1 class="title is-3 is-size-4-mobile">MIT 6.NULL 版本控制 (Git)</h1><div class="content"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><p><strong><em>Version Control Systems</em> (VCSs) 版本控制系统</strong> 是专门用来跟踪源码变动的工具。</p>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIT 6.NULL 版本控制 (Git) - Blowin&#39; in the Wind</title>
+<meta name="description" content="Version Control Systems (VCSs) 版本控制系统 是专门用来跟踪源码变动的工具。 VCSs 会用快照将文件夹和它里面的内容变化记录下来，每一份快照都完整包含了那一时刻文件夹及其子文件和子文件夹的状态，以及快照创建人信息和快照捎带信息。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MIT 6.NULL 版本控制 (Git)">
+<meta property="og:url" content="https://zion4h.github.io/2023/04/18/mit-6_null-git/index.html">
+<meta property="og:site_name" content="Blowin&#39; in the Wind">
+<meta property="og:description" content="Version Control Systems (VCSs) 版本控制系统 是专门用来跟踪源码变动的工具。 VCSs 会用快照将文件夹和它里面的内容变化记录下来，每一份快照都完整包含了那一时刻文件夹及其子文件和子文件夹的状态，以及快照创建人信息和快照捎带信息。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/git-xkcd.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230503163121.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230503165154.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230503171038.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/git-branch-vv.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230423163903.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230423164506.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230423165417.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/0C0uJtMNir.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230423165822.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230523180410.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230523182656.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230523182951.png">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/20230523183208.png">
+<meta property="article:published_time" content="2023-04-18T06:20:22.000Z">
+<meta property="article:modified_time" content="2025-04-19T08:22:12.000Z">
+<meta property="article:author" content="zion h4">
+<meta property="article:tag" content="工具">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zion4h.github.io/img/posts/git-xkcd.png">
+<link rel="canonical" href="https://zion4h.github.io/2023/04/18/mit-6_null-git/">
+<link rel="alternate" href="/atom.xml" title="Blowin&#39; in the Wind" type="application/atom+xml">
+<link rel="icon" href="/img/kitty.png">
+<meta name="msvalidate.01" content="E57A0E10BC15ABA0F469F0806A5EDEB0">
+<link rel="stylesheet" href="/plain.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="post">
+<header class="hd"><a class="nm" href="/">Blowin&#39; in the Wind</a><span>系统、算法与编程笔记</span><nav><a href="/">全部文章</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a target="_blank" rel="noopener" href="https://github.com/zion4h">GitHub</a></nav></header>
+<div class="b">
+<aside class="ix"><h2>本页</h2><ul><li><a href="#Git-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B">Git 数据模型</a></li><li class="l3"><a href="#Object">Object</a></li><li class="l3"><a href="#Reference">Reference</a></li><li class="l3"><a href="#Snapshots">Snapshots</a></li><li class="l3"><a href="#Repositories">Repositories</a></li><li><a href="#%E6%9A%82%E5%AD%98%E5%8C%BA">暂存区</a></li><li><a href="#Git-%E5%91%BD%E4%BB%A4%E8%A1%8C%E6%8E%A5%E5%8F%A3">Git 命令行接口</a></li><li class="l3"><a href="#%E5%9F%BA%E7%A1%80">基础</a></li><li class="l3"><a href="#%E5%88%86%E6%94%AF%E4%B8%8E%E5%90%88%E5%B9%B6">分支与合并</a></li><li class="l3"><a href="#%E8%BF%9C%E7%A8%8B%E8%AE%BF%E9%97%AE">远程访问</a></li><li class="l3"><a href="#%E6%92%A4%E9%94%80">撤销</a></li><li><a href="#Git-%E9%AB%98%E7%BA%A7%E5%91%BD%E4%BB%A4">Git 高级命令</a></li><li class="l3"><a href="#Fast-Forward-Merge">Fast-Forward Merge</a></li><li class="l3"><a href="#Three-Way-Merge">Three-Way Merge</a></li><li class="l3"><a href="#Squash-Merge">Squash Merge</a></li><li class="l3"><a href="#Rebase">Rebase</a></li><li class="l3"><a href="#cherry-pick">cherry-pick</a></li><li><a href="#Resources">Resources</a></li><li><a href="#%E5%AE%9E%E8%B7%B5-1-%E6%9C%AC%E5%9C%B0%E6%93%8D%E4%BD%9C">实践 1 本地操作</a></li><li class="l3"><a href="#%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA-animal-py">添加一个 animal.py</a></li><li class="l3"><a href="#%E5%8A%A0%E5%85%A5%E5%88%B0%E6%9A%82%E5%AD%98%E5%8C%BA">加入到暂存区</a></li><li class="l3"><a href="#%E6%8F%90%E4%BA%A4">提交</a></li><li class="l3"><a href="#%E6%9F%A5%E7%9C%8B">查看</a></li><li class="l3"><a href="#%E6%B7%BB%E5%8A%A0%E7%8C%AB%E7%8C%AB%E5%8A%9F%E8%83%BD">添加猫猫功能</a></li><li class="l3"><a href="#%E6%B7%BB%E5%8A%A0%E7%8B%97%E7%8B%97%E5%8A%9F%E8%83%BD">添加狗狗功能</a></li><li class="l3"><a href="#%E5%90%88%E5%B9%B6%E5%88%86%E6%94%AF">合并分支</a></li><li><a href="#%E5%AE%9E%E8%B7%B5-2-%E8%BF%9C%E7%A8%8B%E8%AE%BF%E9%97%AE">实践 2 远程访问</a></li><li class="l3"><a href="#%E7%BB%91%E5%AE%9A%E8%BF%9C%E7%A8%8B%E9%A1%B9%E7%9B%AE">绑定远程项目</a></li><li class="l3"><a href="#%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0">同步更新</a></li><li><a href="#%E5%8F%82%E8%80%83">参考</a></li></ul>
+<h2>MIT 6.Null</h2><ul><li><a href="/2022/12/12/mit-6_null-shell/">MIT 6.Null 如何玩转Shell</a></li><li><a href="/2022/12/12/mit-6_null-shell-tools-and-scripting/">MIT 6.Null Shell 脚本编程和常用工具</a></li><li><a href="/2022/12/16/mit-6_null-vim/">MIT 6.Null Vim</a></li><li><a href="/2022/12/17/mit-6_null-command-line-environment/">MIT 6.Null 命令行环境部署</a></li><li><a aria-current="page" href="/2023/04/18/mit-6_null-git/">MIT 6.NULL 版本控制 (Git)</a></li><li><a href="/2023/05/02/mit-6_null-debugging-and-profiling/">MIT 6.Null 调试和性能分析</a></li><li><a href="/2023/05/04/mit-6-null-security/">MIT 6.Null 安全和密码学</a></li><li><a href="/2023/05/07/mit-6-null-potpourri/">MIT 6.Null 大杂烩</a></li></ul></aside>
+<main class="main"><h1>MIT 6.NULL 版本控制 (Git)</h1>
+<p class="by">2023-04-18，MIT 6.Null，<a href="/tags/%E5%B7%A5%E5%85%B7/">工具</a><span id="busuanzi_container_page_pv" style="display:none">，<span id="busuanzi_value_page_pv"></span> 次阅读</span></p>
+<div class="md"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><p><strong><em>Version Control Systems</em> (VCSs) 版本控制系统</strong> 是专门用来跟踪源码变动的工具。</p>
 <p><strong>VCSs</strong> 会用快照将文件夹和它里面的内容变化记录下来，每一份快照都完整包含了那一时刻文件夹及其子文件和子文件夹的状态，以及快照创建人信息和快照捎带信息。</p>
 <span id="more"></span>
 <p>版本控制有什么用？即使只是独立开发，通过 VCS 我们也能轻松了解某段代码的设计和修改目的，从而解放大脑，而在多人合作的场景下则需求更迫切：</p>
@@ -50,7 +55,7 @@
 <li><em>甲部门开发 x 功能，同时让 Z 部门开发 y 功能</em></li>
 </ul>
 <h2 id="Git-数据模型">Git 数据模型</h2>
-<p><img src="/img/posts/git-xkcd.png" alt="Git by xkcd"></p>
+<p><img loading="lazy" src="/img/posts/git-xkcd.png" alt="Git by xkcd"></p>
 <p>这个漫画讽刺了 Git 的接口设计，太过抽象容易让人困惑，以至于最后大家都像念魔咒一样用它。但如果我们自底向上，先去了解 Git 的底层设计，也就是 <strong>Git 数据模型</strong>，理解起 <strong>Git</strong> 的运作来会更加的轻松。</p>
 <p>理解 <strong>Git 数据模型</strong>，意味着理解 <code>tree</code>、<code>blob</code>、<code>commit</code>。在 <strong>Git 数据模型</strong> 中，我们将文件称为 <strong>blob</strong>，目录则称为 <strong>tree</strong>。显然，<strong>tree</strong> 可以同时包含 <strong>tree</strong> 和 <strong>blob</strong>，而 <strong>blob</strong> 并不能。还有一个我们不能忽视的角色是快照，它们被称为 <strong>commit</strong>，每个 <strong>commit</strong> 都包含以下内容：</p>
 <ul>
@@ -143,13 +148,13 @@
 </ul>
 <h3 id="Fast-Forward-Merge">Fast-Forward Merge</h3>
 <p>**Fast-Forward Merge（快进式合并）** 其实并不需要我们做额外操作，它是 Git 本身内置的。</p>
-<p><img src="/img/posts/20230503163121.png" alt="快进式合并"></p>
+<p><img loading="lazy" src="/img/posts/20230503163121.png" alt="快进式合并"></p>
 <h3 id="Three-Way-Merge">Three-Way Merge</h3>
 <p>如果在合并时使用 <code>--no-ff</code> 参数，Git 就会采用 <strong>Three-Way Merge（三方合并）</strong>。所谓三方合并是同 “先 <code>diff</code>，再手工决定” 的两方合并相区别的，它会根据原始文档内容判断到底该保留谁的，简单来说是舍旧迎新策略。</p>
-<p><img src="/img/posts/20230503165154.png" alt="三方合并"></p>
+<p><img loading="lazy" src="/img/posts/20230503165154.png" alt="三方合并"></p>
 <h3 id="Squash-Merge">Squash Merge</h3>
 <p>**Squash Merge（压缩式合并）** 本身和普通 <code>merge</code> 没什么两样，但是它能让整个 log 更加干净。我们正常合并会让新 <code>commit</code> 拥有两个父节点，但很多时候我们的分支只是做了一些很细小的修改，如果直接 <code>merge</code> 会让整个 log 看着非常乱，而压缩式合并能够解决我们这种需求。当然，它是原理本身不难猜到，就是将分支改动在主干上重放，然后需要手动 <code>commit</code>。</p>
-<p><img src="/img/posts/20230503171038.png" alt="压缩式合并"></p>
+<p><img loading="lazy" src="/img/posts/20230503171038.png" alt="压缩式合并"></p>
 <h3 id="Rebase">Rebase</h3>
 <p>TODO</p>
 <h3 id="cherry-pick">cherry-pick</h3>
@@ -171,102 +176,39 @@
 <h3 id="提交">提交</h3>
 <p><code>git commit</code></p>
 <h3 id="查看">查看</h3>
-<p><img src="/img/posts/git-branch-vv.png" alt="git branch -vv"></p>
+<p><img loading="lazy" src="/img/posts/git-branch-vv.png" alt="git branch -vv"></p>
 <h3 id="添加猫猫功能">添加猫猫功能</h3>
-<p><img src="/img/posts/20230423163903.png" alt="add cat feature"></p>
+<p><img loading="lazy" src="/img/posts/20230423163903.png" alt="add cat feature"></p>
 <h3 id="添加狗狗功能">添加狗狗功能</h3>
-<p><img src="/img/posts/20230423164506.png" alt="add dog feature"></p>
+<p><img loading="lazy" src="/img/posts/20230423164506.png" alt="add dog feature"></p>
 <h3 id="合并分支">合并分支</h3>
-<p><img src="/img/posts/20230423165417.png" alt="合并猫狗"></p>
-<p><img src="/img/posts/0C0uJtMNir.png" alt="冲突代码"></p>
+<p><img loading="lazy" src="/img/posts/20230423165417.png" alt="合并猫狗"></p>
+<p><img loading="lazy" src="/img/posts/0C0uJtMNir.png" alt="冲突代码"></p>
 <p>代码冲突解决后记得将冲突文件添加到暂存区，最后键入 <code>git merge --continue</code>，解决！</p>
-<p><img src="/img/posts/20230423165822.png" alt="over"></p>
+<p><img loading="lazy" src="/img/posts/20230423165822.png" alt="over"></p>
 <h2 id="实践-2-远程访问">实践 2 远程访问</h2>
 <h3 id="绑定远程项目">绑定远程项目</h3>
 <p>将本地 git 项目和远程项目绑定，如果是从远端拷贝到本地，那直接克隆就好。但若是先建立的本地项目，想要发送到远程，则需要配置 remote，再 push。</p>
-<p><img src="/img/posts/20230523180410.png" alt="添加远程仓库"></p>
+<p><img loading="lazy" src="/img/posts/20230523180410.png" alt="添加远程仓库"></p>
 <h3 id="同步更新">同步更新</h3>
 <p>你在修改代码的同时，别人也在修改代码，因次我们除了保持本地与远程同名分支代码的同步外，想要合并到主干分支，务必请求 pull request 简称 PR。</p>
-<p><img src="/img/posts/20230523182656.png" alt="提交 PR"></p>
+<p><img loading="lazy" src="/img/posts/20230523182656.png" alt="提交 PR"></p>
 <p>上传到远端分支 Bob 后，我们可以提交 PR，然后仓库管理员会审核，如果有冲突的代码会手动解决冲突。</p>
-<p><img src="/img/posts/20230523182951.png" alt="远程审核"></p>
-<p><img src="/img/posts/20230523183208.png" alt="手动修改并通过"></p>
+<p><img loading="lazy" src="/img/posts/20230523182951.png" alt="远程审核"></p>
+<p><img loading="lazy" src="/img/posts/20230523183208.png" alt="手动修改并通过"></p>
 <h2 id="参考">参考</h2>
 <p><a target="_blank" rel="noopener" href="https://morningspace.github.io/tech/git-merge-stories-1/">【1】Git 合并那些事 —— 认识几种 Merge 方法</a></p>
-</div><div class="article-licensing box"><div class="licensing-title"><p>MIT 6.NULL 版本控制 (Git)</p><p><a href="https://zion4h.github.io/2023/04/18/mit-6_null-git/">https://zion4h.github.io/2023/04/18/mit-6_null-git/</a></p></div><div class="licensing-meta level is-mobile"><div class="level-left"><div class="level-item is-narrow"><div><h6>作者</h6><p>zion h4</p></div></div><div class="level-item is-narrow"><div><h6>发布于</h6><p>2023-04-18</p></div></div><div class="level-item is-narrow"><div><h6>更新于</h6><p>2025-04-19</p></div></div><div class="level-item is-narrow"><div><h6>许可协议</h6><p><a class="icons" rel="noopener" target="_blank" title="Creative Commons" href="https://creativecommons.org/"><i class="icon fab fa-creative-commons"></i></a><a class="icons" rel="noopener" target="_blank" title="Attribution" href="https://creativecommons.org/licenses/by/4.0/"><i class="icon fab fa-creative-commons-by"></i></a><a class="icons" rel="noopener" target="_blank" title="Noncommercial" href="https://creativecommons.org/licenses/by-nc/4.0/"><i class="icon fab fa-creative-commons-nc"></i></a></p></div></div></div></div></div><div class="article-tags is-size-7 mb-4"><span class="mr-2">#</span><a class="link-muted mr-2" rel="tag" href="/tags/shell/">shell</a><a class="link-muted mr-2" rel="tag" href="/tags/git/">git</a></div><div class="sharethis-inline-share-buttons"></div><script src="https://platform-api.sharethis.com/js/sharethis.js#property=641e7fdbd0e85900127dc9ed&amp;product=inline-share-buttons&amp;source=platform" defer></script></article></div><!--!--><nav class="post-navigation mt-4 level is-mobile"><div class="level-start"><a class="article-nav-prev level level-item link-muted" href="/2023/04/27/font-style/"><i class="level-item fas fa-chevron-left"></i><span class="level-item">如何选择你的字体</span></a></div><div class="level-end"><a class="article-nav-next level level-item link-muted" href="/2023/04/07/java-basic-intro-collection/"><span class="level-item">Java 扫盲（二）集合</span><i class="level-item fas fa-chevron-right"></i></a></div></nav><div class="card"><div class="card-content"><h3 class="title is-5">评论</h3><div id="comment-container"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.css"><script src="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.min.js"></script><script>var gitalk = new Gitalk({
-            id: "8910b5bad7d2b2c55a6b73bf9fa112b8",
-            repo: "zion4h.github.io",
-            owner: "zion4h",
-            clientID: "6f5a7e1a8b910087187d",
-            clientSecret: "24cd36d0774c992dbd5536246799438ee849c1da",
-            admin: ["zion4h"],
-            createIssueManually: false,
-            distractionFreeMode: false,
-            perPage: 10,
-            pagerDirection: "last",
-            
-            
-            enableHotKey: true,
-            
-        })
-        gitalk.render('comment-container')</script></div></div></div><div class="column column-left is-4-tablet is-4-desktop is-4-widescreen  order-1 is-sticky"><div class="card widget" id="toc" data-type="toc"><div class="card-content"><div class="menu"><h3 class="menu-label">目录</h3><ul class="menu-list"><li><a class="level is-mobile" href="#Git-数据模型"><span class="level-left"><span class="level-item">1</span><span class="level-item">Git 数据模型</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Object"><span class="level-left"><span class="level-item">1.1</span><span class="level-item">Object</span></span></a></li><li><a class="level is-mobile" href="#Reference"><span class="level-left"><span class="level-item">1.2</span><span class="level-item">Reference</span></span></a></li><li><a class="level is-mobile" href="#Snapshots"><span class="level-left"><span class="level-item">1.3</span><span class="level-item">Snapshots</span></span></a></li><li><a class="level is-mobile" href="#Repositories"><span class="level-left"><span class="level-item">1.4</span><span class="level-item">Repositories</span></span></a></li></ul></li><li><a class="level is-mobile" href="#暂存区"><span class="level-left"><span class="level-item">2</span><span class="level-item">暂存区</span></span></a></li><li><a class="level is-mobile" href="#Git-命令行接口"><span class="level-left"><span class="level-item">3</span><span class="level-item">Git 命令行接口</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#基础"><span class="level-left"><span class="level-item">3.1</span><span class="level-item">基础</span></span></a></li><li><a class="level is-mobile" href="#分支与合并"><span class="level-left"><span class="level-item">3.2</span><span class="level-item">分支与合并</span></span></a></li><li><a class="level is-mobile" href="#远程访问"><span class="level-left"><span class="level-item">3.3</span><span class="level-item">远程访问</span></span></a></li><li><a class="level is-mobile" href="#撤销"><span class="level-left"><span class="level-item">3.4</span><span class="level-item">撤销</span></span></a></li></ul></li><li><a class="level is-mobile" href="#Git-高级命令"><span class="level-left"><span class="level-item">4</span><span class="level-item">Git 高级命令</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#Fast-Forward-Merge"><span class="level-left"><span class="level-item">4.1</span><span class="level-item">Fast-Forward Merge</span></span></a></li><li><a class="level is-mobile" href="#Three-Way-Merge"><span class="level-left"><span class="level-item">4.2</span><span class="level-item">Three-Way Merge</span></span></a></li><li><a class="level is-mobile" href="#Squash-Merge"><span class="level-left"><span class="level-item">4.3</span><span class="level-item">Squash Merge</span></span></a></li><li><a class="level is-mobile" href="#Rebase"><span class="level-left"><span class="level-item">4.4</span><span class="level-item">Rebase</span></span></a></li><li><a class="level is-mobile" href="#cherry-pick"><span class="level-left"><span class="level-item">4.5</span><span class="level-item">cherry-pick</span></span></a></li></ul></li><li><a class="level is-mobile" href="#Resources"><span class="level-left"><span class="level-item">5</span><span class="level-item">Resources</span></span></a></li><li><a class="level is-mobile" href="#实践-1-本地操作"><span class="level-left"><span class="level-item">6</span><span class="level-item">实践 1 本地操作</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#添加一个-animal-py"><span class="level-left"><span class="level-item">6.1</span><span class="level-item">添加一个 animal.py</span></span></a></li><li><a class="level is-mobile" href="#加入到暂存区"><span class="level-left"><span class="level-item">6.2</span><span class="level-item">加入到暂存区</span></span></a></li><li><a class="level is-mobile" href="#提交"><span class="level-left"><span class="level-item">6.3</span><span class="level-item">提交</span></span></a></li><li><a class="level is-mobile" href="#查看"><span class="level-left"><span class="level-item">6.4</span><span class="level-item">查看</span></span></a></li><li><a class="level is-mobile" href="#添加猫猫功能"><span class="level-left"><span class="level-item">6.5</span><span class="level-item">添加猫猫功能</span></span></a></li><li><a class="level is-mobile" href="#添加狗狗功能"><span class="level-left"><span class="level-item">6.6</span><span class="level-item">添加狗狗功能</span></span></a></li><li><a class="level is-mobile" href="#合并分支"><span class="level-left"><span class="level-item">6.7</span><span class="level-item">合并分支</span></span></a></li></ul></li><li><a class="level is-mobile" href="#实践-2-远程访问"><span class="level-left"><span class="level-item">7</span><span class="level-item">实践 2 远程访问</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#绑定远程项目"><span class="level-left"><span class="level-item">7.1</span><span class="level-item">绑定远程项目</span></span></a></li><li><a class="level is-mobile" href="#同步更新"><span class="level-left"><span class="level-item">7.2</span><span class="level-item">同步更新</span></span></a></li></ul></li><li><a class="level is-mobile" href="#参考"><span class="level-left"><span class="level-item">8</span><span class="level-item">参考</span></span></a></li></ul></div></div><style>#toc .menu-list > li > a.is-active + .menu-list { display: block; }#toc .menu-list > li > a + .menu-list { display: none; }</style><script src="/js/toc.js" defer></script></div></div><!--!--></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/"><img src="/img/kitty.png" alt="Blowin&#039; in the Wind" height="28"></a><p class="is-size-7"><span>&copy; 2026 zion h4</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a><br><span id="busuanzi_container_site_uv">共<span id="busuanzi_value_site_uv">0</span>个访客</span></p></div><div class="level-end"><div class="field has-addons"><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="CC BY-NC-SA 4.0" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><i></i></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/zion4h"><i class="fab fa-github"></i></a></p></div></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("zh-cn");</script><script>var IcarusThemeSettings = {
-            article: {
-                highlight: {
-                    clipboard: true,
-                    fold: 'unfolded'
-                }
-            }
-        };</script><script src="/js/column.js"></script><script src="/js/animation.js"></script><a id="back-to-top" title="回到顶端" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script src="/js/back_to_top.js" defer></script><!--!--><!--!--><!--!--><!--!--><script src="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.js" defer></script><script>window.addEventListener("load", () => {
-      window.cookieconsent.initialise({
-        type: "info",
-        theme: "edgeless",
-        static: false,
-        position: "bottom-left",
-        content: {
-          message: "此网站使用Cookie来改善您的体验。",
-          dismiss: "知道了！",
-          allow: "允许使用Cookie",
-          deny: "拒绝",
-          link: "了解更多",
-          policy: "Cookie政策",
-          href: "https://www.cookiesandyou.com/",
-        },
-        palette: {
-          popup: {
-            background: "#edeff5",
-            text: "#838391"
-          },
-          button: {
-            background: "#4b81e8"
-          },
-        },
-      });
-    });</script><script src="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/js/lightgallery.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/js/jquery.justifiedGallery.min.js" defer></script><script>window.addEventListener("load", () => {
-            if (typeof $.fn.lightGallery === 'function') {
-                $('.article').lightGallery({ selector: '.gallery-item' });
-            }
-            if (typeof $.fn.justifiedGallery === 'function') {
-                if ($('.justified-gallery > p > .gallery-item').length) {
-                    $('.justified-gallery > p > .gallery-item').unwrap();
-                }
-                $('.justified-gallery').justifiedGallery();
-            }
-        });</script><!--!--><!--!--><script type="text/x-mathjax-config">MathJax.Hub.Config({
-            'HTML-CSS': {
-                matchFontHeight: false
-            },
-            SVG: {
-                matchFontHeight: false
-            },
-            CommonHTML: {
-                matchFontHeight: false
-            },
-            tex2jax: {
-                inlineMath: [
-                    ['$','$'],
-                    ['\\(','\\)']
-                ]
-            }
-        });</script><script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/unpacked/MathJax.js?config=TeX-MML-AM_CHTML" defer></script><!--!--><!--!--><!--!--><script src="/js/main.js" defer></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="想要查找什么..."></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script src="/js/insight.js" defer></script><script>document.addEventListener('DOMContentLoaded', function () {
-            loadInsight({"contentUrl":"/content.json"}, {"hint":"想要查找什么...","untitled":"(无标题)","posts":"文章","pages":"页面","categories":"分类","tags":"标签"});
-        });</script></body></html>
+</div>
+<nav class="pn"><span>后一篇：<a href="/2023/04/27/font-style/">如何选择你的字体</a></span><span>前一篇：<a href="/2023/04/07/java-basic-intro-collection/">Java 扫盲（二）集合</a></span></nav>
+<section id="comments" data-gitalk="{&#34;id&#34;:&#34;8910b5bad7d2b2c55a6b73bf9fa112b8&#34;,&#34;repo&#34;:&#34;zion4h.github.io&#34;,&#34;owner&#34;:&#34;zion4h&#34;,&#34;admin&#34;:[&#34;zion4h&#34;],&#34;clientID&#34;:&#34;6f5a7e1a8b910087187d&#34;,&#34;clientSecret&#34;:&#34;24cd36d0774c992dbd5536246799438ee849c1da&#34;,&#34;language&#34;:&#34;zh-CN&#34;}"></section></main>
+</div>
+
+<footer class="ft">zion h4，<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><span id="busuanzi_container_site_uv" style="display:none">，<span id="busuanzi_value_site_uv"></span> 人来过</span></footer>
+
+<script defer src="/plain.js"></script>
+<script>if(location.hostname==="zion4h.github.io"){const add=s=>{const e=document.createElement('script');e.async=true;e.src=s;document.head.append(e)};
+window._hmt=window._hmt||[];add('https://hm.baidu.com/hm.js?a9f2a7370cea3cc47e78ce7e91a24ccc');
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-PB49LZ7RGB');add('https://www.googletagmanager.com/gtag/js?id=G-PB49LZ7RGB');
+add('https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js');}</script>
+</body>
+</html>

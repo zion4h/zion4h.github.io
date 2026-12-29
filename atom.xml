@@ -29,8 +29,6 @@
     
     
     
-    <category term="AI" scheme="https://zion4h.github.io/tags/AI/"/>
-    
   </entry>
   
   <entry>
@@ -41,29 +39,14 @@
     <updated>2025-09-23T02:01:38.000Z</updated>
     
     
-    <summary type="html">&lt;p&gt;&lt;strong&gt;目录&lt;/strong&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;原理速记&lt;/li&gt;
-&lt;li&gt;ssh-copy-id —— 一键分发公钥&lt;/li&gt;
-&lt;li&gt;ssh-agent —— 私钥只解锁一次&lt;/li&gt;
-&lt;li&gt;小团队高频变更？上 SSH CA&lt;/li&gt;
-&lt;li&gt;最小实验环境&lt;/li&gt;
-&lt;li&gt;FAQ&lt;/li&gt;
-&lt;li&gt;结语&lt;/li&gt;
-&lt;/ol&gt;</summary>
+    <summary type="html">从 ssh-copy-id 一把钥匙一台机器，到 ssh-agent 少输密码，再到用 SSH CA 签证书：机器和人一多，怎么让登录不再靠逐台分发公钥。</summary>
     
     
     
-    
-    <category term="SSH" scheme="https://zion4h.github.io/tags/SSH/"/>
-    
-    <category term="安全" scheme="https://zion4h.github.io/tags/%E5%AE%89%E5%85%A8/"/>
     
     <category term="运维" scheme="https://zion4h.github.io/tags/%E8%BF%90%E7%BB%B4/"/>
     
-    <category term="CA" scheme="https://zion4h.github.io/tags/CA/"/>
-    
-    <category term="AIGC" scheme="https://zion4h.github.io/tags/AIGC/"/>
+    <category term="安全" scheme="https://zion4h.github.io/tags/%E5%AE%89%E5%85%A8/"/>
     
   </entry>
   
@@ -75,16 +58,16 @@
     <updated>2025-09-23T02:02:54.000Z</updated>
     
     
-      
-      
-        
-        
-    <summary type="html"></summary>
-        
-      
+    <summary type="html">只要是在公网、跨团队或跨语言调用 REST／GraphQL／gRPC／WebSocket，最常见做法就是“在每个请求上做签名，再让服务端验签”。下面给出两套可以直接落地的方案。</summary>
     
     
     
+    
+    <category term="网络" scheme="https://zion4h.github.io/tags/%E7%BD%91%E7%BB%9C/"/>
+    
+    <category term="安全" scheme="https://zion4h.github.io/tags/%E5%AE%89%E5%85%A8/"/>
+    
+    <category term="Go" scheme="https://zion4h.github.io/tags/go/"/>
     
   </entry>
   
@@ -111,15 +94,7 @@
     <category term="Ops" scheme="https://zion4h.github.io/categories/Ops/"/>
     
     
-    <category term="Prometheus" scheme="https://zion4h.github.io/tags/Prometheus/"/>
-    
-    <category term="Docker" scheme="https://zion4h.github.io/tags/Docker/"/>
-    
-    <category term="Nginx" scheme="https://zion4h.github.io/tags/Nginx/"/>
-    
-    <category term="GPU" scheme="https://zion4h.github.io/tags/GPU/"/>
-    
-    <category term="Blackbox" scheme="https://zion4h.github.io/tags/Blackbox/"/>
+    <category term="运维" scheme="https://zion4h.github.io/tags/%E8%BF%90%E7%BB%B4/"/>
     
   </entry>
   
@@ -135,6 +110,10 @@
     
     
     
+    
+    <category term="运维" scheme="https://zion4h.github.io/tags/%E8%BF%90%E7%BB%B4/"/>
+    
+    <category term="网络" scheme="https://zion4h.github.io/tags/%E7%BD%91%E7%BB%9C/"/>
     
   </entry>
   
@@ -156,11 +135,9 @@
     <category term="Network" scheme="https://zion4h.github.io/categories/Linux/Network/"/>
     
     
-    <category term="tc" scheme="https://zion4h.github.io/tags/tc/"/>
+    <category term="Linux" scheme="https://zion4h.github.io/tags/Linux/"/>
     
-    <category term="ifb" scheme="https://zion4h.github.io/tags/ifb/"/>
-    
-    <category term="流控，带宽管理" scheme="https://zion4h.github.io/tags/%E6%B5%81%E6%8E%A7%EF%BC%8C%E5%B8%A6%E5%AE%BD%E7%AE%A1%E7%90%86/"/>
+    <category term="网络" scheme="https://zion4h.github.io/tags/%E7%BD%91%E7%BB%9C/"/>
     
   </entry>
   
@@ -177,9 +154,9 @@
     
     
     
-    <category term="KVM" scheme="https://zion4h.github.io/tags/KVM/"/>
+    <category term="Linux" scheme="https://zion4h.github.io/tags/Linux/"/>
     
-    <category term="虚拟化" scheme="https://zion4h.github.io/tags/%E8%99%9A%E6%8B%9F%E5%8C%96/"/>
+    <category term="运维" scheme="https://zion4h.github.io/tags/%E8%BF%90%E7%BB%B4/"/>
     
   </entry>
   
@@ -200,6 +177,10 @@
     <category term="防火墙" scheme="https://zion4h.github.io/categories/Linux/%E9%98%B2%E7%81%AB%E5%A2%99/"/>
     
     
+    <category term="Linux" scheme="https://zion4h.github.io/tags/Linux/"/>
+    
+    <category term="网络" scheme="https://zion4h.github.io/tags/%E7%BD%91%E7%BB%9C/"/>
+    
   </entry>
   
   <entry>
@@ -216,6 +197,10 @@
     
     <category term="Linux" scheme="https://zion4h.github.io/categories/Linux/"/>
     
+    
+    <category term="Linux" scheme="https://zion4h.github.io/tags/Linux/"/>
+    
+    <category term="运维" scheme="https://zion4h.github.io/tags/%E8%BF%90%E7%BB%B4/"/>
     
   </entry>
   
@@ -237,6 +222,10 @@
     <category term="C" scheme="https://zion4h.github.io/categories/%E7%BC%96%E7%A8%8B/C/"/>
     
     
+    <category term="C/C++" scheme="https://zion4h.github.io/tags/c/"/>
+    
+    <category term="工具" scheme="https://zion4h.github.io/tags/%E5%B7%A5%E5%85%B7/"/>
+    
   </entry>
   
   <entry>
@@ -256,7 +245,9 @@
     <category term="扫盲" scheme="https://zion4h.github.io/categories/%E7%BC%96%E7%A8%8B/%E6%89%AB%E7%9B%B2/"/>
     
     
-    <category term="intro" scheme="https://zion4h.github.io/tags/intro/"/>
+    <category term="C/C++" scheme="https://zion4h.github.io/tags/c/"/>
+    
+    <category term="Shell" scheme="https://zion4h.github.io/tags/shell/"/>
     
   </entry>
   
@@ -277,7 +268,7 @@
     <category term="扫盲" scheme="https://zion4h.github.io/categories/%E7%BC%96%E7%A8%8B/%E6%89%AB%E7%9B%B2/"/>
     
     
-    <category term="intro" scheme="https://zion4h.github.io/tags/intro/"/>
+    <category term="C/C++" scheme="https://zion4h.github.io/tags/c/"/>
     
   </entry>
   
@@ -298,7 +289,9 @@
     <category term="扫盲" scheme="https://zion4h.github.io/categories/%E7%BC%96%E7%A8%8B/%E6%89%AB%E7%9B%B2/"/>
     
     
-    <category term="intro" scheme="https://zion4h.github.io/tags/intro/"/>
+    <category term="C/C++" scheme="https://zion4h.github.io/tags/c/"/>
+    
+    <category term="并发" scheme="https://zion4h.github.io/tags/%E5%B9%B6%E5%8F%91/"/>
     
   </entry>
   
@@ -319,7 +312,7 @@
     <category term="扫盲" scheme="https://zion4h.github.io/categories/%E7%BC%96%E7%A8%8B/%E6%89%AB%E7%9B%B2/"/>
     
     
-    <category term="intro" scheme="https://zion4h.github.io/tags/intro/"/>
+    <category term="Linux" scheme="https://zion4h.github.io/tags/Linux/"/>
     
   </entry>
   
@@ -342,7 +335,7 @@
     
     
     
-    <category term="TODO" scheme="https://zion4h.github.io/tags/TODO/"/>
+    <category term="并发" scheme="https://zion4h.github.io/tags/%E5%B9%B6%E5%8F%91/"/>
     
   </entry>
   
@@ -365,8 +358,6 @@
     
     <category term="算法" scheme="https://zion4h.github.io/tags/%E7%AE%97%E6%B3%95/"/>
     
-    <category term="MST" scheme="https://zion4h.github.io/tags/MST/"/>
-    
   </entry>
   
   <entry>
@@ -388,11 +379,7 @@
     <category term="扫盲" scheme="https://zion4h.github.io/categories/%E7%BC%96%E7%A8%8B/C/%E6%89%AB%E7%9B%B2/"/>
     
     
-    <category term="TODO" scheme="https://zion4h.github.io/tags/TODO/"/>
-    
-    <category term="c++" scheme="https://zion4h.github.io/tags/c/"/>
-    
-    <category term="入门" scheme="https://zion4h.github.io/tags/%E5%85%A5%E9%97%A8/"/>
+    <category term="C/C++" scheme="https://zion4h.github.io/tags/c/"/>
     
   </entry>
   
@@ -415,8 +402,6 @@
     
     <category term="算法" scheme="https://zion4h.github.io/tags/%E7%AE%97%E6%B3%95/"/>
     
-    <category term="并查集" scheme="https://zion4h.github.io/tags/%E5%B9%B6%E6%9F%A5%E9%9B%86/"/>
-    
   </entry>
   
   <entry>
@@ -436,8 +421,6 @@
     
     <category term="算法" scheme="https://zion4h.github.io/tags/%E7%AE%97%E6%B3%95/"/>
     
-    <category term="DP" scheme="https://zion4h.github.io/tags/DP/"/>
-    
   </entry>
   
   <entry>
@@ -455,7 +438,9 @@
     <category term="IT" scheme="https://zion4h.github.io/categories/IT/"/>
     
     
-    <category term="maven" scheme="https://zion4h.github.io/tags/maven/"/>
+    <category term="Java" scheme="https://zion4h.github.io/tags/java/"/>
+    
+    <category term="工具" scheme="https://zion4h.github.io/tags/%E5%B7%A5%E5%85%B7/"/>
     
   </entry>
   

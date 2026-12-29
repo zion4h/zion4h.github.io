@@ -1,45 +1,37 @@
 <!doctype html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta><title>算法（持续更新） - Blowin&#039; in the Wind</title><link rel="manifest" href="/manifest.json"><meta name="application-name" content="Welcome to H&#039;s Blog"><meta name="msapplication-TileImage" content="/img/kitty.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Welcome to H&#039;s Blog"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="description" content="The palest ink is better than the best memory. 好记性不如烂笔头。"><meta property="og:type" content="blog"><meta property="og:title" content="算法（持续更新）"><meta property="og:url" content="https://zion4h.github.io/2013/07/13/algorithm/"><meta property="og:site_name" content="Blowin&#039; in the Wind"><meta property="og:description" content="The palest ink is better than the best memory. 好记性不如烂笔头。"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://zion4h.github.io/img/posts/img004.jpg"><meta property="article:published_time" content="2013-07-13T12:46:25.000Z"><meta property="article:modified_time" content="2025-04-19T08:22:12.000Z"><meta property="article:author" content="zion h4"><meta property="article:tag" content="leetcode"><meta property="article:tag" content="algorithm"><meta property="twitter:card" content="summary"><meta property="twitter:image:src" content="https://zion4h.github.io/img/posts/img004.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://zion4h.github.io/2013/07/13/algorithm/"},"headline":"算法（持续更新）","image":["https://zion4h.github.io/img/posts/img004.jpg"],"datePublished":"2013-07-13T12:46:25.000Z","dateModified":"2025-04-19T08:22:12.000Z","author":{"@type":"Person","name":"zion h4"},"publisher":{"@type":"Organization","name":"Blowin' in the Wind","logo":{"@type":"ImageObject","url":"https://zion4h.github.io/img/kitty.png"}},"description":"The palest ink is better than the best memory. 好记性不如烂笔头。"}</script><link rel="canonical" href="https://zion4h.github.io/2013/07/13/algorithm/"><link rel="alternate" href="https://zion4h.github.io/atom.xml" title="Blowin&#039; in the Wind" type="application/atom+xml"><link rel="icon" href="/img/kitty.png"><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/mono-blue.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;600&amp;family=Source+Code+Pro"><link rel="stylesheet" href="/css/default.css"><style>body>.footer,body>.navbar,body>.section{opacity:0}</style><!--!--><script>var _hmt = _hmt || [];
-        (function() {
-            var hm = document.createElement("script");
-            hm.src = "//hm.baidu.com/hm.js?a9f2a7370cea3cc47e78ce7e91a24ccc";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();</script><meta name="msvalidate.01" content="E57A0E10BC15ABA0F469F0806A5EDEB0"><script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" defer></script><!--!--><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/css/lightgallery.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/css/justifiedGallery.min.css"><script src="https://www.googletagmanager.com/gtag/js?id=G-PB49LZ7RGB" async></script><script>window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-    
-        gtag('config', 'G-PB49LZ7RGB');</script><!--!--><!--!--><style>.pace{-webkit-pointer-events:none;pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pace-inactive{display:none}.pace .pace-progress{background:#3273dc;position:fixed;z-index:2000;top:0;right:100%;width:100%;height:2px}</style><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><!--!--><!--!--><!-- hexo injector head_end start --><script>
-  (function () {
-      function switchTab() {
-          if (!location.hash) {
-            return;
-          }
-
-          const id = '#' + CSS.escape(location.hash.substring(1));
-          const $tabMenu = document.querySelector(`.tabs a[href="${id}"]`);
-          if (!$tabMenu) {
-            return;
-          }
-
-          const $tabMenuContainer = $tabMenu.parentElement.parentElement;
-          Array.from($tabMenuContainer.children).forEach($menu => $menu.classList.remove('is-active'));
-          Array.from($tabMenuContainer.querySelectorAll('a'))
-              .map($menu => document.getElementById($menu.getAttribute("href").substring(1)))
-              .forEach($content => $content.classList.add('is-hidden'));
-
-          if ($tabMenu) {
-              $tabMenu.parentElement.classList.add('is-active');
-          }
-          const $activeTab = document.querySelector(id);
-          if ($activeTab) {
-              $activeTab.classList.remove('is-hidden');
-          }
-      }
-      switchTab();
-      window.addEventListener('hashchange', switchTab, false);
-  })();
-  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 6.3.0"></head><body class="is-2-column"><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/"><img src="/img/kitty.png" alt="Blowin&#039; in the Wind" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/">Home</a><a class="navbar-item" href="/archives">Archives</a><a class="navbar-item" href="/categories">Categories</a><a class="navbar-item" href="/tags">Tags</a><a class="navbar-item" href="/about">About</a></div><div class="navbar-end"><a class="navbar-item" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/zion4h"><i class="fab fa-github"></i></a><a class="navbar-item is-hidden-tablet catalogue" title="目录" href="javascript:;"><i class="fas fa-list-ul"></i></a><a class="navbar-item search" title="搜索" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-9-widescreen"><div class="card"><div class="card-image"><span class="image is-7by3"><img class="fill" src="/img/posts/img004.jpg" alt="算法（持续更新）"></span></div><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item"><time dateTime="2013-07-13T12:46:25.000Z" title="13/07/2013, 8:46:25 pm">2013-07-13</time>发表</span><span class="level-item"><time dateTime="2025-04-19T08:22:12.000Z" title="19/04/2025, 4:22:12 pm">2025-04-19</time>更新</span><span class="level-item"><a class="link-muted" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a><span> / </span><a class="link-muted" href="/categories/%E7%BC%96%E7%A8%8B/%E7%AE%97%E6%B3%95/">算法</a></span><span class="level-item">25 分钟读完 (大约3799个字)</span><span class="level-item" id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">0</span>次访问</span></div></div><h1 class="title is-3 is-size-4-mobile">算法（持续更新）</h1><div class="content"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><blockquote>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算法（持续更新） - Blowin&#39; in the Wind</title>
+<meta name="description" content="The palest ink is better than the best memory. 好记性不如烂笔头。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="算法（持续更新）">
+<meta property="og:url" content="https://zion4h.github.io/2013/07/13/algorithm/index.html">
+<meta property="og:site_name" content="Blowin&#39; in the Wind">
+<meta property="og:description" content="The palest ink is better than the best memory. 好记性不如烂笔头。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zion4h.github.io/img/posts/Trie_example.png">
+<meta property="article:published_time" content="2013-07-13T12:46:25.000Z">
+<meta property="article:modified_time" content="2025-04-19T08:22:12.000Z">
+<meta property="article:author" content="zion h4">
+<meta property="article:tag" content="算法">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://zion4h.github.io/img/posts/Trie_example.png">
+<link rel="canonical" href="https://zion4h.github.io/2013/07/13/algorithm/">
+<link rel="alternate" href="/atom.xml" title="Blowin&#39; in the Wind" type="application/atom+xml">
+<link rel="icon" href="/img/kitty.png">
+<meta name="msvalidate.01" content="E57A0E10BC15ABA0F469F0806A5EDEB0">
+<link rel="stylesheet" href="/plain.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body class="post">
+<header class="hd"><a class="nm" href="/">Blowin&#39; in the Wind</a><span>系统、算法与编程笔记</span><nav><a href="/">全部文章</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a target="_blank" rel="noopener" href="https://github.com/zion4h">GitHub</a></nav></header>
+<div class="b">
+<aside class="ix"><h2>本页</h2><ul><li><a href="#Trie-%E5%AD%97%E5%85%B8%E6%A0%91">Trie 字典树</a></li><li><a href="#%E7%BA%A6%E7%91%9F%E5%A4%AB%E7%8E%AF">约瑟夫环</a></li><li><a href="#%E4%BA%8C%E5%88%86%E6%B3%95">二分法</a></li><li><a href="#%E6%B4%97%E7%89%8C%E7%AE%97%E6%B3%95">洗牌算法</a></li><li><a href="#%E9%A6%99%E5%86%9C%E7%86%B5">香农熵</a></li><li><a href="#%E6%95%B0%E5%AD%A6">数学</a></li><li class="l3"><a href="#%E5%9B%A0%E6%95%B0%E5%88%86%E8%A7%A3">因数分解</a></li><li class="l3"><a href="#%E8%B4%A8%E6%95%B0%E5%88%86%E8%A7%A3">质数分解</a></li><li class="l3"><a href="#%E5%BF%AB%E9%80%9F%E5%B9%82">快速幂</a></li><li class="l3"><a href="#%E6%8C%89%E4%BD%8D%E5%8F%96%E5%8F%8D">按位取反</a></li><li class="l3"><a href="#%E6%9E%81%E5%9D%90%E6%A0%87">极坐标</a></li><li class="l3"><a href="#%E9%97%B0%E5%B9%B4%E8%A7%84%E5%88%99">闰年规则</a></li><li class="l3"><a href="#%E9%98%B6%E4%B9%98">阶乘</a></li><li><a href="#%E5%B9%B6%E6%9F%A5%E9%9B%86">并查集</a></li><li><a href="#%E5%9B%BE">图</a></li><li class="l3"><a href="#DAG-%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F">DAG 拓扑排序</a></li><li><a href="#%E5%AD%97%E7%AC%A6%E4%B8%B2">字符串</a></li><li class="l3"><a href="#%E6%AD%A3%E5%88%99%E5%8C%96%E5%A4%84%E7%90%86">正则化处理</a></li><li><a href="#%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">动态规划</a></li><li class="l3"><a href="#%E8%82%A1%E7%A5%A8">股票</a></li><li class="l3"><a href="#%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D">模式匹配</a></li><li class="l3"><a href="#%E8%83%8C%E5%8C%85-DP">背包 DP</a></li><li class="l3"><a href="#%E8%83%8C%E5%8C%85%E3%80%81%E5%AE%8C%E5%85%A8%E8%83%8C%E5%8C%85%E3%80%81%E5%A4%9A%E9%87%8D%E8%83%8C%E5%8C%85%E3%80%81%E6%B7%B7%E5%90%88%E8%83%8C%E5%8C%85">背包、完全背包、多重背包、混合背包</a></li><li><a href="#%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></li><li><a href="#%E6%A0%BC%E9%9B%B7%E7%BC%96%E7%A0%81">格雷编码</a></li><li><a href="#%E5%85%8B%E9%9A%86">克隆</a></li><li><a href="#%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2">记忆化搜索</a></li></ul>
+<h2>算法</h2><ul><li><a href="/2023/06/10/algirithm-mst/">最小生成树</a></li><li><a href="/2023/06/06/algorithm-dsu/">并查集</a></li><li><a href="/2023/06/04/algorithm-dp-digit/">数位 DP</a></li><li><a href="/2023/05/21/algorithm-shortest-path-1/">单源最短路径问题</a></li><li><a href="/2023/04/01/data-structure-btree/">B 树</a></li><li><a href="/2022/12/06/dp-pack/">背包 DP</a></li><li><a aria-current="page" href="/2013/07/13/algorithm/">算法（持续更新）</a></li></ul></aside>
+<main class="main"><h1>算法（持续更新）</h1>
+<p class="by">2013-07-13，算法，<a href="/tags/%E7%AE%97%E6%B3%95/">算法</a><span id="busuanzi_container_page_pv" style="display:none">，<span id="busuanzi_value_page_pv"></span> 次阅读</span></p>
+<div class="md"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/hint.css/2.4.1/hint.min.css"><blockquote>
 <p>The palest ink is better than the best memory.</p>
 <p>好记性不如烂笔头。</p>
 </blockquote>
@@ -53,14 +45,14 @@
 <li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Trie">Trie</a></li>
 <li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton">DFA</a></li>
 </ul>
-<p><img src="/img/posts/Trie_example.png" alt="Trie"></p>
+<p><img loading="lazy" src="/img/posts/Trie_example.png" alt="Trie"></p>
 <figure class="highlight rust"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">structure Node</span><br><span class="line">    Children Node[Alphabet-Size]</span><br><span class="line">    Is-Terminal Boolean</span><br><span class="line">    Value Data-Type</span><br><span class="line">end structure</span><br></pre></td></tr></table></figure>
 <p>上面代码展示了一个 <strong>Trie</strong> 的基本数据结构，除此之外我们还需要实现<strong>查询</strong>、插入、删除功能。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Trie</span> &#123;</span><br><span class="line">    <span class="type">boolean</span> isLeaf;</span><br><span class="line">    Map&lt;Character, Trie&gt; children;</span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">Trie</span><span class="params">()</span> &#123;</span><br><span class="line">        isLeaf = <span class="literal">false</span>;</span><br><span class="line">        children = <span class="keyword">new</span> <span class="title class_">HashMap</span>&lt;&gt;();</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">insert</span><span class="params">(String word)</span> &#123;</span><br><span class="line">        <span class="type">Trie</span> <span class="variable">cur</span> <span class="operator">=</span> <span class="built_in">this</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">char</span> c : word.toCharArray()) &#123;</span><br><span class="line">            <span class="keyword">if</span> (!cur.children.containsKey(c))</span><br><span class="line">                cur.children.put(c, <span class="keyword">new</span> <span class="title class_">Trie</span>());</span><br><span class="line">            cur = cur.children.get(c);</span><br><span class="line">        &#125;</span><br><span class="line">        cur.isLeaf = <span class="literal">true</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">public</span> <span class="type">boolean</span> <span class="title function_">search</span><span class="params">(String word)</span> &#123;</span><br><span class="line">        <span class="type">Trie</span> <span class="variable">cur</span> <span class="operator">=</span> <span class="built_in">this</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">char</span> c : word.toCharArray()) &#123;</span><br><span class="line">            <span class="keyword">if</span> (!cur.children.containsKey(c))</span><br><span class="line">                <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">            cur = cur.children.get(c);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> cur.isLeaf;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">public</span> <span class="type">boolean</span> <span class="title function_">startsWith</span><span class="params">(String prefix)</span> &#123;</span><br><span class="line">        <span class="type">Trie</span> <span class="variable">cur</span> <span class="operator">=</span> <span class="built_in">this</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">char</span> c : prefix.toCharArray()) &#123;</span><br><span class="line">            <span class="keyword">if</span> (!cur.children.containsKey(c))</span><br><span class="line">                <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">            cur = cur.children.get(c);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h2 id="约瑟夫环">约瑟夫环</h2>
 <p><strong>约瑟夫环</strong> 通常用来求解这样一个问题：<em>一圈 <strong>n</strong> 人每次取第 <strong>m</strong> 个，被取到则离开圈子，问最后一个取到的是原先第几个人？</em></p>
 <p>如果直接模拟整个过程的话，每次都要考虑越过多少虚空位置（已经被删除），会很麻烦，因此我们要用递归思想。假设将上述问题抽象成 <code>f(n, m)</code>，并且我们已经知道 <code>f(n-1, m)</code> 的结果为 <code>k</code>，那么显然在抽取一个人之后，顺位 k 个人即能得到我们想要的结果。用数学来表示，即：</p>
-<p>$$f(n, m) = (m + f(n - 1, m)) \% n$$</p>
+<div class="tex" data-d>f(n, m) &#x3D; (m + f(n - 1, m)) \\% n</div>
 <p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/yuan-quan-zhong-zui-hou-sheng-xia-de-shu-zi-lcof/">剑指 Offer 62. 圆圈中最后剩下的数字</a></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">lastRemaining</span><span class="params">(<span class="type">int</span> n, <span class="type">int</span> m)</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (n == <span class="number">1</span>) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">        </span><br><span class="line">        <span class="type">int</span> <span class="variable">x</span> <span class="operator">=</span> lastRemaining(n - <span class="number">1</span>, m);</span><br><span class="line">        <span class="keyword">return</span> (x + m) % n;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/elimination-game/">leetcode 390. 消除游戏</a></p>
@@ -79,8 +71,8 @@
 <p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/random-flip-matrix/">leetcode 519. 随机翻转矩阵</a></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line">    Map&lt;Integer, Integer&gt; map = <span class="keyword">new</span> <span class="title class_">HashMap</span>&lt;&gt;();</span><br><span class="line">    <span class="type">Random</span> <span class="variable">rand</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Random</span>();</span><br><span class="line">    <span class="type">int</span> cnt, r, c;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">Solution</span><span class="params">(<span class="type">int</span> m, <span class="type">int</span> n)</span> &#123;</span><br><span class="line">        r = m;</span><br><span class="line">        c = n;</span><br><span class="line">        cnt = m * n;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span>[] flip() &#123;</span><br><span class="line">        <span class="type">int</span> <span class="variable">x</span> <span class="operator">=</span> rand.nextInt(cnt--);</span><br><span class="line">        <span class="type">int</span> <span class="variable">idx</span> <span class="operator">=</span> map.getOrDefault(x, x);</span><br><span class="line">        map.put(x, map.getOrDefault(cnt, cnt));</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">int</span>[]&#123;idx / c, idx % c&#125;;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">reset</span><span class="params">()</span> &#123;</span><br><span class="line">        cnt = r * c;</span><br><span class="line">        map.clear();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h2 id="香农熵">香农熵</h2>
-<p><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Entropy_(information_theory)">香农熵</a>又称为 “进制猜想”，可以将其转换为 <em>猜测多维空间的某一点在何处</em> 的问题，即将待测点均匀分布在一个多维空间，而目标点能够用坐标系轻易标出，只要满足 $N^c &gt;= buckets$。</p>
-<p>在经典<strong>可怜小猪</strong>这题中，由于小猪可以保留一列，所以有 $N=k+1$。</p>
+<p><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Entropy_(information_theory)">香农熵</a>又称为 “进制猜想”，可以将其转换为 <em>猜测多维空间的某一点在何处</em> 的问题，即将待测点均匀分布在一个多维空间，而目标点能够用坐标系轻易标出，只要满足 <span class="tex">N^c &gt;&#x3D; buckets</span>。</p>
+<p>在经典<strong>可怜小猪</strong>这题中，由于小猪可以保留一列，所以有 <span class="tex">N&#x3D;k+1</span>。</p>
 <p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/poor-pigs/">leetcode 458. 可怜的小猪</a></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">poorPigs</span><span class="params">(<span class="type">int</span> buckets, <span class="type">int</span> minutesToDie, <span class="type">int</span> minutesToTest)</span> &#123;</span><br><span class="line">        <span class="type">int</span> <span class="variable">k</span> <span class="operator">=</span> minutesToTest / minutesToDie;</span><br><span class="line">        <span class="keyword">return</span> (<span class="type">int</span>)Math.ceil(Math.log(buckets) /  Math.log(k + <span class="number">1</span>));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <h2 id="数学">数学</h2>
@@ -164,80 +156,17 @@
 <h2 id="记忆化搜索">记忆化搜索</h2>
 <p>首先构造一个 dfs，利用 dfs 从局部最优解得到全局最优解，此时极有可能超时，然后再在 dfs 基础上引入记忆化，将不变参作为外部变量。通常我会将其命名为 memo，或者另设一个从字符串到对应 value 的哈希表映射来缓解存储压力。</p>
 <p>记忆化搜索的优化过程如下：dfs -&gt; 记忆化搜索 -&gt; dp -&gt; 状态机 DP</p>
-</div><div class="article-licensing box"><div class="licensing-title"><p>算法（持续更新）</p><p><a href="https://zion4h.github.io/2013/07/13/algorithm/">https://zion4h.github.io/2013/07/13/algorithm/</a></p></div><div class="licensing-meta level is-mobile"><div class="level-left"><div class="level-item is-narrow"><div><h6>作者</h6><p>zion h4</p></div></div><div class="level-item is-narrow"><div><h6>发布于</h6><p>2013-07-13</p></div></div><div class="level-item is-narrow"><div><h6>更新于</h6><p>2025-04-19</p></div></div><div class="level-item is-narrow"><div><h6>许可协议</h6><p><a class="icons" rel="noopener" target="_blank" title="Creative Commons" href="https://creativecommons.org/"><i class="icon fab fa-creative-commons"></i></a><a class="icons" rel="noopener" target="_blank" title="Attribution" href="https://creativecommons.org/licenses/by/4.0/"><i class="icon fab fa-creative-commons-by"></i></a><a class="icons" rel="noopener" target="_blank" title="Noncommercial" href="https://creativecommons.org/licenses/by-nc/4.0/"><i class="icon fab fa-creative-commons-nc"></i></a></p></div></div></div></div></div><div class="article-tags is-size-7 mb-4"><span class="mr-2">#</span><a class="link-muted mr-2" rel="tag" href="/tags/leetcode/">leetcode</a><a class="link-muted mr-2" rel="tag" href="/tags/algorithm/">algorithm</a></div><div class="sharethis-inline-share-buttons"></div><script src="https://platform-api.sharethis.com/js/sharethis.js#property=641e7fdbd0e85900127dc9ed&amp;product=inline-share-buttons&amp;source=platform" defer></script></article></div><!--!--><nav class="post-navigation mt-4 level is-mobile"><div class="level-start"><a class="article-nav-prev level level-item link-muted" href="/2017/03/15/life-comic-recommend/"><i class="level-item fas fa-chevron-left"></i><span class="level-item">一些动漫推荐</span></a></div><div class="level-end"><a class="article-nav-next level level-item link-muted" href="/2002/10/31/hello-world/"><span class="level-item">Hello World</span><i class="level-item fas fa-chevron-right"></i></a></div></nav><div class="card"><div class="card-content"><h3 class="title is-5">评论</h3><div id="comment-container"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.css"><script src="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.min.js"></script><script>var gitalk = new Gitalk({
-            id: "f3b3e47e259805cd488f15461681e174",
-            repo: "zion4h.github.io",
-            owner: "zion4h",
-            clientID: "6f5a7e1a8b910087187d",
-            clientSecret: "24cd36d0774c992dbd5536246799438ee849c1da",
-            admin: ["zion4h"],
-            createIssueManually: false,
-            distractionFreeMode: false,
-            perPage: 10,
-            pagerDirection: "last",
-            
-            
-            enableHotKey: true,
-            
-        })
-        gitalk.render('comment-container')</script></div></div></div><div class="column column-left is-4-tablet is-4-desktop is-4-widescreen  order-1 is-sticky"><div class="card widget" id="toc" data-type="toc"><div class="card-content"><div class="menu"><h3 class="menu-label">目录</h3><ul class="menu-list"><li><a class="level is-mobile" href="#Trie-字典树"><span class="level-left"><span class="level-item">1</span><span class="level-item">Trie 字典树</span></span></a></li><li><a class="level is-mobile" href="#约瑟夫环"><span class="level-left"><span class="level-item">2</span><span class="level-item">约瑟夫环</span></span></a></li><li><a class="level is-mobile" href="#二分法"><span class="level-left"><span class="level-item">3</span><span class="level-item">二分法</span></span></a></li><li><a class="level is-mobile" href="#洗牌算法"><span class="level-left"><span class="level-item">4</span><span class="level-item">洗牌算法</span></span></a></li><li><a class="level is-mobile" href="#香农熵"><span class="level-left"><span class="level-item">5</span><span class="level-item">香农熵</span></span></a></li><li><a class="level is-mobile" href="#数学"><span class="level-left"><span class="level-item">6</span><span class="level-item">数学</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#因数分解"><span class="level-left"><span class="level-item">6.1</span><span class="level-item">因数分解</span></span></a></li><li><a class="level is-mobile" href="#质数分解"><span class="level-left"><span class="level-item">6.2</span><span class="level-item">质数分解</span></span></a></li><li><a class="level is-mobile" href="#快速幂"><span class="level-left"><span class="level-item">6.3</span><span class="level-item">快速幂</span></span></a></li><li><a class="level is-mobile" href="#按位取反"><span class="level-left"><span class="level-item">6.4</span><span class="level-item">按位取反</span></span></a></li><li><a class="level is-mobile" href="#极坐标"><span class="level-left"><span class="level-item">6.5</span><span class="level-item">极坐标</span></span></a></li><li><a class="level is-mobile" href="#闰年规则"><span class="level-left"><span class="level-item">6.6</span><span class="level-item">闰年规则</span></span></a></li><li><a class="level is-mobile" href="#阶乘"><span class="level-left"><span class="level-item">6.7</span><span class="level-item">阶乘</span></span></a></li></ul></li><li><a class="level is-mobile" href="#并查集"><span class="level-left"><span class="level-item">7</span><span class="level-item">并查集</span></span></a></li><li><a class="level is-mobile" href="#图"><span class="level-left"><span class="level-item">8</span><span class="level-item">图</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#DAG-拓扑排序"><span class="level-left"><span class="level-item">8.1</span><span class="level-item">DAG 拓扑排序</span></span></a></li></ul></li><li><a class="level is-mobile" href="#字符串"><span class="level-left"><span class="level-item">9</span><span class="level-item">字符串</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#正则化处理"><span class="level-left"><span class="level-item">9.1</span><span class="level-item">正则化处理</span></span></a></li></ul></li><li><a class="level is-mobile" href="#动态规划"><span class="level-left"><span class="level-item">10</span><span class="level-item">动态规划</span></span></a><ul class="menu-list"><li><a class="level is-mobile" href="#股票"><span class="level-left"><span class="level-item">10.1</span><span class="level-item">股票</span></span></a></li><li><a class="level is-mobile" href="#模式匹配"><span class="level-left"><span class="level-item">10.2</span><span class="level-item">模式匹配</span></span></a></li><li><a class="level is-mobile" href="#背包-DP"><span class="level-left"><span class="level-item">10.3</span><span class="level-item">背包 DP</span></span></a></li><li><a class="level is-mobile" href="#背包、完全背包、多重背包、混合背包"><span class="level-left"><span class="level-item">10.4</span><span class="level-item">背包、完全背包、多重背包、混合背包</span></span></a></li></ul></li><li><a class="level is-mobile" href="#双指针"><span class="level-left"><span class="level-item">11</span><span class="level-item">双指针</span></span></a></li><li><a class="level is-mobile" href="#格雷编码"><span class="level-left"><span class="level-item">12</span><span class="level-item">格雷编码</span></span></a></li><li><a class="level is-mobile" href="#克隆"><span class="level-left"><span class="level-item">13</span><span class="level-item">克隆</span></span></a></li><li><a class="level is-mobile" href="#记忆化搜索"><span class="level-left"><span class="level-item">14</span><span class="level-item">记忆化搜索</span></span></a></li></ul></div></div><style>#toc .menu-list > li > a.is-active + .menu-list { display: block; }#toc .menu-list > li > a + .menu-list { display: none; }</style><script src="/js/toc.js" defer></script></div></div><!--!--></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/"><img src="/img/kitty.png" alt="Blowin&#039; in the Wind" height="28"></a><p class="is-size-7"><span>&copy; 2026 zion h4</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a><br><span id="busuanzi_container_site_uv">共<span id="busuanzi_value_site_uv">0</span>个访客</span></p></div><div class="level-end"><div class="field has-addons"><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="CC BY-NC-SA 4.0" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><i></i></a></p><p class="control"><a class="button is-transparent is-large" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/zion4h"><i class="fab fa-github"></i></a></p></div></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("zh-cn");</script><script>var IcarusThemeSettings = {
-            article: {
-                highlight: {
-                    clipboard: true,
-                    fold: 'unfolded'
-                }
-            }
-        };</script><script src="/js/column.js"></script><script src="/js/animation.js"></script><a id="back-to-top" title="回到顶端" href="javascript:;"><i class="fas fa-chevron-up"></i></a><script src="/js/back_to_top.js" defer></script><!--!--><!--!--><!--!--><!--!--><script src="https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.js" defer></script><script>window.addEventListener("load", () => {
-      window.cookieconsent.initialise({
-        type: "info",
-        theme: "edgeless",
-        static: false,
-        position: "bottom-left",
-        content: {
-          message: "此网站使用Cookie来改善您的体验。",
-          dismiss: "知道了！",
-          allow: "允许使用Cookie",
-          deny: "拒绝",
-          link: "了解更多",
-          policy: "Cookie政策",
-          href: "https://www.cookiesandyou.com/",
-        },
-        palette: {
-          popup: {
-            background: "#edeff5",
-            text: "#838391"
-          },
-          button: {
-            background: "#4b81e8"
-          },
-        },
-      });
-    });</script><script src="https://cdn.jsdelivr.net/npm/lightgallery@1.10.0/dist/js/lightgallery.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.8.1/dist/js/jquery.justifiedGallery.min.js" defer></script><script>window.addEventListener("load", () => {
-            if (typeof $.fn.lightGallery === 'function') {
-                $('.article').lightGallery({ selector: '.gallery-item' });
-            }
-            if (typeof $.fn.justifiedGallery === 'function') {
-                if ($('.justified-gallery > p > .gallery-item').length) {
-                    $('.justified-gallery > p > .gallery-item').unwrap();
-                }
-                $('.justified-gallery').justifiedGallery();
-            }
-        });</script><!--!--><!--!--><script type="text/x-mathjax-config">MathJax.Hub.Config({
-            'HTML-CSS': {
-                matchFontHeight: false
-            },
-            SVG: {
-                matchFontHeight: false
-            },
-            CommonHTML: {
-                matchFontHeight: false
-            },
-            tex2jax: {
-                inlineMath: [
-                    ['$','$'],
-                    ['\\(','\\)']
-                ]
-            }
-        });</script><script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/unpacked/MathJax.js?config=TeX-MML-AM_CHTML" defer></script><!--!--><!--!--><!--!--><script src="/js/main.js" defer></script><div class="searchbox"><div class="searchbox-container"><div class="searchbox-header"><div class="searchbox-input-container"><input class="searchbox-input" type="text" placeholder="想要查找什么..."></div><a class="searchbox-close" href="javascript:;">×</a></div><div class="searchbox-body"></div></div></div><script src="/js/insight.js" defer></script><script>document.addEventListener('DOMContentLoaded', function () {
-            loadInsight({"contentUrl":"/content.json"}, {"hint":"想要查找什么...","untitled":"(无标题)","posts":"文章","pages":"页面","categories":"分类","tags":"标签"});
-        });</script></body></html>
+</div>
+<nav class="pn"><span>后一篇：<a href="/2017/03/15/life-comic-recommend/">一些动漫推荐</a></span></nav>
+<section id="comments" data-gitalk="{&#34;id&#34;:&#34;f3b3e47e259805cd488f15461681e174&#34;,&#34;repo&#34;:&#34;zion4h.github.io&#34;,&#34;owner&#34;:&#34;zion4h&#34;,&#34;admin&#34;:[&#34;zion4h&#34;],&#34;clientID&#34;:&#34;6f5a7e1a8b910087187d&#34;,&#34;clientSecret&#34;:&#34;24cd36d0774c992dbd5536246799438ee849c1da&#34;,&#34;language&#34;:&#34;zh-CN&#34;}"></section></main>
+</div>
+
+<footer class="ft">zion h4，<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><span id="busuanzi_container_site_uv" style="display:none">，<span id="busuanzi_value_site_uv"></span> 人来过</span></footer>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="/plain.js"></script>
+<script>if(location.hostname==="zion4h.github.io"){const add=s=>{const e=document.createElement('script');e.async=true;e.src=s;document.head.append(e)};
+window._hmt=window._hmt||[];add('https://hm.baidu.com/hm.js?a9f2a7370cea3cc47e78ce7e91a24ccc');
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-PB49LZ7RGB');add('https://www.googletagmanager.com/gtag/js?id=G-PB49LZ7RGB');
+add('https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js');}</script>
+</body>
+</html>
