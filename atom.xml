@@ -111,22 +111,22 @@
     
     
     
-    <category term="运维" scheme="https://zion4h.github.io/tags/%E8%BF%90%E7%BB%B4/"/>
-    
     <category term="网络" scheme="https://zion4h.github.io/tags/%E7%BD%91%E7%BB%9C/"/>
+    
+    <category term="运维" scheme="https://zion4h.github.io/tags/%E8%BF%90%E7%BB%B4/"/>
     
   </entry>
   
   <entry>
-    <title>使用 Linux 流量控制（ifb+tc）实现 Host 上下行带宽管理实录</title>
+    <title>用 tc 和 IFB 限制宿主机的上下行带宽</title>
     <link href="https://zion4h.github.io/2025/04/30/2025-4-30-%E4%BD%BF%E7%94%A8IFB%E5%AE%9E%E7%8E%B0Linux%E7%BD%91%E5%8D%A1%E5%85%A5%E5%8F%A3%E9%99%90%E9%80%9F/"/>
     <id>https://zion4h.github.io/2025/04/30/2025-4-30-%E4%BD%BF%E7%94%A8IFB%E5%AE%9E%E7%8E%B0Linux%E7%BD%91%E5%8D%A1%E5%85%A5%E5%8F%A3%E9%99%90%E9%80%9F/</id>
     <published>2025-04-30T06:52:44.000Z</published>
-    <updated>2025-05-12T09:13:54.000Z</updated>
+    <updated>2026-12-29T11:00:00.000Z</updated>
     
     
-    <summary type="html">&lt;p&gt;为实现对 Host 的上下行速度控制，需要借助 Linux 流量控制相关工具。Linux 流量控制包含三个部分：&lt;strong&gt;流量分类、流量标记、流量策略&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;我主要参考了 &lt;a href=&quot;https://wiki.archlinux.org/title/Advanced_traffic_control&quot;&gt;ArchWiki Advanced traffic control&lt;/a&gt;。资料中提到需要禁用 &lt;strong&gt;TCP 分段卸载（TSO）&lt;/strong&gt;——否则它会绕过 tc 去节省 CPU（实际上是“负优化”）。不过，由于我本身用 ifb + tbf 提前处理了流量，这个问题表面上看并未暴露，但为保险起见，我依然把每个 host 的 tso 都关掉了。（参考：&lt;a href=&quot;https://www.suse.com/support/kb/doc/?id=000016894&quot;&gt;SUSE 关于 TSO 关闭说明&lt;/a&gt;）&lt;/p&gt;</summary>
+    <summary type="html">&lt;p&gt;要限制一台 Linux 主机的上传和下载速度，可以使用内核自带的流量控制工具 tc。上传限速一条命令就够，下载限速则要借助虚拟网卡 IFB。本文记录我在一台 KVM 宿主机上的配置过程。&lt;/p&gt;
+&lt;p&gt;我主要参考了 &lt;a href=&quot;https://wiki.archlinux.org/title/Advanced_traffic_control&quot;&gt;ArchWiki 的 Advanced traffic control&lt;/a&gt;。资料中建议关闭 &lt;strong&gt;TCP 分段卸载（TSO）&lt;/strong&gt;：开启后，内核会把很大的包直接交给 tc，限速可能因此不够准确。我没有遇到明显的问题，但为保险起见，还是把每台宿主机的 TSO 都关掉了（参考 &lt;a href=&quot;https://www.suse.com/support/kb/doc/?id=000016894&quot;&gt;SUSE 的说明&lt;/a&gt;）。&lt;/p&gt;</summary>
     
     
     
