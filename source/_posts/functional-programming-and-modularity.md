@@ -542,7 +542,7 @@ const superman = (s: Stream<number>): Stream<number> =>
 
 但是在实际测试过程中发现，当 `order = 0` 时，`elimerror` 不再适用，因此修改原来的代码如下：
 
-```typescript
+```typescript +{4-5}
 const elimerror = (n: number, s: Stream<number>): Stream<number> => {
     if (s.tag === 'none')
         return none()

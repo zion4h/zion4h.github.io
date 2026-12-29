@@ -42,7 +42,7 @@ class Dsu:
 
 **启发式合并**是对上面代码的改进，简单来说，如果我们每次都将**深度**或者**点数**更小（二选一）的集合树连接到一棵更大的集合树下，那么之后的查找操作时间将会缩短。
 
-```python
+```python {4,12-18}
 class Dsu:
     def __init__(self, size):
         self.pa = list(range(size))
@@ -59,8 +59,8 @@ class Dsu:
             return
         if self.size[x] < self.size[y]:
             x, y = y, x
-            self.pa[y] = x
-            self.size[x] += self.size[y]
+        self.pa[y] = x
+        self.size[x] += self.size[y]
 ```
 
 一般来说，用压缩路径即可。[Tarjan](https://www.researchgate.net/publication/220430653_Worst-case_Analysis_of_Set_Union_Algorithms) 证明了如果不使用启发式合并、只使用路径压缩的最坏时间复杂度是 $O (m \log n)$，而[姚期智](https://epubs.siam.org/doi/abs/10.1137/0214010?journalCode=smjcat) 证明了不使用启发式合并、只使用路径压缩，在平均情况下，时间复杂度依然是 $O (m\alpha (m,n))$。

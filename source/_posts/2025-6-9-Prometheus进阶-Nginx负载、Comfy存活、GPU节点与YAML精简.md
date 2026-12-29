@@ -53,7 +53,7 @@ keywords: [Blackbox, 监控]
 
 #### 1.1.1 docker-compose.yml 片段
 
-```yaml
+```yaml docker-compose.yml
 services:
   # ──────────────────────────────────────────────
   # 带 VTS 模块的 Nginx
@@ -104,7 +104,7 @@ services:
 
 > 文件放在 `./nginx-vts/Dockerfile`
 
-```Dockerfile
+```Dockerfile ./nginx-vts/Dockerfile
 #####################################################################
 # 第一阶段：在官方 nginx 镜像里把 vts 模块编译进 deb 包
 #####################################################################
@@ -174,7 +174,7 @@ CMD ["nginx", "-g", "daemon off;"]
 
 > 文件放在 `./nginx-vts/nginx.conf`
 
-```nginx
+```nginx ./nginx-vts/nginx.conf {1,14,34-35}
 load_module modules/ngx_http_vhost_traffic_status_module.so;
 
 events { }
@@ -258,7 +258,7 @@ nginx_vts_filter_bytes_in_total{filter="upstream",upstream="backend"}  # 流量
 
 `docker-compose.yml` 片段：  
 
-```yaml
+```yaml docker-compose.yml
 ###############################################################################
 # Blackbox Exporter：探测 ComfyUI 是否在线（含 BASIC-AUTH、正则校验）
 ###############################################################################
@@ -285,7 +285,7 @@ blackbox-exporter:
 
 > 文件路径：`./blackbox/blackbox.yml`
 
-```yaml
+```yaml ./blackbox/blackbox.yml
 modules:
   comfy_https:
     prober: http
@@ -470,7 +470,7 @@ scrape_configs:
 
 `/etc/docker/daemon.json`
 
-```json
+```json /etc/docker/daemon.json
 {
   "default-address-pools": [
     { "base": "192.168.240.0/20", "size": 24 }
@@ -502,7 +502,7 @@ networks:
 
 ## 5. 最终 docker-compose.monitor.yml（完整版）
 
-```yaml
+```yaml docker-compose.monitor.yml
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -559,7 +559,7 @@ services:
     image: sophos/nginx-vts-exporter
     container_name: nginx-vts-exporter
     environment:
-      - NGINX_STATUS=https://admin:wv7edp3cx4@nginx:443/status/format/json
+      - NGINX_STATUS=https://admin:password@nginx:443/status/format/json
       - TLS_SKIP_VERIFY=true
     ports:
       - "9913:9913"

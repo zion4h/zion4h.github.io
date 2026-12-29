@@ -28,7 +28,7 @@ Maven 更重要的是配 **POM**（Project Object Model）文件，它利用 XML
 
 `com.mycompany.app:my-module:1` 的 POM 文件
 
-```xml
+```xml {3-7}
 <project> 
     <modelVersion>4.0.0</modelVersion> 
     <parent> 
@@ -44,7 +44,7 @@ Maven 更重要的是配 **POM**（Project Object Model）文件，它利用 XML
 
 如果和父 POM 的版本、组织绑定，那 `com.mycompany.app:my-module:1` 的 POM 文件也可以简写为
 
-```xml
+```xml {3-7}
 <project> 
     <modelVersion>4.0.0</modelVersion> 
     <parent> 

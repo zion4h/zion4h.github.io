@@ -26,7 +26,7 @@ tags: [数据库]
 
 由 [CREATE INDEX Statement](https://dev.mysql.com/doc/refman/8.0/en/create-index.html)，
 
-```bash
+```sql
 CREATE [UNIQUE | FULLTEXT | SPATIAL] INDEX index_name
     [index_type]
     ON tbl_name (key_part,...)

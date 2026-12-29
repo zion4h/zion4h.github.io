@@ -17,7 +17,7 @@ tags: [Linux, 运维]
 
 首先，编写一个 Shell 脚本：遍历所有关闭（shut off）状态的虚拟机，并尝试启动。
 
-```bash
+```bash /root/vm_autostart.sh
 #!/bin/bash
 virsh list --all --state-shutoff --name | while read vm; do 
     echo "尝试启动虚拟机：$vm" 
@@ -47,7 +47,7 @@ systemd 定时任务（timer）通常需要对应的 service 和 timer 两个文
 
 路径：`/etc/systemd/system/vm-autostart.service`
 
-```ini
+```ini /etc/systemd/system/vm-autostart.service
 [Unit]
 Description=Check and auto-start KVM VMs in shut off state
 
@@ -60,7 +60,7 @@ ExecStart=/root/vm_autostart.sh
 
 路径：`/etc/systemd/system/vm-autostart.timer`
 
-```ini
+```ini /etc/systemd/system/vm-autostart.timer
 [Unit]
 Description=Auto-check KVM VMs every 5 minutes
 

@@ -76,7 +76,7 @@ public static void main(String[] args) throws InterruptedException {
 
 有人说为了让代码安全运行，干脆让全部代码都同步执行好了，但这样线程会频繁阻塞，失去了并发的意义。并且，当引入多个锁之后可能会造成**死锁**。一个经典死锁模型是 —— [哲学家进餐问题](https://en.wikipedia.org/wiki/Dining_philosophers_problem)。
 
-```java
+```java {16-17}
 public class Philosopher extends Thread {
     private Chopstick left, right;
     private Random random;
@@ -115,7 +115,7 @@ Happens-Before 原则是 Java 并发编程中一个重要的概念，它描述�
 
 **双检锁 DCL** 是一个反面模式，反面模式来自 _GoF_ 的《**设计模式**》一书，用来指代那些经常出现，却又低效且有待优化的模式。
 
-```java
+```java {2}
 public class DCL {
     private volatile static DCL instance;
 

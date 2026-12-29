@@ -87,7 +87,7 @@ sudo apt install clang-format
 
 然后通过[在线配置工具](https://zed0.co.uk/clang-format-configurator/)生成配置文件，或者使用以下配置作为起点：
 
-```yaml
+```yaml .clang-format
 BasedOnStyle: LLVM
 IndentWidth: 4
 ColumnLimit: 100

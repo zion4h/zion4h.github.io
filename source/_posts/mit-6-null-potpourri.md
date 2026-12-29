@@ -44,8 +44,7 @@ keywords: [shell]
 
 如果你想_配置你自己的守护进程_，也可以通过 `systemd` 提供的接口设置。这里是一个自定义 Python 程序的示范：
 
-```properties
-# /etc/systemd/system/myapp.service
+```ini /etc/systemd/system/myapp.service
 [Unit]
 Description=My Custom App
 After=network.target
