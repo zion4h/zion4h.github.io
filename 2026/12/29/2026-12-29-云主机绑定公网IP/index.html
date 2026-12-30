@@ -42,7 +42,7 @@
 </span><span class="l out">lo      UNKNOWN   127.0.0.1&#x2F;8
 </span><span class="l out">eth0    UP        <mark>10.0.0.5</mark>&#x2F;24
 </span></code></pre></div>
-<p>公网 IP 在厂商的设备上。数据包进出时，厂商负责把两个 IP 互相替换，这就是 NAT。AWS 的文档说得很直接：</p>
+<p>公网 IP 由厂商的网关维护，通过<strong>一对一 NAT</strong> 映射到内网 IP：出站时，源地址由内网 IP 改为公网 IP；入站时，目标地址由公网 IP 改为内网 IP。转换在云主机之外完成，系统内看不到公网 IP。以 AWS 为例，官方文档中提到：</p>
 <blockquote>
 <p>Your instance is only aware of the private (internal) IP address space defined within the VPC and subnet.</p>
 <p>实例只知道自己的内网 IP。——<a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html">AWS：Internet gateways</a></p>
